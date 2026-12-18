@@ -1,0 +1,48 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;NEXTBUTTON&gt; ... &lt;/NEXTBUTTON&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+El bloque opcional <CODE>NEXTBUTTON</CODE> puede aparecer en cada bloque
+<A HREF="sref_main_PAGE.html"><CODE>PAGE</CODE></A> y especifica el ¡ndice de
+la p gina que deber¡a mostrar WarpIN cuando se pulse el bot¢n ®Siguiente¯, as¡
+como el texto que aparece en el propio bot¢n.
+
+<P>Consulte el panel <A HREF="intro_3scripts.html">Secuencias de
+instalaci¢n</A> para una visi¢n general de d¢nde deber¡a colocarse este
+elemento.
+
+<P>La etiqueta de inicio <CODE>&lt;NEXTBUTTON&gt;</CODE> debe tener el
+<b>atributo</b> <CODE>TARGET="<I>i</I>"</CODE>, donde <CODE><I>i</I></CODE>
+es el ¡ndice de la p gina que debe mostrar WarpIN cuando se pulse el bot¢n
+(tal como se especifique con otro elemento <CODE>&lt;<A
+HREF="sref_main_PAGE.html">PAGE</A> INDEX="<I>i</I>" ... &gt;</CODE>).
+
+<P>Si no hay un bloque <CODE>NEXTBUTTON</CODE>, WarpIN muestra un bot¢n llamado
+®Siguiente¯ que lleva a la p gina que tenga el mismo ¡ndice que la actual m s
+uno. Es decir, si la p gina actual es la 3, el bot¢n ®Siguiente¯ lleva a la 4.
+
+<P>Si se especifica el ¡ndice <CODE>TARGET="0"</CODE>, esto indica a WarpIN
+que la p gina actual es la £ltima y pulsar el bot¢n ®Siguiente¯ deber¡a
+iniciar la aut‚ntica instalaci¢n. As¡ que la £ltima p gina <I>debe</I> tener un
+elemento <CODE>NEXTBUTTON</CODE>.
+
+<P>El texto que se mostrar  en el bot¢n debe escribirse <B>entre</B> las
+etiquetas <CODE>&lt;NEXTBUTTON&gt; ... &lt;/NEXTBUTTON&gt;</CODE>. Utilice el
+car cter <CODE>"~"</CODE> para que el siguiente se destaque como tecla
+r pida. Para la mayor¡a de p ginas ser  ®~Siguiente¯, pero tambi‚n puede ser
+®De ~acuerdo¯ o lo que prefiera.
+
+<P><B>Ejemplos:</B>
+<PRE>&lt;PAGE INDEX="1" ...&gt;
+    &lt;NEXTBUTTON TARGET="2"&gt;~Siguiente&lt;/NEXTBUTTON&gt;
+&lt;/PAGE&gt;
+
+&lt;PAGE INDEX="2" ...&gt;
+    &lt;NEXTBUTTON TARGET="0"&gt;~Instalar&lt;/NEXTBUTTON&gt;
+&lt;/PAGE&gt;
+</PRE>
+</BODY>
+</HTML>

@@ -1,0 +1,159 @@
+/*
+ * wicpm.rc
+ *  Recourse file for wicpm.
+ *
+ *  This file contains declarations wich are platform-specific, in
+ *  this case specific to OS/2 Presentation Manager (PM).
+ *
+ *  Copyright (C) 1998-2000 Teemu Ahola.
+ *
+ */
+#include <os2.h>
+#include "wicpm\wicpmres.h"
+
+ICON IDM_MAIN wicpm.ico
+
+MENU IDM_MAIN
+BEGIN
+    SUBMENU     "~Файл",                         IDM_MAIN_FILE
+    BEGIN
+        MENUITEM    "~Открыть...",               IDM_MAIN_FILE_OPEN
+        MENUITEM    "~Сохранить как...",         IDM_MAIN_FILE_SAVEAS
+        MENUITEM    SEPARATOR
+        MENUITEM    "Со~хранить сценарий как...",  IDM_MAIN_FILE_SAVESCRIPT
+        MENUITEM    SEPARATOR
+        MENUITEM    "~Выход",                    IDM_MAIN_FILE_EXIT
+    END
+    SUBMENU     "~Редактировать",                IDM_MAIN_EDIT
+    BEGIN
+        SUBMENU     "~Добавить пакет/файл",      IDM_MAIN_EDIT_ADD
+        BEGIN
+            MENUITEM    "~Пакет...",             IDM_MAIN_EDIT_ADD_PCK
+            MENUITEM    "~Файл...",              IDM_MAIN_EDIT_ADD_FILE_FILEDLG
+        END
+        SUBMENU     "~Убрать пакет/файл",        IDM_MAIN_EDIT_REMOVE
+        BEGIN
+            MENUITEM    "~Пакет",                IDM_MAIN_EDIT_REMOVE_PCK
+            MENUITEM    "~Файл",                 IDM_MAIN_EDIT_REMOVE_FILE
+        END
+        MENUITEM    "Д~обавить сценарий...",       IDM_MAIN_EDIT_EDITSCRIPT
+    END
+    SUBMENU     "~Справка", IDM_MAIN_HELP
+    BEGIN
+        MENUITEM    "~Информация о продукте...", IDM_MAIN_HELP_INFO
+    END
+END
+
+/* Package container popup menu */
+MENU IDM_PCKCONTAINER_MENU
+BEGIN
+    MENUITEM        "~Добавить пакет...",       IDM_PCKCONTAINER_ADD
+    MENUITEM        "~Убрать пакет",            IDM_PCKCONTAINER_REMOVE
+    MENUITEM        "~Редактировать пакет...",  IDM_PCKCONTAINER_EDIT
+END
+
+/* File container popup menu */
+MENU IDM_FILECONTAINER_MENU
+BEGIN
+    MENUITEM        "~Добавить файлы...",          IDM_FILECONTAINER_ADD_FILEDLG
+    MENUITEM        "~Убрать файл",                IDM_FILECONTAINER_REMOVE
+    MENUITEM        "~Изменить путь установки...", IDM_FILECONTAINER_EDITINSTALLPATH
+END
+
+MENU IDM_PAGE_MENU
+BEGIN
+    MENUITEM        "Добавить ~текстовую страницу...",  IDM_PAGE_ADDTEXT
+    MENUITEM        "Добавить страницу ~readme...",     IDM_PAGE_ADDREADME
+    MENUITEM        "Добавить страницу ~контейнера...", IDM_PAGE_ADDCONTAINER
+    MENUITEM        "Добавить страницу ~настроек...",   IDM_PAGE_ADDCONFIGURE
+    MENUITEM        "~Редактировать страницу...",       IDM_PAGE_EDITPAGE
+END
+
+MENU IDM_GROUP_MENU
+BEGIN
+    MENUITEM        "~Добавить тег GROUP",         IDM_GROUP_ADDTAG
+    MENUITEM        "~Убрать тег GROUP",           IDM_GROUP_REMOVETAG
+END
+
+STRINGTABLE
+BEGIN
+    WPMSI_MAINWND_TITLE             "WarpIN Архиватор"
+    WPMSI_MAINWND_PACKAGES          "Пакеты"
+    WPMSI_MAINWND_FILES             "Файлы"
+    WPMSI_TITLE_GENERAL             "Общая инфо о пакете (1/3)"
+    WPMSI_TAB_GENERAL               "~Общие сведения"
+    WPMSI_TITLE_DESCR               "Общее описание (2/3)"
+    WPMSI_TAB_DESCR                 "О~писание"
+    WPMSI_TITLE_KEYWORDS            "Общие ключевые слова (3/3)"
+    WPMSI_TAB_KEYWORDS              "Ключевые ~слова"
+    WPMSI_TITLE_CONFIGSYS           "Параметры Config.sys"
+    WPMSI_TAB_CONFIGSYS             "~Config.sys"
+    WPMSI_TITLE_OBJECT              "Управление объектом"
+    WPMSI_TAB_OBJECT                "О~бъект"
+    WPMSI_TITLE_CLASSREG            "Регистрация класса WPS (1/2)"
+    WPMSI_TAB_CLASSREG              "~Класс WPS"
+    WPMSI_TITLE_CLASSREPL           "Замена класса WPS (2/2)"
+    WPMSI_TAB_CLASSREPL             "Класс WPS"
+    WPMSI_TITLE_REQUIRES            "Необходимые пакеты"
+    WPMSI_TAB_REQUIRES              "~Необходимые"
+    WPMSI_TITLE_EXECUTE             "Выполнить программу"
+    WPMSI_TAB_EXECUTE               "~Выполнить"
+    WPMSI_TITLE_PRFCLEAR            "Очистка профиля (1/2)"
+    WPMSI_TAB_PRFCLEAR              "~Профиль"
+    WPMSI_TITLE_PRFWRITE            "Запись профиля (2/2)"
+    WPMSI_TAB_PRWWRITE              "Профиль"
+    WPMSI_TITLE_BROWSER             "Браузер сценария"
+    WPMSI_TAB_BROWSER               "~Браузер"
+    WPMSI_OPENFILE                  "Открыть файл"
+    WPMSI_TITLE_WARPIN              "Тег WARPIN"
+    WPMSI_TITLE_HEAD                "Тег HEAD"
+    WPMSI_TITLE_GROUP               "Тег GROUP"
+    WPMSI_TITLE_BODY                "Тег BODY"
+    WPMSI_TITLE_PAGE                "Тег PAGE"
+
+    WPMSI_CNR_PACKAGE               "Пакет"
+    WPMSI_CNR_PACKAGEID             "ID пакета"
+    WPMSI_CNR_APPNAME               "Название приложения"
+    WPMSI_CNR_AUTHOR                "Автор"
+    WPMSI_CNR_VERSION               "Версия"
+    WPMSI_CNR_TARGETPATH            "Целевой путь"
+    WPMSI_CNR_FILES                 "Файлы"
+    WPMSI_CNR_TOTALSIZE             "Общий размер"
+    WPMSI_CNR_TITLE_PACKAGES        "Пакеты"
+    WPMSI_CNR_FILENAME              "Имя файла"
+    WPMSI_CNR_FILEPATH              "Путь файла"
+    WPMSI_CNR_INSTALLPATH           "Путь установки файла"
+    WPMSI_CNR_FILESIZE              "Размер файла"
+    WPMSI_CNR_TITLE_FILES           "Файлы"
+    WPMSI_CNR_PAGEINDEX             "Индекс страницы"
+    WPMSI_CNR_PAGETYPE              "Тип страницы"
+
+    WPMSI_PATH_NAME_ERROR           "Путь задан с ошибкой."
+    WPMSI_PATH_NAME_ERROR_MSG       "Вы не можете хранить абсолютные спецификации дисков в архиве, "
+                                    "так как для этого потребуется, чтобы у пользователя были "
+                                    "одинаковые буквы дисков."
+    WPMSI_WRITE_ERROR               "Ошибка записи"
+    WPMSI_WRITE_ERROR_SCRIPT        "Произошла ошибка при записи сценария."
+    WPMSI_READY                     "Готов"
+    WPMSI_COMPRESSING_FILES         "Сжатие файлов"
+    WPMSI_PROCESS_PACKAGE           "Обработка пакета: %s\n\t- %u файл(ов).\n\t- %u байт всего.\n"
+    WPMSI_FILE_COMPRESSED           "Файл %s сжат.\n\t-> %u%% степень сжатия.\n"
+    WPMSI_ADD_FILE                  "Добавить файл: %s%s\n"
+    WPMSI_GENERATE_SCRIPT           "Генерирование и добавление сценария WarpIN.\n\t- Размер сценария составляет %u байт.\n"
+    WPMSI_SCRIPT_MESSAGE1           "Сообщение: %u"
+    WPMSI_SCRIPT_MESSAGE2           "в строке: %u"
+
+    WPMSI_TRAPMESSAGE1      "\nWicPM сообщение-ловушка -- Дата: %04d-%02d-%02d, Время: %02d:%02d:%02d\n"
+    WPMSI_TRAPMESSAGE2      "-------------------------------------------------------\n"
+                            "\nПроизошла внутренняя ошибка в WicPM.\n"
+                            "Пожалуйста, свяжитесь с автором, чтобы эту ошибку можно было\n"
+    WPMSI_TRAPMESSAGE3      "исправить в будущих версиях WarpIN. Адрес электронной почты\n"
+                            "автора можно узнать из Руководства пользователя WicPM.\n"
+                            "Отправьте этот файл (%s) вместе со своим электронным письмом\n"
+    WPMSI_TRAPMESSAGE4      "и как можно точнее опишите условия, при которых произошла\n"
+                            "ошибка.\n"
+                            "\nВыполняется WicPM версия: %s сборка %s\n"
+END
+
+rcinclude "..\..\007\wicpm\wicpm.dlg"
+

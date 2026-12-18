@@ -1,0 +1,27 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Einleitung</title>
+	</head>
+
+	<body>
+		Der Installationsprozess von WarpIN kann vollst„ndig durch Umgebungsvariablen gesteuert werden. Das erm”glicht folgendes:
+
+		<ul>
+			<li>Zum einen k”nnen Sie Umgebungsvariablen aus <b>Skriptelementen</b> verwenden, die die <a href="sref_0_macros.html">Makroersetzung</a> untersttzen.
+			<p>Es wird garantiert, dass eine Reihe von Umgebungsvariablen definiert werden, w„hrend ein Skript von WarpIN verarbeitet wird. Diese werden als &quot;<a href="env_2script.html">Skriptvariablen</a>&quot; bezeichnet.</p>
+			<p>Da WarpIN den Benutzer auáerdem fragt, ob eine Variable referenziert wird, aber derzeit keinen Wert hat, k”nnen Sie WarpIN auch zwingen, den Benutzer nach zus„tzlichen Informationen zu fragen. Weitere Informationen finden Sie im Element <code><a href="sref_main_VARPROMPT.html">VARPROMPT</a></code>.</p>
+			<p></p>
+			<li>Zweitens k”nnen Sie den Installationsprozess <b>automatisieren</b>. Dies ist ntzlich, wenn Sie dasselbe auf mehreren Computern installieren mssen und nicht jedes Mal alle Installationsseiten durchgehen m”chten. Dies geschieht durch einen zweiten Satz von Umgebungsvariablen, die als &quot;<a href="env_2varref.html">Automatisierungsvariablen</a>&quot; bezeichnet werden.
+			<p>WarpIN hat kurz vor Beginn der Installation eine Schaltfl„che auf der Seite &quot;Konfigurieren&quot;, mit der Sie ein REXX-Skript erstellen k”nnen, das alle Variablen der Automatisierungsumgebung entsprechend der von Ihnen getroffenen Auswahl setzt. Starten Sie dieses REXX-Skript vor WarpIN (mit dem Archivnamen), und WarpIN verwendet automatisch die Informationen aus den Variablen der Automatisierungsumgebung.<br>
+			</p>
+			<p>Natrlich k”nnen Sie diese Umgebungsvariablen auch manuell setzen. Dies ist jedoch fehleranf„lliger.</p>
+		</ul>
+		Auf den folgenden Seiten sind die Umgebungsvariablen aufgefhrt, die WarpIN erkennt. Alle diese Variablennamen beginnen mit <code>WARPIN_</code>.<br>
+		<p></p>
+	</body>
+
+</html>

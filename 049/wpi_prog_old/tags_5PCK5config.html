@@ -1,0 +1,160 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        The CONFIGSYS Attribute
+    </TITLE>
+</HEAD>
+<BODY>
+This page explains how you can change CONFIG.SYS with the <CODE>CONFIGSYS</CODE>
+attribute of the opening <A HREF="tags_5PCK.html"><CODE>PCK</CODE></A> tag.
+
+<P>However, <B>note that we do not recommend changing CONFIG.SYS</B> in the first place.
+With many applications, CONFIG.SYS changes are the result of a lack of conceptual
+design on the programmer's part.
+Especially if you think of changing the system paths to point to your installation
+directory, think again.
+This forces the user to reboot, slows down the system, makes de-installation
+more difficult, and moving application directories on the hard disk becomes a real hassle.
+99% of all applications do NOT need to have system paths changed if you simply use
+the OS/2 APIs to query information about your executable.
+
+<P>Basically, I can only think of four situations where changing CONFIG.SYS would
+actually be necessary:
+
+<OL><LI>Device drivers, of course.
+
+<P><LI>Applications which replace parts of the system (such as command shells,
+system DLL replacements, and such). For registering WPS classes however, changing
+CONFIG.SYS is almost never necessary, since the WPS class list supports specifying full
+paths. To prove this thesis: XWorkplace is one of the most complex WPS class replacements
+available and it does not need CONFIG.SYS to be changed.
+
+<P><LI>Registering global system DLLs with the SYS_DLLS keyword in OS2.INI
+to modify the behavior of Presentation manager. Those DLLs have to be on the LIBPATH.
+
+<P><LI>Large system extensions which add lots of new functionality and are a base for
+other programs, such as EMX or XFree/2. These create a complete directory tree, including
+<CODE>BIN</CODE> and <CODE>DLL</CODE> directories, into which other software will insert
+their stuff as well. But then again, much of the environment which these packages
+need can be created using CMD scripts, which saves the user from rebooting every time
+the environment changes.
+</OL>
+
+OK, enough preaching.
+The <CODE>CONFIGSYS="<I>statement</I>[|<I>modifiers</I>...]"</CODE> attribute to
+the opening <A HREF="tags_5PCK.html"><CODE>PCK</CODE></A> tag is a bit complex,
+but very flexible.
+
+<P>Per default (that is, if no <CODE><I>modifiers</I></CODE> are specified),
+the <CODE>CONFIGSYS</CODE> attribute will simply add
+<CODE><I>statement</I></CODE> in a new line to the end of
+the user's CONFIG.SYS file without any further checking.
+
+<P><B>Example:</B> <CODE>CONFIGSYS="SET RESTARTOBJECTS=NO"</CODE> would add that line
+to the bottom of CONFIG.SYS (even if another <CODE>SET RESTARTOBJECTS</CODE> statement
+already existed).
+
+<P>However, there are many <CODE><I>modifiers</I></CODE> available which
+allow for a more flexible CONFIG.SYS manipulation, which is necessary in
+many cases. These modifiers must appear after a <CODE>"|"</CODE> character.
+
+<DL><DT><CODE>UNIQUE[(<I>statement2</I>)]</CODE>
+<DD>This makes sure that the <CODE><I>statement</I></CODE> part of the <CODE>CONFIGSYS</CODE>
+attribute occurs only once, i.e. will be unique in CONFIG.SYS, by searching for a
+similar line and replacing that line with the new line. If no such similar line
+is found, the new line is appended to the bottom of CONFIG.SYS
+(that position can be changed with <CODE>ADDTOP</CODE>, <CODE>ADDBEFORE</CODE>, <CODE>ADDAFTER</CODE>).
+<P>All searching is case-insensitive.
+<P>This assumes that
+<I>statement</I> contains a "=" character, as all CONFIG.SYS statements do. The exact
+behavior of <CODE>UNIQUE</CODE> depends on the syntax:
+<UL><BR><LI>If <CODE>UNIQUE</CODE> is specified all alone (without the brackets and
+<CODE><I>statement2</I></CODE>),
+CONFIG.SYS is searched for a line containing the part before the <CODE>"="</CODE> char
+of <I>statement</I>.
+<P>This is only useful for single CONFIG.SYS statements such as <CODE>SET xxx=</CODE>
+whose left part (before "=") will occur only once in CONFIG.SYS.
+<P>Example: <CODE>CONFIGSYS="PROTECTONLY=YES | UNIQUE"</CODE> would replace any
+<CODE>"PROTECTONLY="</CODE> statement with the new line. If no such line exists, a new
+line is added to the bottom (that position can be changed with <CODE>ADDTOP</CODE>,
+<CODE>ADDBEFORE</CODE>, <CODE>ADDAFTER</CODE>).
+<P><LI>If <CODE>UNIQUE</CODE> is specified with the <CODE>(<I>statement2</I>)</CODE>
+part, CONFIG.SYS is searched for a line which contains the part before the <CODE>"="</CODE>
+character of <CODE><I>statement</I></CODE> <I>and</I> <CODE><I>statement2</I></CODE> after
+the <CODE>"="</CODE> character as a substring.
+<P><B>Example:</B>
+<P><CODE>CONFIGSYS="BASEDEV=DANIS506.ADD | UNIQUE(IBM1S506.ADD)"</CODE>
+<P>would search for a line containing both <CODE>BASEDEV=</CODE> and <CODE>IBM1S506.ADD</CODE>
+and replace that line with <CODE>BASEDEV=DANIS506.ADD</CODE>.
+<P>This syntax is required for adding device drivers, because there will surely be
+more than one <CODE>BASEDEV</CODE> statement in CONFIG.SYS.
+<P>This also works with the <CODE>DEVICE=</CODE> statements which can have a full
+path specification, as follows:
+<P><CODE>CONFIGSYS="DEVICE=$(1)\bin\crashsys.drv | UNIQUE(stable.drv)"</CODE>
+<P>This would replace a line containing both <CODE>DEVICE=</CODE> and <CODE>stable.drv</CODE>
+with <CODE>DEVICE=[<I>path_of_package_1</I>]\bin\crashsys.drv</CODE>, using
+<A HREF="tags_5PCK3macros.html">macro resolution</A>.
+</UL>
+
+<BR><DT><CODE>ADDRIGHT</CODE>
+<DD>This assumes that <CODE><I>statement</I></CODE> contains a <CODE>"="</CODE>
+character and searches CONFIG.SYS for that first part. This is useful for
+path statements (<CODE>SET PATH</CODE> and the like).
+<P>If the first part of <CODE><I>statement</I></CODE> is found, the part after the
+<CODE>"="</CODE> character is appended to that line in CONFIG.SYS.
+If no corresponding line is found, a new line is added to the bottom of CONFIG.SYS
+(that position can be changed with <CODE>ADDTOP</CODE>, <CODE>ADDBEFORE</CODE>, <CODE>ADDAFTER</CODE>).
+<P>This cannot be used with <CODE>UNIQUE</CODE> or <CODE>ADDLEFT</CODE>.
+<P>
+<B>Example:</B>
+<PRE>CONFIGSYS="SET PATH=$(1)\BIN | ADDRIGHT"</PRE>
+appends the <CODE>BIN</CODE>
+subdirectory of the target path of package 1 to the system path, using
+<A HREF="tags_5PCK3macros.html">macro resolution</A>.
+
+<BR><DT><CODE>ADDLEFT</CODE>
+<DD>Same as <CODE>ADDRIGHT</CODE>, but the part after the <CODE>"="</CODE> character is inserted
+at the beginning of the list. This is only recommended if your data needs to appear
+first in the list (e.g. for replacing system DLLs). Be very careful with this one,
+this can lead to real problems.
+<P>This cannot be used with <CODE>UNIQUE</CODE> or <CODE>ADDRIGHT</CODE>.
+
+<BR><DT><CODE>ADDTOP</CODE> or <CODE>ADDAFTER(<I>xxx</I>)</CODE>
+or <CODE>ADDBEFORE(<I>xxx</I>)</CODE>
+<DD>Per default, lines are added to the bottom of CONFIG.SYS. These keywords modify
+this behavior so that lines are inserted at the very top, before, or after a line
+containing the specified search string "xxx".
+<P><B>Examples:</B>
+<PRE>CONFIGSYS="BASEDEV=CRASHSYS.ADD /DOCRASH | UNIQUE(CRASHSYS.ADD) ADDBEFORE(IBM1S506.ADD)"</PRE>
+searches CONFIG.SYS for the line containing <CODE>IBM1S506.ADD</CODE> (the
+IBM IDE driver) and inserts <CODE>BASEDEV=CRASHSYS.ADD / DOCRASH</CODE> right before that
+line.
+<PRE>CONFIGSYS="SET INCLUDE=$(1)\INCLUDE | ADDRIGHT ADDAFTER(SET BOOKSHELF)"</PRE>
+searches CONFIG.SYS for a line starting with <CODE>SET INCLUDE=</CODE>. If such
+a line is found, assuming that the target path of package 1 is "F:\WHATEVER",
+"F:\WHATEVER\INCLUDE" is appended to that line. If that line is not found, a new line
+containing <CODE>SET INCLUDE=F:\WHATEVER\INCLUDE</CODE> is added before the line
+which contains <CODE>SET BOOKSHELF=</CODE>. Whoa.
+
+<BR><DT><CODE>REMOVELINE</CODE>
+<DD>This removes a whole line from CONFIG.SYS. In this case,
+<CODE><I>statement</I></CODE> is taken as a search string. If that string
+is found, the whole line which contains it is removed.
+<P>
+<B>Example:</B>
+<PRE>CONFIGSYS="BASEDEV=CRASHSYS.ADD | UNIQUE(CRASHSYS.ADD) ADDBEFORE(IBM1S506.ADD)"
+CONFIGSYS="BASEDEV=IBM1S506.ADD | REMOVELINE"</PRE>
+replaces IBM1S506.ADD with CRASHSYS.ADD.
+
+<BR><DT><CODE>REMOVEPART</CODE>
+<DD>This removes some data from a line in CONFIG.SYS.
+<P>
+If a <CODE>"="</CODE> character is found in <CODE><I>statement</I></CODE>,
+the CONFIG.SYS line starting with the first part of <CODE><I>statement</I></CODE>
+is searched, and the second part of <CODE><I>statement</I></CODE> is removed.
+(Useful for <CODE>SET PATH=WHATEVER</CODE> and the like.)
+</DL>
+<BR>
+</BODY>
+</HTML>
+

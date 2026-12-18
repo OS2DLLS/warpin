@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>&lt;EXECUTE /&gt;</title>
+	</head>
+
+	<body>
+		Ein <tt>EXECUTE</tt>-Element gibt ein externes Programm an, das nach der Installation ausgefÅhrt werden soll. Dies kann nÅtzlich sein, wenn Sie eine zusÑtzliche Konfiguration durchfÅhren lassen mÅssen, die nicht direkt von WarpIN-SchlÅsselwîrtern unterstÅtzt wird.
+		<p>Dies kann nur in einem <a href="sref_main_PCK.html"><code>PCK</code></a>-Block angegeben werden. Damit legen Sie fest, da·, wenn das Paket, in dem das <a href=""><tt>EXECUTE</tt></a>-Element erscheint, das zur Installation ausgewÑhlt sein mu·, die angegebene ausfÅhrbare Datei ausgefÅhrt wird.</p>
+		<p>Dieses Element ist optional, kann aber mehr als einmal pro <a href="sref_main_PCK.html"><code>PCK</code></a>-Block erscheinen. Wenn mehrere <a href=""><tt>EXECUTE</tt></a>-Elemente erscheinen, werden sie in der Reihenfolge verarbeitet, in der sie angegeben sind.</p>
+		<p><b>Syntax:</b></p>
+		<pre>&lt;EXECUTE
+    EXECFILE=&quot;<i>execfile</i>&quot;
+    [PARAMETERS=&quot;<i>Parameter</i>&quot;]
+    [CONDITION=&quot;{ALWAYS|CONFIGSYS|REGISTERCLASS|CREATEOBJECT}&quot;]
+/&gt;
+</pre>
+		Dies ist ein leeres Element und mu· daher mit einem &quot;/&quot;-Zeichen abgeschlossen werden.
+		<p><b>Attributes:</b></p>
+		<dl>
+			<dt><code>EXECFILE=&quot;<i>execfile</i>&quot;</code>
+			<dd>Erforderlich. Der vollstÑndige Pfad der ausfÅhrbaren Datei, die ausgefÅhrt werden soll. Wenn sich die ausfÅhrbare Datei auf dem <tt>PATH</tt> befindet, kann der vollstÑndige Pfad weggelassen werden.
+			<p><code><i>execfile</i></code> wird in einer separaten Sitzung mit <code>&quot;CMD.EXE /C <i>execfile</i> <i>params</i>&quot;</code> &quot;CMD.EXE /C execfile params&quot; gestartet, so dass Sie auch ein REXX-Skript starten kînnen. Dieses Attribut wird verarbeitet, nachdem alle Dateien entpackt wurden, so da· Sie hier ein Programm angeben kînnen, das Teil des gerade entpackten Pakets ist. HierfÅr wird die <a href="sref_0_macros.html">Makroauflîsung</a> unterstÅtzt.<br>
+			</p>
+			<dt><code>PARAMETERS=&quot;<i>Parameter</i>&quot;</code>
+			<dd>Optional. Parameter fÅr die ausfÅhrbare Datei.<br>
+				<br>
+			<dt><code>CONDITION=&quot;{ALWAYS|CONFIGSYS|REGISTERCLASS|CREATEOBJECT}&quot;</code>
+			<dd>Optional. Gibt die zusÑtzliche Bedingung an, unter der die ausfÅhrbare Datei gestartet wird, wenn das Paket ausgewÑhlt wird. Entsprechend dieser Einstellung werden die entsprechenden KontrollkÑstchen auf der Seite &quot;Konfigurieren&quot; gesetzt (siehe dazu das Element <a href="sref_main_PAGE.html">PAGE</a>). Wenn der Benutzer das entsprechende KontrollkÑstchen deaktiviert, wird das Programm nicht aufgerufen.<br>
+			<ul>
+				<li><code>CONDITION=&quot;ALWAYS&quot;</code>: Es wird kein KontrollkÑstchen gesetzt. Das Programm wird immer ausgefÅhrt, wenn das Paket ausgewÑhlt ist. Dies ist die <b>Standardeinstellung.</b>
+				<li><code>CONDITION=&quot;CONFIGSYS&quot;</code>: Das Programm Ñndert die Datei CONFIG.SYS.
+				<li><code>CONDITION=&quot;REGISTERCLASS&quot;</code>: Das Programm Ñndert die WPS-Klassenliste (durch Registrierung und/oder Ersetzen von Klassen).
+				<li><code>CONDITION=&quot;CREATEOBJECT&quot;</code>: Das Programm erstellt WPS-Objekte.
+			</ul>
+		</dl>
+	</body>
+
+</html>

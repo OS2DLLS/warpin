@@ -1,0 +1,90 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<TITLE>Beispielskript mit REXX    </TITLE>
+</HEAD>
+<BODY>
+		Das folgende ist von PmAs Installationsskript entnommen:
+		<PRE>
+&lt;WARPIN VERSION=0.9&gt;
+&lt;HEAD&gt;
+
+&lt;!--
+  REXX macros
+  ===========
+--&gt;
+
+&lt;REXX NAME="GetPmasPath"&gt;
+  rc=rxFuncAdd('SysLoadFuncs','REXXUTIL','SysLoadFuncs')
+  rc=SysLoadFuncs()
+  pmaspath=WirexxGetEnv('PMAS_INI')
+  if ''=pmaspath then do
+    irc=SysIni('BOTH','FolderWorkareaRunningObjects','ALL:','Objects')
+    BootDrive=left(Objects.1,1)
+    return BootDrive||':\PmAs'
+  end
+  else do
+    cfgpos=lastpos('\CFG',pmaspath)
+    if 0<>cfgpos then
+      pmaspath=left(pmaspath,cfgpos-1)
+    return pmaspath
+  end
+&lt;/REXX&gt;
+
+&lt;REXX NAME=CheckFileExists&gt;
+  rc=rxFuncAdd('SysLoadFuncs','REXXUTIL','SysLoadFuncs')
+  rc=SysLoadFuncs()
+  parse arg fname .
+  archivepath=WirexxGetEnv('WI_ARCHIVE_PATH');
+  fpath=archivepath||fname
+  rc=sysfiletree(fpath,'flist','FT')
+  fmax=flist.0
+  if 0=fmax then
+    rc=WirexxShowMessage('Fehlendes Archiv',,
+         'The required archive '||fname||' could not be found!');
+  return fname
+&lt;/REXX&gt;
+
+&lt;!--
+  Main archive
+  ============
+--&gt;
+
+&lt;PCK INDEX=1
+     PACKAGEID="...."
+     TITLE="...."
+     REQUIRES=2
+     TARGET="=("GetPmasPath")"
+     BASE
+     SELECT
+&gt;...&lt;/PCK&gt;
+
+&lt;!--
+  Basic data
+  ==========
+--&gt;
+
+&lt;PCK INDEX=2
+     PACKAGEID="..."
+     EXTERNAL="=("CheckFileExists PaDat111.WPI")"
+     TITLE="..."
+     REQUIRES=1
+     TARGET="=("GetPmasPath")"
+     BASE
+     SELECT
+&gt;...&lt;/PCK&gt;
+
+>...
+</PRE>
+		<P><B>Einige Bemerkungen hierzu:</B>
+<DL>
+<DT>Die REXX-Funktion <B>GetPmasPath</B>
+			<DD>Es gibt bereits frÅhere Versionen von PmAs, die noch nicht mit WarpIN installiert wurden, so da· sie sich noch nicht in der WarpIN-Datenbank befinden. Der Speicherort einer solchen alten Installation kann Åber die Umgebungsvariable PMAS_PATH ermittelt werden, aber WarpIN konnte diese Informationen ohne die REXX-Erweiterung nicht nutzen. GetPmasPath sucht nach einer vorhandenen Definition von PMAS_PATH und gibt deren Inhalt zurÅck. Wenn eine solche Variable nicht gefunden wird, gibt sie ein \PmAs-Verzeichnis auf dem Boot-Laufwerk als Standardinstallationsverzeichnis zurÅck. Die Funktion wird kurz vor der Auswertung der beiden PCK-Tags aufgerufen und erzeugt das richtige TARGET-Attribut.<br><br>
+			<DT>Die REXX-Funktion <B>CheckFileExists</B>
+			<DD>Das zweite PCK-Tag bezieht sich auf ein Paket in einem externen Archiv (Attribut EXTERNAL) mit dem Attribut REQUIRED. Wenn das externe Archiv nicht gefunden wird, gibt WarpIN eine sehr kryptische Fehlermeldung aus, die dem Benutzer nie eine Vorstellung davon vermitteln wÅrde, was das eigentliche Problem ist. Aus diesem Grund wird der Dateiname zunÑchst an die Funktion CheckFileExists Åbergeben, die eine sinnvollere Fehlermeldung ausgibt.<br><br>
+			<DT><B>Wirexx*</B> Funktionen aufrufen<DD>Beide REXX-Funktionen nutzen REXX-Funktionen, die von WarpIN eingebaut und exportiert werden. Diese sind am PrÑfix &quot;Wirexx&quot; zu erkennen. Siehe &quot;<a href="rexx_3functions.html">Exportierte REXX-Funktionen</a>&quot; fÅr Details.<br><br>
+			<DT>Die <B>WI_ARCHIVE_PATH-</B>Umgebungsvariable<DD>Die Funktion CheckFileExists REXX verwendet die Umgebungsvariable WI_ARCHIVE_PATH: Diese Variable wird von WarpIN vor der AusfÅhrung von REXX-Code temporÑr gesetzt und enthÑlt den Pfad, in dem die erste Archivdatei (*.WPI) gefunden wurde, um nach EXTERNEN Archiven im gleichen Pfad zu suchen. (Anmerkung: Auf den Wert dieser Variable kann nur mit der WirexxGetEnv()-Funktion zugegriffen werden, nicht auf andere Weise, um Umgebungsvariablen aus REXX zu lesen, da sie nur temporÑr innerhalb der WarpIN-Laufzeit gespeichert wird!)</DL>
+</BODY>
+</HTML>

@@ -1,0 +1,32 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Beispiele</title>
+	</head>
+
+	<body>
+		Um einige einfache Beispiele fÅr die Verwendung von <tt>WIC.EXE</tt> zu sehen, geben Sie <tt>wic -ha</tt> auf der Kommandozeile ein.
+		<p>Diese Seite zeigt Ihnen, wie Sie die erweiterten Befehlszeilenoptionen von <tt>WIC.EXE</tt> verwenden kînnen, deren Verwendung mîglicherweise nicht offensichtlich ist. Angenommen, Sie mîchten ein Archiv mit zwei Paketen erstellen, eines fÅr das sprachunabhÑngige Material (genannt &quot;Programm&quot;) und eines fÅr den nationalen Sprachsupport (genannt &quot;NLS&quot;, mit Ressourcen und Dokumentation). Weiterhin gehen wir davon aus, da· Ihr Programm PROGRAM.EXE hei·t und beim Start eine NLS-DLL lÑdt, die sprachabhÑngige PM-Ressourcen enthÑlt.</p>
+		<p>Der einfachste Weg, dies zu erreichen, ist, zwei temporÑre Verzeichnisse auf Ihrer Festplatte zu erstellen, eines fÅr jedes Paket, genannt z.B. PROGRAM und NLS. In jedes Verzeichnis legen Sie die Dateien so ab, wie sie spÑter auf der Festplatte des Benutzers entpackt wÅrden (auch wenn die Zielverzeichnisse fÅr beide Pakete spÑter gleich sein werden). Beispiel:</p>
+		<pre>
+ TEMP
+   +-- PROGRAM (SprachunabhÑngiges Paket, Index 1)
+   |     +-- BIN   (Dateien: PROGRAM.EXE)
+   |     +-- CONFIG (Dateien: PROGRAM.CFG, config text file)
+   |
+   +-- NLS (National Language Support Package, Index 2)
+         |         (Dateien: README.TXT)
+         +-- BIN   (Dateien: PROG001.DLL -- PM NLS resources)
+         +-- HELP  (Dateien: PROG001.INF, PROG001.HELP)
+</pre>
+		Platzieren Sie nun Ihr Installationsskript (genannt <tt>PROGRAM.WIS</tt>) im Åbergeordneten <tt>TEMP</tt>-Verzeichnis. Um ein Archiv mit dem Namen <tt>PROGRAM.WPI</tt> zu erstellen, wechseln Sie in das Verzeichnis <tt>TEMP</tt> und geben Sie ein:
+		<p><code>wic -a program.wpi 1 -cprogram -r * 2 -cnls -r * -s program.wis</code></p>
+		<p>Dadurch werden die beiden Pakete in <tt>PROGRAM.WPI</tt> erstellt, die zu <tt>PROGRAM</tt> und <tt>NLS</tt> wechseln, bevor die Dateien gepackt werden, und in die Unterverzeichnisse zurÅckkehren. Im Skript sollten Sie fÅr die beiden Pakete das gleiche Zielverzeichnis angeben und das Attribut BASE mit dem <a href="sref_main_PCK.html"><code>PCK</code></a>-Element so einstellen, da· sich beide Pakete immer im gleichen Zielverzeichnis befinden. Der Benutzer erhÑlt dann drei Unterverzeichnisse im Zielpfad, genannt <tt>BIN</tt>, <tt>CONFIG</tt> und <tt>HELP</tt>, und die Datei <tt>README.TXT</tt> befindet sich im Zielverzeichnis selbst.</p>
+		<p>GrundsÑtzlich wird so z.B. das XWorkplace-Archiv selbst erstellt. Um diesen Prozess zu automatisieren, habe ich einige Batch-Dateien erstellt, die automatisch diese temporÑren Verzeichnisse erstellen, die wiederhergestellten Dateien an die richtigen Stellen kopieren und <tt>WIC.EXE</tt> aufrufen, damit ich nicht versehentlich eine Datei im Archiv vergesse.<br>
+		</p>
+	</body>
+
+</html>

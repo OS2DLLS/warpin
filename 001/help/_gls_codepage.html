@@ -1,0 +1,90 @@
+<HTML NOSUBLINKS="0" NOSUBLINKS="_">
+<HEAD>
+    <TITLE>
+        Glossary: Codepages and Unicode
+    </TITLE>
+</HEAD>
+<BODY>
+A <B>codepage</B> is a table that correlates <B>codepoints</B> to <B>glyphs</B>.
+A codepoint is the numerical index into the codepage, while the glyph is the
+image of a character that is displayed. As a result, any application that
+performs traditional text display needs to specify both codepage and codepoint
+to the operating system in order to display a glyph correctly.
+
+<P>Single-byte
+codepages (which are used in Western European and American countries)
+assign the codepoints from 0 to 255, while multi-byte codepages that are
+primarily used in Asian countries can assign codepoints above that to support
+the many characters that are used in Asian languages.
+
+<P>Historically, all codepages are based on the American Standard Code for
+Information Interchange (ASCII). This standard assigns the codepoints from 0x20
+to 0x7F (32--127) only. As a result, those codepoints are the same in all
+codepages, which means that English texts which do not contain any special
+characters will display correctly under any codepage.
+For example, ASCII 0x41 (65) will always be a capital A letter, and ASCII 0x20
+(32) will always be a space.
+
+<P>However, there is great variety in the assignments for codepoints above
+127. This is the reason why some characters will be distorted when the
+wrong codepage is used. For example, codepage 850 assigns the German o-umlaut
+character to 0x94 (148), but codepage 1004 uses 0xF6 (246) instead.
+Things become even more complicated with Asian languages which have too many
+characters to fit in a single byte.
+
+<P>To overcome this historical stupidity which has led to so much confusion
+and distorted e-mails, the <B>Unicode</B> standard was set up which no longer
+relies on byte values, but assigns codepoints up to the tens of thousands.
+As of 2002, Unicode 3.1 defines 94,140 codepoints for almost any language and
+country that you can think of (see
+<A HREF="http://www.unicode.org/">www.unicode.org</A> for details).
+As a result, if an application is Unicode-enabled, it no longer needs to care
+about codepages. To display a glyph, it only needs the Unicode codepoint.
+
+<P>Per definition, Unicode no longer knows a maximum codepoint value
+either, as codepages do. Essentially, Unicode codepoints can have any value
+and thus need to be encoded. WarpIN uses UTF-8 internally, which is a
+definition of how to encode multi-byte values in single bytes. This has the
+advantage that, from a programmer's point of view, much of the traditional
+character processing will still work.
+
+<P>Under OS/2, the default codepage is set with the
+<A HREF="cmdref.inf#codepage"><CODE>CODEPAGE</CODE></A> statement
+in the <CODE>CONFIG.SYS</CODE> file.
+In the U.S. and western European countries, commonly used codepages are:
+
+<UL><LI><B>437:</B> This is the traditional, US-centric, original IBM-PC codepage.
+Its use can no longer be recommended because it is lacking many international
+characters. Neither does it have support for the Euro currency symbol.
+
+<P><LI><B>850:</B> This is the traditional international codepage used by OS/2.
+Compared to 437, it has more international characters and is thus the
+standard OS/2 codepage for many countries. It works quite well as long as you
+don't have to deal with files from other operating systems (see below).
+
+<P><LI><B>819 (ISO/IEC 8859-1:1998 -- Latin-1):</B> This is the codepage used
+under most Unix systems and is the de-facto international standard adopted
+by ISO. However, with this codepage, the codepoints from 0x80 to 0x9F (128--159)
+are used for control commands instead of glyphs. Most international characters
+are completely different from codepage 850, so most non-English texts encoded
+in Latin-1 will be distorted when displayed with codepage 850.
+
+<P>Note that the Unicode codepoints from 0 to 0xFF (255) are the same as
+under Latin-1.
+
+<P><LI><B>1004, 1252 (Windows Latin-1):</B> These two codepages are used by
+Windows 3.x and newer. Essentially, they are the same as ISO Latin-1, except
+that the codepoints from 0x80 to 0x9F (128--159) are not used for control
+commands. Instead, Microsoft assigned glyphs to them that are useful for decent
+text typesetting (such as the ellipsis and proper opening and closing quotation
+marks).  Codepages 1004 and 1252 differ only in the assignment of codepoint
+0xAF (175). I am unsure which codepage is actually used under Windows.
+</UL>
+For a list of the default codepages for many countries that OS/2 supports,
+see the
+<A HREF="cmdref.inf#country"><CODE>COUNTRY</CODE></A> command in the OS/2 Command Reference.
+
+<BR>
+</BODY>
+</HTML>
+

@@ -1,0 +1,73 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        La base de datos global
+    </TITLE>
+</HEAD>
+<BODY>
+Al instalar programas, WarpIN sigue la pista de todos los cambios hechos al
+sistema en una base de datos global.
+
+<P>La informaci¢n en la base de datos global incluye:
+
+<UL><LI>el directorio destino de los archivos instalados y una lista de
+todos los archivos copiados, incluyendo la fecha y hora de creaci¢n tal como se
+almacen¢ en el archivo de instalaci¢n para que WarpIN pueda averiguar si se han
+sobreescrito tras la instalaci¢n;
+
+<P><LI>la fecha de la instalaci¢n;
+
+<P><LI>todos los cambios que se hicieran al archivo <CODE>CONFIG.SYS</CODE>;
+
+<P><LI>todos los cambios que se hicieran a los archivos INI del sistema (por
+omisi¢n <CODE>OS2.INI</CODE> y <CODE>OS2SYS.INI</CODE>);
+
+<P><LI>los objetos del WPS que se crearan;
+
+<P><LI>las clases del WPS que se instalaran o sustituyeran.
+
+</UL>
+
+Por supuesto, no toda la informaci¢n anterior tiene que estar disponible para
+cada programa instalado, p.e. cuando no se realicen cierto tipo de cambios.
+
+<P>Para <B>acceder a la base de datos global</B>, simplemente inicie WarpIN por
+s¡ mismo, sin par metros (es decir, pulse dos veces sobre el objeto de programa
+de WarpIN o el archivo <CODE>WARPIN.EXE</CODE>, o tecleando
+<CODE>WARPIN.EXE</CODE> en un indicador de mandatos).
+
+<P>WarpIN mostrar  entonces todos los paquetes instalados alguna vez en una
+ventana dividida en vertical. A la izquierda se pueden ver todos los paquetes
+instalados. Seleccionando un paquete, se muestra informaci¢n adicional en la
+parte de abajo y la mitad derecha de la ventana.
+
+<P><IMG SRC="database.gif">
+
+<P>Puede pulsar con el <B>segundo bot¢n</B> del rat¢n sobre cualquier
+elemento de la mitad izquierda o el espacio en blanco de la ventana para abrir
+un men£ de contexto que contiene las funciones de base de datos. Las funciones
+disponibles son:
+
+<UL>
+<LI><B>Verificaci¢n:</B> compara los datos almacenados sobre los archivos
+instalados con los de los verdaderos archivos que hay en el sistema. Se listan
+cualesquiera diferencias (archivos que falten, fechas cambiadas, entradas
+ausentes del archivo <CODE>CONFIG.SYS</CODE>, etc.) y se puede guardar el
+resultado en un archivo de texto. Esto podr¡a ser £til para averiguar el motivo
+si una aplicaci¢n ha dejado de funcionar.
+
+<P><LI><B>Desinstalaci¢n:</B> intentar  deshacer todos los cambios hechos al
+sistema (es decir, borrar los archivos que se instalaron, entradas en el
+archivo <CODE>CONFIG.SYS</CODE>, desregistrar clases del WPS, etc.).
+
+<P><LI><B>Quitar de la base de datos:</B> simplemente eliminar  la informaci¢n
+sobre un paquete dado de la base de datos global. Esto podr¡a resultar £til si
+ha borrado archivos independientemente y la base de datos contiene entradas
+in£tiles. Sin embargo, al quitar esta informaci¢n de la base de datos WarpIN ya
+no podr  realizar las funciones anteriores sobre este paquete, de modo que
+util¡cela con precauci¢n.
+
+</UL>
+<BR>
+</BODY>
+</HTML>

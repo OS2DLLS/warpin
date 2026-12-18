@@ -1,0 +1,75 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;CLEARPROFILE /&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+A <CODE>CLEARPROFILE</CODE> element specifies profile (INI) data
+which should be deleted on de-installation of a package.
+
+<P>This can only be specified in a
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> block and defines that if
+the package in which the <CODE>CLEARPROFILE</CODE> element appears is
+later de-installed, the specified profile data should be deleted.
+
+<P>This element is optional, but can appear more than once per <CODE>PCK</CODE> block.
+If several <CODE>CLEARPROFILE</CODE> elements appear, they are processed in the
+order in which they are specified.
+
+<P>Note that this element is only for de-installation.
+If you wish to write string data into a profile, use
+<A HREF="sref_pck_WRITEPROFILE.html"><CODE>WRITEPROFILE</CODE></A>.
+
+<P>We strongly recommend specifying this attribute if your application stores
+additional data in the system profiles (other than that added by the
+<A HREF="sref_pck_WRITEPROFILE.html"><CODE>WRITEPROFILE</CODE></A> element).
+For example, if your application writes
+its settings to the user profile (usually <CODE>OS2.INI</CODE>), this should
+be cleaned up upon de-installation.
+
+<P><B>Syntax:</B>
+
+<PRE>&lt;CLEARPROFILE
+    PROFILE="<I>profile</I>"
+      APPLICATION="<I>app</I>"
+        [KEY="<I>key</I>"]
+/&gt;
+</PRE>
+
+This is an empty element and must therefore be terminated with a <CODE>"/"</CODE>
+character.
+
+<P><B>Attributes:</B>
+
+<DL>
+<DT><CODE>PROFILE="<I>profile</I>"</CODE>
+<DD>Required. The profile (INI) file to work on.
+This can be <CODE>"USER"</CODE> or <CODE>"SYSTEM"</CODE>
+for the user or system profiles (usually <CODE>OS2.INI</CODE> and
+<CODE>OS2SYS.INI</CODE>) or an explicit full path specification of an INI file.
+<P>This supports <A HREF="sref_0_macros.html">macro resolution.</A>
+
+<BR><DT><CODE>APPLICATION="<I>app</I>"</CODE>
+<DD>Optional. The application to be cleaned up
+in <CODE><I>profile</I></CODE>.
+
+<BR><DT><CODE>KEY="<I>key</I>"</CODE>
+<DD>Optional. The key to be deleted in
+<CODE><I>app</I></CODE> of <CODE><I>profile</I></CODE>.
+If this is specified, <CODE><I>app</I></CODE> must be specified as well.
+If this is not specified, the whole application is deleted.
+</DL>
+
+<P><B>Example:</B> This will delete the "SuperWord" application in the user
+profile (usually <CODE>OS2.INI</CODE>) on de-installation, including all keys
+which might be present in there.
+
+<PRE>&lt;CLEARPROFILE
+    PROFILE="USER"
+    APPLICATION="SuperWord"
+/&gt;
+</PRE>
+</BODY>
+</HTML>
+

@@ -1,0 +1,80 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Liste der Automatisierungsvariablen</title>
+	</head>
+
+	<body>
+		Um den Installationsprozess fÅr ein bestimmtes Paket zu automatisieren, listet diese Seite zusÑtzliche von WarpIN erkannte Umgebungsvariablen auf.
+		<p>Automatisierungsvariablen werden beim Start von WarpIN geprÅft. Wenn Sie also vor dem Start von WarpIN eine dieser Variablen setzen, Ñndert WarpIN sein Verhalten wÑhrend der Installation.</p>
+		<p>Alle diese Variablen werden in einem CID-Skript gesetzt, das wÑhrend einer regulÑren WarpIN-Installation auf der Seite &quot;Konfigurieren&quot; erstellt wird. Infolgedessen kînnen Sie eine regulÑre WarpIN-Installation fÅr ein Archiv durchfÅhren, das CID-Skript auf der Seite &quot;Konfigurieren&quot; speichern und dann dieses CID-Skript fÅr nachfolgende Installationen verwenden, um Zeit zu sparen.</p>
+		<p>Die folgenden Umgebungsvariablen fÅr die Automatisierung sind derzeit definiert:</p>
+		<dl>
+			<dt><code>SET WARPIN_DISPLAYPAGES={YES|NO}</code>
+			<dd>Hiermit wird festgelegt, ob WarpIN die Installationsseiten Åberhaupt anzeigt.
+			<p>Wenn <code>YES</code> angegeben ist (was der Standard ist), erhalten Sie die regulÑre Installationsreihenfolge mit allen im Installationsskript des Archivs angegebenen Seiten (EinfÅhrung, Readme, Paketauswahl usw., auch wenn Sie die Standardwerte mit den anderen Variablen unten Ñndern kînnen).</p>
+			<p>Wenn <code>NO</code> angegeben ist, springt WarpIN direkt in den Installationsprozess, ohne dass Sie weitere Eingriffe vornehmen kînnen (au·er durch DrÅcken der SchaltflÑche &quot;Cancel&quot;).</p>
+			<p>Geben Sie zuerst <code>JA</code> an, um Ihre Installationsvariablen zu testen. Wenn Sie sicher sind, da· alles gut funktioniert, Ñndern Sie es auf <code>NEIN</code>.<br>
+			</p>
+			<p></p>
+			<dt><code>SET WARPIN_IGNOREDEPENDENCIES={YES|NO}</code>
+			<dd>Setzen Sie dies auf <code>YES</code>, um die PaketabhÑngigkeitsprÅfungen von WarpIN zu umgehen (d.h. die PrÅfung auf erforderliche Pakete, wie sie mit dem Attribut <code>REQUIRES</code> des <a href="sref_main_PCK.html">PCK</a>-Elements angegeben sind).
+			<p>Die Voreinstellung ist <code>NO</code>.</p>
+			<p>Dies ist nur als letzter Ausweg gedacht; normalerweise sollten Sie die AbhÑngigkeitsprÅfungen nicht deaktivieren.<br>
+			</p>
+			<p></p>
+			<dt><code>SET WARPIN_SELECTPACKAGE<i>x</i>={INSTALL|DEINSTALL|IGNORE}</code>
+			<dd>Setzt den Selektionsstatus des Pakets mit dem Index <i>x</i>, abhÑngig vom Argument.
+			<p>Der Standardauswahlzustand wird vom Autor des Archivs im Installationsskript festgelegt und hÑngt auch davon ab, ob das Paket bereits installiert ist.</p>
+			<p>Um ein Paket fÅr die Installation auszuwÑhlen, verwenden Sie <code>INSTALL</code>. Zur Deinstallation verwenden Sie <code>DEINSTALL</code>. Um ein Paket allein zu lassen (d.h. nicht zu installieren, wenn es nicht installiert ist, und nicht zu deinstallieren, wenn es installiert ist), geben Sie <code>IGNORE</code> an.</p>
+			<p>WarpIN wird mit einer Fehlermeldung beendet, wenn die hier angegebene Auswahl gegen PaketabhÑngigkeiten verstî·t (z.B. wenn Sie versuchen, ein Paket zu deinstallieren, das von anderen Paketen benîtigt wird), es sei denn, Sie setzen auch <code>WARPIN_IGNOREDEPENDENCIES</code> auf <code>YES</code> (oben).</p>
+			<p>Beachten Sie, da· Sie, wenn der Autor des Archivs das <code>NODESELECT</code>-Attribut mit einem <a href="sref_main_PCK.html">PCK</a>-Tag angegeben hat, es auch mit dieser Variablen nicht deaktivieren kînnen.<br>
+			</p>
+			<p></p>
+			<dt><code>SET WARPIN_TARGETPATH<i>x</i>=<i>Pfad</i></code>
+			<dd>Hiermit wird der Zielpfad fÅr das Paket mit dem Index x festgelegt. Der Standard wird im Installationsskript fÅr das Paket des Archivs angegeben. Wenn Sie den Pfad fÅr ein Paket festlegen, bei dem das <code>BASE</code>-Attribut in seinem <a href="sref_main_PCK.html">PCK</a>-Element gesetzt ist, werden die anderen Pfade automatisch aktualisiert.<br>
+				<br>
+			<dd>
+			<dt><code>SET WARPIN_UPDATECONFIGSYS={YES|NO}</code>
+			<dd>Dadurch hat WarpIN die Datei CONFIG.SYS aktualisiert. Beachten Sie, da· dies nur dann eine Wirkung hat, wenn die zu installierenden Pakete solche Informationen enthalten. Die Voreinstellung ist <code>YES</code>.<br>
+				<br>
+			<dd>
+			<dt><code>SET WARPIN_INSTALLWPSCLASSES={YES|NO}</code>
+			<dd>Dadurch mu· WarpIN zusÑtzliche WPS-Klassen installieren. Beachten Sie, da· dies nur dann eine Wirkung hat, wenn die zu installierenden Pakete solche Informationen enthalten. Die Voreinstellung ist <code>YES</code>.<br>
+				<br>
+			<dd>
+			<dt><code>SET WARPIN_CREATEWPSOBJECTS={YES|NO}</code>
+			<dd>Dies hat zur Folge, da· WarpIN WPS-Objekte erstellt. Beachten Sie, da· dies nur dann eine Wirkung hat, wenn die zu installierenden Pakete solche Informationen auch enthalten. Die Voreinstellung ist <code>YES</code>.<br>
+				<br>
+			<dd>
+			<dt><code>SET WARPIN_IFSAMEDATE={PROMPT|SKIP|OVERWRITE}</code><br>
+				<code>SET WARPIN_IFEXISTINGOLDER={PROMPT|SKIP|OVERWRITE}</code><br>
+				<code>SET WARPIN_IFEXISTINGNEWER={PROMPT|SKIP|OVERWRITE}</code><br>
+				<code>SET WARPIN_IFLOCKED={PROMPT|SKIP|UNLOCK}</code>
+			<dd>Die ersten drei Variablen geben das Verhalten von WarpIN an, wenn bereits eine Datei existiert, insbesondere ob WarpIN den Benutzer im Dialogfeld &quot;Datei existiert&quot; nach einer Antwort fragt. Bevor WarpIN eine Datei auf die Festplatte schreibt, prÅft es, ob diese Datei bereits existiert. Wenn ja, werden die letzten Schreibdaten der Datei auf der Festplatte und die im Archiv verglichen. AbhÑngig vom Ergebnis gilt eine der drei Variablen.<br>
+			<dd>
+			<p>FÅr jeden von ihnen haben die Optionen folgende Bedeutung:</p>
+			<ul>
+				<li><code>PROMPT</code>: den Dialog &quot;Datei existiert&quot; anzeigen, damit der Benutzer eine Aktion fÅr diese Datei auswÑhlen kann.
+				<li><code>SKIP</code>: Åberspringen der Datei, nicht auffordern.
+				<li><code>OVERWRITE</code>: Åberschreiben der datei, nicht nachfragen.
+			</ul>
+			<p>Die vierte Variable gibt an, was passiert, wenn die zu Åberschreibende Datei als &quot;geîffnet&quot; gesperrt ist.</p>
+			<p>Es gelten folgende Standardwerte:</p>
+			<pre>SET WARPIN_IFSAMEDATE=OVERWRITE
+SET WARPIN_IFEXISTINGOLDER=OVERWRITE
+SET WARPIN_IFEXISTINGNEWER=PROMPT
+SET WARPIN_IFLOCKED=PROMPT</pre>
+			Diese Standardwerte kînnen vom Benutzer im WarpIN-Dialog &quot;BestÑtigungen&quot; geÑndert werden. Die Angabe dieser Umgebungsvariablen Åberschreibt jedoch die Auswahl in diesem Dialog.<br>
+			<br>
+			<p></p>
+			<dt><code>SET WARPIN_LOGFILEPATH=<i>Pfad</i></code>
+			<dd>Dies Åberschreibt die Einstellung der Protokolldatei, wie sie im Dialogfeld WarpIN &quot;Einstellungen&quot; angegeben ist. <code><i>Pfad</i></code> muss der voll qualifizierte Dateiname der WarpIN-Logdatei sein (z.B. <code>C:\OS2\INSTALL\WARPIN.LOG</code>). Die Datei wird erstellt, wenn sie nicht existiert. Wenn vorhanden, werden neue EintrÑge nach unten angehÑngt.<br>
+			<dd>
+		</dl>
+	</body>
+
+</html>

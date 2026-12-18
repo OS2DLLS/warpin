@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>&quot;Hinzufgen&quot;-Modus</title>
+	</head>
+
+	<body>
+		Der &quot;Hinzufgen&quot;-Modus wird durch das Angeben des Parameters <code>-a</code> aktiviert.
+		<p>Die Syntax ist wie folgt:</p>
+		<p><code>wic <i>Archiv</i> -a {<i>pckno</i> [-r] [-c<i>dir</i>] <i>Dateimaske</i>...}...</code></p>
+		<p>Das ist etwas komplex, aber flexibel. Die Parameter fr diesen Modus sind:</p>
+		<dl>
+			<dt><code><i>Archiv</i></code>
+			<dd>Der Archivname, der erstellt oder aktualisiert werden soll (Standarderweiterung ist <tt>.WPI</tt>).<br>
+			<dt><code><i>pckno</i></code>
+			<dd>Die Paketnummer, die im Archiv erstellt oder aktualisiert wird. Das beginnt einen neuen <b>Paketblock</b> (alles zwischen <code>{...}</code> in derÿSyntax hier darber). Diese muá als Dezimalzahl angegeben werden und dem INDEX-Attribut des jeweiligen <a href="sref_main_PCK.html"><code>PCK</code></a>-Elements im Skript entsprechen.
+			<p>Wann immer <tt>WIC.EXE</tt> auf eine eigenst„ndige Dezimalzahl in der Befehlszeile st”át, geht es davon aus, daá die folgenden Parameter das Paket mit dieser Zahl beeinflussen (Start eines neuen Paketblocks). Es muá mindestens einen Paketblock in der Befehlszeile geben, aber Sie k”nnen mehrere angeben, um mehrere Pakete gleichzeitig erstellen zu lassen.<br>
+			</p>
+			<dt><code>-r</code>
+			<dd>Aktiviert die Verzeichnisrekursion fr den aktuellen Paketblock und die folgende <code><i>Dateimaske</i></code>.
+			<p>Dies kann erst nach der Angabe einer <i><tt>pckno</tt></i> erscheinen und wirkt sich nur auf diesen Paketblock aus, d.h. fr die n„chste <i><tt>pckno</tt></i> wird die Rekursion wieder deaktiviert.<br>
+			</p>
+			<dt><code>-c<i>dir</i></code>
+			<dd>Wechselt in das Verzeichnis dir fr den aktuellen Paketblock, bevor die Dateien gem„á der <i><tt>Dateimaske</tt></i> gesammelt werden. Dieses Verzeichnis kann entweder ein Unterverzeichnis oder eine absolute Pfadangabe sein (alles, was mit dem <tt>CD</tt>-Befehl gltig w„re). Dies ist hilfreich, um Archive mit mehreren Paketen aus mehreren Unterverzeichnissen zu erstellen.
+			<p>Dies kann erst nach der Angabe einer <i>pckno</i> erscheinen und wirkt sich nur auf diesen Paketblock aus. Fr jeden Paketblock startet <tt>WIC.EXE</tt> wieder aus dem aktuellen Verzeichnis (aus dem <tt>WIC.EXE</tt> gestartet wurde). Daher wird fr jedes Paket <i><tt>dir</tt></i> als relativ zum aktuellen Verzeichnis betrachtet.</p>
+			<p>Weitere Informationen hierzu k”nnen Sie den <a href="wic_9examples.html">Beispielen</a> entnehmen.<br>
+			</p>
+			<dt><code><i>Dateimaske</i></code>
+			<dd>Erforderlich. Die Dateimaske, mit der Dateien fr den aktuellen Paketblock gesammelt werden sollen. Dies untersttzt die Wildcards ? und * und funktioniert somit wie beim Befehl <tt>DIR</tt>.
+			<p>Dies kann erst nach der Angabe einer <i><tt>Pckno</tt></i> erscheinen. Es muá zumindest eine <i><tt>Dateimaske</tt></i> pro Paketblock vorhanden sein, aber Sie k”nnen auch mehrere pro Paket angeben, z.B. <tt>*.exe</tt> <tt>*.dll</tt>.</p>
+		</dl>
+	</body>
+
+</html>

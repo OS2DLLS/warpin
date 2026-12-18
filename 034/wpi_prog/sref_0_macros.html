@@ -1,0 +1,108 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Resoluci¢n de macros
+    </TITLE>
+</HEAD>
+<BODY>
+Algunos atributos de los elementos
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> admiten las llamadas
+®<B>macros</B>¯.
+
+<P>Las macros son espec¡ficas de WarpIN y no definidas por XML, pero esto no
+viola la especificaci¢n XML. A diferencia de las entidades XML internas, las
+macros s¢lo se resuelven tras validarse y analizarse con ‚xito toda la
+secuencia de instalaci¢n. Se pueden utilizar para insertar datos variables
+desconocidos antes del momento de la instalaci¢n en el sistema del usuario.
+
+<P>La siguiente lista muestra las macros definidas actualmente. Note que las
+macros s¢lo se resuelven si la documentaci¢n afirma expl¡citamente que un
+elemento admite la resoluci¢n de macros.
+
+<P>WarpIN resuelve las macros en el orden de esta lista. Note que las
+comillas no forman parte de la definici¢n de las macros.
+
+<OL><LI>®<CODE>?:\</CODE>¯: si se encuentra, el car cter ®?¯ se sustituir  con
+la letra de la <B>unidad de arranque de OS/2</B>. Esto es £til si necesita
+situar archivos en los directorios de sistema de OS/2.
+
+<P><B>Ejemplo:</B>
+
+<P><CODE>&lt;PCK ... TARGET="?:\OS2\DLL" FIXEDPATH="YES"&gt;</CODE> especifica
+para un paquete el directorio destino <CODE>\OS2\DLL</CODE> de la unidad de
+arranque, sin que pueda cambiarse.
+
+<P><LI>®<CODE>$(<I>i</I>)</CODE>¯<BR>
+<CODE>®$(/<I>i</I>)¯</CODE><BR>
+(siendo ®<CODE><I>i</I></CODE>¯ un <B>¡ndice de paquete</B>): se sustituir 
+con el directorio de destino del paquete de ¡ndice ®<CODE><I>i</I></CODE>¯.
+
+<P>Si el primer car cter es una barra hacia adelante (®<CODE>/</CODE>¯), la v¡a
+de acceso resultante se convertir  a la convenci¢n UNIX, es decir todas las
+contrabarras (®\¯) se convertir n en barras hacia adelante. Esto es £til si
+necesita las barras en estilo UNIX, p.e. para variables de entorno y
+programas portados utilizando con EMX (v0.9.6).
+
+<P><B>Ejemplo:</B>
+
+<PRE>&lt;PCK ... &gt;
+    &lt;CREATEOBJECT
+        CLASSNAME="WPProgram"
+        TITLE="SuperWord"
+        LOCATION="&lt;WP_DESKTOP&gt;"
+        SETUP="EXENAME=$(1)\bin\suprword.exe;OBJECTID=&lt;SUPERWORD&gt;"
+    /&gt;
+&lt;/PCK&gt;
+</PRE>
+
+crea un objeto de programa en el Escritorio para el ejecutable que reside en el
+subdirectorio <CODE>bin</CODE> de la v¡a de instalaci¢n del paquete 1.
+
+<P><LI>®<CODE>$(<I>autor</I>\<I>aplicaci¢n</I>\<I>paquete</I>)¯</CODE><BR>
+®<CODE>$(/<I>autor</I>\<I>aplicaci¢n</I>\<I>paquete</I>)</CODE>¯<BR>
+se sustituir  por la v¡a de acceso del paquete con este ID si est  instalado en
+el sistema. Para que esto funcione correctamente, deber¡a a¤adir tambi‚n un
+elemento <A HREF="sref_pck_REQUIRES.html"><CODE>REQUIRES</CODE></A> al elemento
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> para que se pueda
+mostrar un mensaje de error si este paquete no est  instalado.
+
+<P>Si el primer car cter es una barra hacia adelante (®<CODE>/</CODE>¯), la v¡a
+de acceso resultante se convertir  a la convenci¢n UNIX, es decir todas las
+contrabarras (®\¯) se convertir n en barras hacia adelante. Esto es £til si
+necesita las barras en estilo UNIX, p.e. para variables de entorno y
+programas portados utilizando con EMX (v0.9.6).
+
+<P>Esto s¢lo se puede usar para referenciar paquetes que se han instalado
+previamente, no para referenciar paquetes del mismo archivador. En este
+caso, simplemente utilice el ¡ndice decimal, como se describe m s arriba.
+
+<P><LI><CODE>$(<I>ent</I>)</CODE> (donde <CODE><I>ent</I></CODE> es una
+<B>variable de entorno</B>): esto se sustituir  por el valor de la variable de
+entorno <CODE><I>ent</I></CODE>.
+
+<P>Note que siempre que WarpIN encuentra una cadena ®<CODE>$(xxx)</CODE>¯ en un
+lugar que admita resoluci¢n de macros, y si ®xxx¯ no es un n£mero decimal
+(como m s arriba) y no contiene una contrabarra (®<CODE>\</CODE>¯), se supone
+que se refiere a una variable de entorno.
+
+<P>Si la variable de entorno no se puede resolver, WarpIN solicita al usuario
+que introduzca un valor. Se recomienda declarar tales variables de entorno
+usando el elemento <A
+HREF="sref_main_VARPROMPT.html"><CODE>VARPROMPT</CODE></A>.
+
+<P>WarpIN predefine algunas variables de entorno que se pueden usar de forma
+segura desde las secuencias de instalaci¢n. Consulte ®<A
+HREF="env_2script.html">Lista de variables de la secuencia</A>¯ para m s
+detalles.
+
+<P><B>Ejemplo:</B>
+<PRE>&lt;PCK ... TARGET="$(MMBASE)\DLL" FIXEDPATH="YES"&gt;
+...
+&lt;/PCK&gt;
+</PRE> especifica como directorio destino para un paquete el subdirectorio
+<CODE>DLL</CODE> del directorio de sistema de MMPM/2. Normalmente esta variable
+se establece en <CODE>CONFIG.SYS</CODE> si MMPM/2 est  instalado.
+</OL>
+</BODY>
+</HTML>
+

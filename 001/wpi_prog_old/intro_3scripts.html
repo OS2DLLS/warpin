@@ -1,0 +1,61 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Installation Scripts
+    </TITLE>
+</HEAD>
+<BODY>
+Each archive should contain exactly one installation script. If it does not,
+WarpIN will complain when it is started with this archive as a parameter.
+<P>An installation script is a plain text file in an HTML-like
+syntax which describes the archive (and the packages therein).
+When WarpIN is started with an archive as a parameter, it first reads the script
+from the archive to find out more about the
+archive. What is displayed in the WarpIN dialogs depends on this script.
+<P>The script allows you to specify the package titles, dependencies between the
+packages, packages that are required to be installed already, version information,
+de-install information, CONFIG.SYS changes, WPS classes to be registered and so forth.
+<P>Installation scripts use an <B>HTML-like syntax.</B> Note that this applies
+only to the syntax, not the semantics. WarpIN does not use many "real" HTML tags,
+just the overall style with the angle brackets to indicate tags.
+<P>The whole script must be enclosed in
+<A HREF="tags_5WARPIN.html"><CODE>&lt;WARPIN&gt; ... &lt;/WARPIN&gt;</CODE></A> tags.
+<P>
+Within these tags, there is a
+<A HREF="tags_5HEAD.html"><CODE>&lt;HEAD&gt; ... &lt;/HEAD&gt;</CODE></A> block (which declares
+the packages in the archive) and a
+<A HREF="tags_5BODY.html"><CODE>&lt;BODY&gt; ... &lt;/BODY&gt;</CODE></A> block, which
+describes the pages to be displayed to the user.
+<P>Here's an overview with links to the tags reference information:
+<PRE>
+<A HREF="tags_5WARPIN.html">&lt;WARPIN&gt;</A>
+  <A HREF="tags_5HEAD.html">&lt;HEAD&gt;</A>
+    &lt;!-- here come the packages --&gt;
+    <A HREF="tags_5PCK.html">&lt;PCK INDEX=...
+         PACKAGEID=...
+         TITLE=...
+         TARGET=...
+         &gt;</A>Package title 1<A HREF="tags_5PCK.html">&lt;/PCK&gt;</A>
+    ...
+  <A HREF="tags_5HEAD.html">&lt;/HEAD&gt;</A>
+
+  <A HREF="tags_5BODY.html">&lt;BODY&gt;</A>
+
+    &lt;!-- here comes page 1 --&gt;
+    <A HREF="tags_5PAGE.html">&lt;PAGE INDEX=1 TYPE=... &gt;</A>
+      <A HREF="tags_5NEXTBUTTON.html">&lt;NEXTBUTTON TARGET=2&gt;</A>~Next<A HREF="tags_5NEXTBUTTON.html">&lt;/NEXTBUTTON&gt;</A>
+      <A HREF="tags_5TEXT.html">&lt;TEXT&gt;</A>
+        Text of page 1
+      <A HREF="tags_5TEXT.html">&lt;/TEXT&gt;</A>
+
+    <A HREF="tags_5PAGE.html">&lt;/PAGE&gt;</A>
+
+    &lt;!-- here comes page 2 --&gt;
+    <A HREF="tags_5PAGE.html">&lt;PAGE INDEX=2 TYPE=... &gt;</A>
+        .....
+
+  <A HREF="tags_5BODY.html">&lt;/BODY&gt;</A>
+<A HREF="tags_5WARPIN.html">&lt;/WARPIN&gt;</A>
+</PRE>
+</BODY>
+</HTML>

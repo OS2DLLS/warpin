@@ -1,0 +1,115 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>&lt;CONFIGSYS /&gt;</title>
+	</head>
+
+	<body>
+		Ein <a href=""><tt>CONFIGSYS</tt></a>-Element legt fest, wie die Datei CONFIG.SYS des Benutzers geÑndert werden soll, wenn ein Paket zur Installation ausgewÑhlt wird.
+		<p>Diese kann nur in einem <a href="sref_main_PCK.html"><code>PCK</code></a>-Block angegeben werden und legt fest, da·, wenn das Paket, in dem das <a href=""><tt>CONFIGSYS</tt></a>-Element vorkommt, zur Installation ausgewÑhlt wird, die Datei CONFIG.SYS geÑndert werden soll und wie sie geÑndert werden soll.</p>
+		<p>Dieses Element ist optional, kann aber mehr als einmal pro <a href="sref_main_PCK.html"><code>PCK</code></a>-Block erscheinen. Wenn mehrere <a href=""><tt>CONFIGSYS</tt></a>-Elemente erscheinen, werden sie in der Reihenfolge ihrer Angabe verarbeitet.</p>
+		<p>Wenn ein Paket mit einem <a href=""><tt>CONFIGSYS</tt></a>-Element fÅr die Installation ausgewÑhlt wurde, zeigt WarpIN auf der Seite &quot;Systemkonfiguration&quot; ein entsprechendes KontrollkÑstchen an (siehe dazu das Element <a href="sref_main_PAGE.html"><tt>PAGE</tt></a>).</p>
+		<p><b>Worte der Weisheit:<br>
+			</b><b>Generell wird nicht empfohlen, die CONFIG.SYS zu Ñndern.</b> Bei vielen Anwendungen sind CONFIG.SYS-énderungen die Folge mangelnder Konzeption durch den Programmierer. Insbesondere wenn Sie daran denken, die Systempfade so zu Ñndern, da· sie auf ihr Installationsverzeichnis zeigen. Bei nÑherer Betrachtung zwingt das auch den Benutzer zu einem Neustart, verlangsamt den Systemstart, erschwert die Deinstallation und das Verschieben von Anwendungsverzeichnissen auf der Festplatte wird zu einem echten Problem. 99% aller Anwendungen brauchen KEINE énderung der Systempfade, wenn Sie einfach die OS/2-APIs verwenden, um Informationen Åber Ihre ausfÅhrbare Datei abzufragen.</p>
+		<p>Im Grunde gibt es nur vier Situationen, in denen eine énderung der CONFIG.SYS tatsÑchlich notwendig wÑre:</p>
+		<ol>
+			<li>GerÑtetreiber natÅrlich.<br>
+				<br>
+			<li>Anwendungen, die Teile des Systems ersetzen (z.B. Kommando-Shells, System-DLL-Ersetzungen usw.). FÅr die Registrierung von WPS-Klassen ist jedoch eine énderung der CONFIG.SYS fast nie notwendig, da die WPS-Klassenliste die Angabe vollstÑndiger Pfade unterstÅtzt. Um diese These zu beweisen: XWorkplace ist eine der komplexesten WPS-Klassenersetzungen und benîtigt keine énderung der CONFIG.SYS.<br>
+				<br>
+			<li>Registrierung von globalen System-DLLs mit dem SchlÅsselwort SYS_DLLS in OS2.INI, um das Verhalten des Presentation Managers zu Ñndern. Diese DLLs mÅssen sich im LIBPATH befinden.<br>
+				<br>
+			<li>Gro·e Systemerweiterungen, die viele neue Funktionen hinzufÅgen und eine Basis fÅr andere Programme wie Odin, EMX oder XFree/2 bilden. Diese erstellen einen kompletten Verzeichnisbaum, einschlie·lich BIN- und DLL-Verzeichnisse, in den auch andere Software ihre Sachen einfÅgt. Aber andererseits kann ein Gro·teil der Umgebung, die diese Pakete benîtigen, mit CMD-Skripten erstellt werden, was den Benutzer davor bewahrt, bei jeder énderung der Umgebung einen Neustart durchzufÅhren.
+		</ol>
+		<b>Syntax:</b>
+		<pre>&lt;CONFIGSYS
+    STATEMENT=&quot;<i>Statement</i>&quot;
+    [   MODIFIES=&quot;NOTHING&quot;              // default
+             |   &quot;REPLACEKEY&quot;
+             |   &quot;REPLACEPARAM(<i>param</i>)&quot;
+             |   &quot;ADDLEFT&quot;
+             |   &quot;ADDRIGHT&quot;
+    ]
+    [   ADDTOFILE=&quot;BOTTOM&quot;              // default
+             |    &quot;TOP&quot;
+             |    &quot;AFTER(<i>searchstr</i>)&quot;
+             |    &quot;BEFORE(<i>searchstr</i>)&quot;
+    ]
+    [   REMOVE=&quot;NO&quot;                     // default
+             | &quot;LINE(<i>searchstr</i>)&quot;
+             | &quot;PART(<i>searchstr</i>)&quot;
+    ]
+/&gt;
+</pre>
+		<p><b>Attribute:</b></p>
+		<dl>
+			<dt><code>STATEMENT=&quot;<i>Statement</i>&quot;</code>
+			<dd>Erforderlich. Hiermit wird die Anweisung angegeben, die der Datei CONFIG.SYS hinzugefÅgt werden soll.
+			<p>Dies unterstÅtzt die <a href="sref_0_macros.html">Makroauflîsung</a>.</p>
+			<p>StandardmÑ·ig (d.h. wenn keine weiteren Attribute angegeben sind) wird die <i><tt>Anweisung</tt></i> einfach ohne weitere PrÅfung in einer neuen Zeile am Ende der CONFIG.SYS-Datei des Benutzers hinzugefÅgt, auch wenn diese Zeile bereits vorhanden ist.</p>
+			<p><b>Beispiel:</b></p>
+			<pre>&lt;CONFIGSYS
+    STATEMENT=&quot;SET RESTARTOBJECTS=NO&quot; /&gt;
+</pre>
+			wÅrde diese Zeile am Ende der CONFIG.SYS hinzufÅgen (auch wenn bereits eine andere <tt>SET RESTARTOBJECTS</tt>-Anweisung vorhanden ist).
+			<p>Dieses Verhalten kann mit den anderen Attributen geÑndert werden (siehe unten):</p>
+			<ul>
+				<li>Um sicherzustellen, da· die Anweisung nur dann hinzugefÅgt wird, wenn sie noch nicht vorhanden ist, verwenden Sie <tt>MODIFIES</tt>.
+				<li>Um die Anweisung nach oben statt nach unten hinzuzufÅgen, verwenden Sie <tt>ADDTOFILE=TOP</tt>.
+			</ul>
+			<dt><code>UNIQUE[(<i>statement2</i>)]</code>
+			<dd>Dadurch wird sichergestellt, da· der <i><tt>Anweisungsteil</tt></i> des <tt>CONFIGSYS</tt>-Attributs nur einmal vorkommt, d.h. in der CONFIG.SYS eindeutig ist, indem nach einer Ñhnlichen Zeile gesucht und diese Zeile durch die neue Zeile ersetzt wird. Wenn keine Ñhnliche Zeile gefunden wird, wird die neue Zeile an das Ende der CONFIG.SYS angehÑngt (diese Position kann mit <tt>ADDTOP</tt>, <tt>ADDBEFORE</tt>, <tt>ADDAFTER</tt> geÑndert werden).
+			<p>Bei der gesamten Suche wird nicht zwischen Gro·- und Kleinschreibung unterschieden.</p>
+			<p>Dies setzt voraus, da· die <i>Anweisung</i>, wie alle CONFIG.SYS-Anweisungen, ein &quot;=&quot;-Zeichen enthÑlt. Das genaue Verhalten von <tt>UNIQUE</tt> hÑngt von der Syntax ab:<br>
+				<br>
+			</p>
+			<ul>
+				<li>Wenn <tt>UNIQUE</tt> ganz allein (ohne die Klammern und <code><i>statement2</i></code>) angegeben wird, wird in der CONFIG.SYS nach einer Zeile gesucht, die den Teil vor dem Zeichen &quot;=&quot; der <i>Anweisung</i> enthÑlt.
+				<p>Dies ist nur fÅr einzelne CONFIG.SYS-Anweisungen wie <tt>SET</tt> xxx= sinnvoll, deren linker Teil (vor &quot;=&quot;) nur einmal in der CONFIG.SYS vorkommen wird.</p>
+				<p>Beispiel: <code>CONFIGSYS=&quot;PROTECTONLY=YES | UNIQUE&quot;</code> wÅrde jede &quot;<tt>PROTECTONLY=</tt>&quot;-Anweisung durch die neue Zeile ersetzen. Wenn keine solche Zeile existiert, wird unten eine neue Zeile hinzugefÅgt (diese Position kann mit <tt>ADDTOP</tt>, <tt>ADDBEFORE</tt>, <tt>ADDAFTER</tt> geÑndert werden).</p>
+				<li>Wenn <tt>UNIQUE</tt> mit dem (<i><tt>statement2</tt></i>)-Teil angegeben wird, wird CONFIG.SYS nach einer Zeile gesucht, die den Teil vor dem &quot;=&quot;-Zeichen der <i><tt>Anweisung</tt></i> und <tt><i>statement2</i></tt> nach dem &quot;=&quot;-Zeichen als Teilzeichenfolge enthÑlt.
+				<p><b>Beispiel:</b></p>
+				<p><code>CONFIGSYS=&quot;BASEDEV=DANIS506.ADD | UNIQUE(IBM1S506.ADD)&quot;</code></p>
+				<p>wÅrde nach einer Zeile suchen, die sowohl <tt>BASEDEV=</tt> als auch <tt>IBM1S506.ADD</tt> enthÑlt und diese Zeile durch <tt>BASEDEV=DANIS506.ADD</tt> ersetzen.</p>
+				<p>This syntax is required for adding device drivers, because there will surely be more than one <code>BASEDEV</code> statement in CONFIG.SYS.</p>
+				<p>Dies funktioniert auch mit den <tt>DEVICE=</tt>-Anweisungen, die wie folgt eine vollstÑndige Pfadangabe haben kînnen:</p>
+				<p><code>CONFIGSYS=&quot;DEVICE=$(1)\bin\crashsys.drv | UNIQUE(stable.drv)&quot;</code></p>
+				<p>This would replace a line containing both <code>DEVICE=</code> and <code>stable.drv</code> with <code>DEVICE=[<i>path_of_package_1</i>]\bin\crashsys.drv</code>, using <a href="sref_0_macros.html">macro resolution</a>.<br>
+					Dies wÅrde eine Zeile mit <tt>DEVICE=</tt> und <tt>stable.drv</tt> durch <tt>DEVICE=[<i>path_of_package_1</i>]\bin\crashsys.drv</tt> mit <a href="sref_0_macros.html">Makroauflîsung</a> ersetzen.</p>
+			</ul>
+			<br>
+			<dt><code>ADDRIGHT</code>
+			<dd>Dies setzt voraus, da· die <tt><i>Anweisung</i></tt> ein &quot;=&quot;-Zeichen enthÑlt und sucht die CONFIG.SYS nach dem ersten Teil. Dies ist nÅtzlich fÅr Pfadanweisungen (<tt>SET PATH</tt> und dergleichen).
+			<p>Wenn der erste Teil der <i><tt>Anweisung</tt></i> gefunden wird, wird der Teil nach dem Zeichen &quot;=&quot; an diese Zeile in der CONFIG.SYS angehÑngt. Wird keine entsprechende Zeile gefunden, wird am Ende der CONFIG.SYS eine neue Zeile hinzugefÅgt (diese Position kann mit <tt>ADDTOP</tt>, <tt>ADDBEFORE</tt>, <tt>ADDAFTER</tt> geÑndert werden).</p>
+			<p>Dies kann nicht mit <tt>UNIQUE</tt> oder <tt>ADDLEFT</tt> verwendet werden.</p>
+			<p><b>Beispiel:</b></p>
+			<pre>CONFIGSYS=&quot;SET PATH=$(1)\BIN | ADDRIGHT&quot;</pre>
+			fÅgt das <tt>BIN</tt>-Unterverzeichnis des Zielpfades von Paket 1 mit Hilfe der <a href="sref_0_macros.html">Makroauflîsung</a> an den Systempfad an.<br>
+			<dt><code>ADDLEFT</code>
+			<dd>Wie <tt>ADDRIGHT</tt>, aber der Teil nach dem Zeichen &quot;=&quot; wird am Anfang der Liste eingefÅgt. Dies ist nur dann zu empfehlen, wenn Ihre Daten an erster Stelle in der Liste stehen mÅssen (z.B. beim Ersetzen von System-DLLs). Sei sehr vorsichtig mit diesem, das kann zu echten Problemen fÅhren!
+			<p>Dies kann nicht mit <tt>UNIQUE</tt> oder <tt>ADDRIGHT</tt> verwendet werden.<br>
+			</p>
+			<dt><code>ADDTOP</code> or <code>ADDAFTER(<i>xxx</i>)</code> or <code>ADDBEFORE(<i>xxx</i>)</code>
+			<dd>StandardmÑ·ig werden am unteren Rand der CONFIG.SYS Zeilen hinzugefÅgt. Diese SchlÅsselwîrter Ñndern dieses Verhalten so, da· Zeilen ganz oben, vor oder nach einer Zeile mit der angegebenen Suchzeichenkette &quot;xxx&quot; eingefÅgt werden.
+			<p><b>Beispiel:</b></p>
+			<pre>CONFIGSYS=&quot;BASEDEV=CRASHSYS.ADD /DOCRASH | UNIQUE(CRASHSYS.ADD) ADDBEFORE(IBM1S506.ADD)&quot;</pre>
+			sucht CONFIG.SYS nach der Zeile mit <tt>IBM1S506.ADD</tt> (dem IBM IDE-Treiber) und fÅgt <tt>BASEDEV=CRASHSYS.ADD</tt> / <tt>DOCRASH</tt> direkt vor dieser Zeile ein.
+			<pre>CONFIGSYS=&quot;SET INCLUDE=$(1)\INCLUDE | ADDRIGHT ADDAFTER(SET BOOKSHELF)&quot;</pre>
+			sucht CONFIG.SYS nach einer Zeile, die mit <tt>SET INCLUDE=</tt> beginnt; wird eine solche Zeile gefunden, wird unter der Annahme, da· der Zielpfad von Paket 1 &quot;F:\WHATEVER&quot; ist, &quot;F:\WHATEVER\INCLUDE&quot; an diese Zeile angehÑngt. Wenn diese Zeile nicht gefunden wird, wird eine neue Zeile mit <tt>SET INCLUDE=F:\WHATEVER\INCLUDE</tt> vor der Zeile mit <tt>SET BOOKSHELF=</tt> hinzugefÅgt.<br>
+			<dt><code>REMOVELINE</code>
+			<dd>Dadurch wird eine ganze Zeile aus der CONFIG.SYS entfernt. In diesem Fall wird die <tt><i>Anweisung</i></tt> als Suchbegriff verwendet. Wenn diese Zeichenkette gefunden wird, wird die gesamte Zeile, die sie enthÑlt, entfernt.
+			<p><b>Beispiel:</b></p>
+			<pre>CONFIGSYS=&quot;BASEDEV=CRASHSYS.ADD | UNIQUE(CRASHSYS.ADD) ADDBEFORE(IBM1S506.ADD)&quot;
+CONFIGSYS=&quot;BASEDEV=IBM1S506.ADD | REMOVELINE&quot;</pre>
+			Ersetzt IBM1S506.ADD mit CRASHSYS.ADD.<br>
+			<dt><code>REMOVEPART</code>
+			<dd>Dadurch werden einige Daten aus einer Zeile in der CONFIG.SYS entfernt.
+			<p>Wenn in der <i><tt>Anweisung</tt></i> ein &quot;=&quot;-Zeichen gefunden wird, wird die Zeile CONFIG.SYS ab dem ersten Teil der Anweisung durchsucht und der zweite Teil der Anweisung entfernt. (NÅtzlich fÅr <tt>SET PATH=WATEVER</tt> und dergleichen.)</p>
+		</dl>
+		<br>
+	</body>
+
+</html>

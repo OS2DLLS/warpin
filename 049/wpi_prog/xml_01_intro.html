@@ -1,0 +1,49 @@
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Einfhrung in XML</title>
+	</head>
+
+	<body>
+		Seit WarpIN 0.9.6 sind WarpIN-Skripte XML-konform. Wenn Sie nicht wissen, was XML ist, soll Ihnen dieser Abschnitt eine kurze Einfhrung geben.
+		<p>XML steht fr &quot;eXtensible Markup Language&quot;. Wenn Sie HTML kennen, wird XML zun„chst sehr „hnlich aussehen. Es verwendet eine „hnliche Syntax fr seine Tags in spitzen Klammern, Elemente k”nnen Attribute haben, etc.</p>
+		<p>Wenn Sie HTML nicht beherrschen, sagen wir einfach, daá XML eine M”glichkeit ist, Dokumente zu strukturieren. XML-Dokumente sind reine Textdateien, enthalten aber spezielle &quot;Befehle&quot;, die als <b>Markup</b> bezeichnet werden.</p>
+		<p>Text in einem XML-Dokument ist entweder &quot;Character Data&quot; oder Markup. Das meiste Markup ist in spitzen Klammern (&lt;...&gt;). Einige Markups beginnen ebenfalls mit einem kaufm„nnischen Und (&amp;) und enden mit einem Semikolon (;). Infolgedessen k”nnen diese Zeichen im Rest eines XML-Dokuments nicht mehr verwendet werden, da sie als besonders gelten. (Es gibt natrlich M”glichkeiten, das zu umgehen.)</p>
+		<p>Das gebr„uchlichste XML-Markup besteht aus <b>Elementen</b>, die zur Gruppierung von Daten verwendet werden. Das Einfgen von Elementen erfolgt in der Regel mit Hilfe von <b>”ffnenden und schlieáenden Tags</b> in spitzen Klammern. Das schlieáende Tag sieht aus wie das ”ffnende Tag, nur daá es mit einem Schr„gstrich beginnt. Wenn das Element fr &quot;fetter Text&quot; beispielsweise &quot;B&quot; ist, k”nnen Sie ein Stck fetten Text wie diesen einfgen: &lt;B&gt;Fetter Text.&lt;/B&gt;</p>
+		<p>Im Vergleich zu HTML ist XML jedoch strenger aber auch flexibler.</p>
+		<p>Es ist strenger, weil es strengere Syntaxregeln durchsetzt, um das gegenw„rtige Chaos in der HTML-Syntax zu beseitigen. XML stellt unter anderem folgende Anforderungen:</p>
+		<ul>
+			<li>Alle Elemente mssen Abschluá- und Endtags haben: z.B. <tt>&lt;P&gt;...&lt;/P&gt;</tt>.
+			<p></p>
+			<li>Wenn nicht (XML ruft diese &quot;leeren&quot; Elemente an), mssen sie einen nachlaufenden Schr„gstrich haben: z.B. <tt>&lt;HR WIDTH=&quot;100%&quot;. /&gt;</tt>.
+			<p></p>
+			<li>Verschachtelte Elemente mssen in umgekehrter Reihenfolge zum ™ffnen geschlossen werden. Zum Beispiel erlaubte HTML Ihnen, <tt>&lt;B&gt;&lt;I&gt;blah&lt;/B&gt;&lt;/I&gt;</tt> zu schreiben. Dies wird nicht mehr akzeptiert.
+			<p></p>
+			<li>Alle Attribute mssen Werte haben, und der Wert muá entweder in einfache oder doppelte Anfhrungszeichen eingeschlossen sein, so wie hier: <tt>ATTRIBUTE=&quot;VALUE&quot;</tt>. HTML erlaubte &quot;leere&quot; Attribute und Werte ohne Anfhrungszeichen, was auch nicht mehr akzeptiert wird.
+			<p></p>
+			<li>Bei XML wird zwischen Groá- und Kleinschreibung unterschieden. Das Element <tt>&lt;P&gt;</tt> ist nicht dasselbe wie das Element <tt>&lt;p&gt;</tt>.
+		</ul>
+		Andererseits ist XML viel flexibler als HTML, da Sie die Elemente selbst definieren k”nnen. Dies geschieht mit einer &quot;<b>Document Type Definition</b>&quot; (<b>DTD</b>), die angibt, welche Elemente und Attribute in welchem Kontext verwendet werden drfen. Die DTD kann sich entweder im Dokument selbst oder in einer externen Datei befinden, in der Regel mit der Erweiterung .dtd. (Die Syntax fr DTDs unterscheidet sich von der des eigentlichen XML-Dokuments, und darauf werden wir hier nicht eingehen.)
+		<p>W„hrend HTML nur Text in einer vordefinierten Weise anzeigen kann, k”nnen XML-Dokumente daher alles enthalten. Du kannst sie fr Texte, fr Datenbanken, fr Tabellenkalkulationen oder was auch immer verwenden. Um genau zu sein, das ist der genaue Zweck von XML: Definieren Sie eine Infrastruktur fr jede Art von Dokument.</p>
+		<p>Hier ist ein Beispiel fr ein XML-Dokument fr eine Bibliographie. Mit XML kann es nur ein &quot;root&quot;-Element geben, das wir in diesem Fall als <tt>&lt;bibliography&gt;</tt> definieren. (Das ist vergleichbar mit dem <tt>HTML</tt>-Tag in HTML.) Jedes Buch in der Bibliographie befindet sich in einem <tt>&lt;book&gt;</tt> Element, das wiederum die <tt>&lt;author&gt;</tt> und <tt>&lt;title&gt;</tt> Elemente mit den aktuellen Daten enth„lt.</p>
+		<pre>
+&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;bibliography&gt;
+&lt;book&gt;
+    &lt;author&gt;Ulrich M”ller&lt;author&gt;
+    &lt;title&gt;WarpIN Programmer's Guide and Reference&lt;/title&gt;
+&lt;/book&gt;
+&lt;book&gt;
+    &lt;author&gt;Ulrich M”ller&lt;author&gt;
+    &lt;title&gt;WarpIN User's Guide and Reference&lt;/title&gt;
+&lt;/book&gt;
+&lt;/bibliography&gt;
+</pre>
+		Die erste Zeile wird fr jedes XML-Dokument ben”tigt und definiert die XML-Version (1.0 ist die einzige an dieser Stelle) und einige andere Dinge, die wir hier nicht beschreiben.
+		<p>Wie Sie sich vorstellen k”nnen, ist ein &quot;XML-Dokument&quot; an sich nicht sehr hilfreich. Da ein XML-Dokument beliebige Daten in jeder Struktur enthalten kann, ist es XML-konform, solange die XML-Syntaxregeln eingehalten werden. Um genau zu sein, ist XML nicht einmal wirklich eine Sprache - es ist eher eine &quot;Metasprache&quot;, die Regeln festlegt, wie man einen bestimmten Dokumenttyp definiert. Wie die Daten verstanden werden, h„ngt jedoch von der Anwendung ab, die die Daten liest.</p>
+		<p>Starten Sie durch mit WarpIN! Die in diesem Buch beschriebene Skriptsprache ist XML-konform, aber nur WarpIN reagiert auf WarpIN-Skripte so, wie Sie es erwarten (d.h. Seiten anzeigen, Archive extrahieren usw.). Andererseits wird WarpIN die Annahme von XML-Dateien ablehnen, die nicht den WarpIN-Konventionen entsprechen.<br>
+		</p>
+	</body>
+
+</html>

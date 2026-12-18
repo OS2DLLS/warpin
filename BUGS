@@ -1,0 +1,42 @@
+
+NOTE: This is the old WarpIN BUGS file. Even though a product entry
+      has already been created for WarpIN at http://xtracker.netlabs.org,
+      these bugs have not yet been filed in. However, please report
+      new bugs exclusively through the bugtracker. Thank you.
+      (Ulrich M”ller, Feb 2 2003)
+=========================================================================
+
+--  document that paths to external archives can be relative too
+    (subdirs) Christian
+
+--  reconsider exe stub support (ostein: irdd (infrared) on hobbes)
+
+    --  if the warpin in the exe is older than the installed version,
+        do not let it touch the database
+
+    --  what to do if the exe has an older warpin?
+
+--  when upgrading packages, compare file lists and delete obsolete
+    files
+
+--  crash on drive detection somewhere
+
+--  fix space handling in WIC command line
+
+--  when destroying WPS objects on deinstall, folders are nuked even if
+    other WPS objects are still contained
+
+--  if one package in the archive requires a package that
+    is not installed, the entire archive fails (sthwmon)
+
+--  default dirs: changes are not picked up in target paths
+
+--  install: system/readonly files cannot be overwritten
+
+--  EXTERNAL: The documentation is not very clear on this, I admit. The
+    second WPI can have multiple packages, of course. The EXTERNAL
+    attribute belongs to a PCK tag though, so EXTERNAL always only
+    affects a single package. When EXTERNAL is specified, WarpIN searches
+    the specified archive for a package WITH THE INDEX that is specified
+    in the script.
+

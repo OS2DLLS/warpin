@@ -1,0 +1,41 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        REXX Examples
+    </TITLE>
+</HEAD>
+<BODY>
+
+Take the example from the
+<A HREF="sref_main_REXX.html"><CODE>&lt;REXX&gt;</CODE> element reference</A>
+in your HEAD block. You can then use
+the following construct within any other element within the BODY block:
+
+<PRE>
+&lt;ANYTAG NAME="=("MyREXXCode att_param")" ...&gt;
+   ...
+   =("MyREXXCode other_param")
+   ...
+&lt;/ANYTAG&gt;
+</PRE>
+
+which would be translated before it is interpreted into:
+
+<PRE>
+&lt;ANYTAG NAME="ABCatt_paramXYZ" ...&gt;
+   ...
+   ABCother_paramXYZ
+   ...
+&lt;/ANYTAG&gt;
+</PRE>
+
+which doesn't make much sense, but it shows how it works in
+principle.
+
+<P>See <A HREF="splscr_5rexx.html">"Sample script with REXX"</A>
+for a more meaningful example.
+
+<BR>
+</BODY>
+</HTML>
+

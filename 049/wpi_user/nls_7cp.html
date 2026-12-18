@@ -1,0 +1,23 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Unicode Support</title>
+	</head>
+
+	<body>
+		Ab V0.9.18 behandelt WarpIN alle Zeichendaten intern als Unicode. Wenn Sie nicht wissen, worum es bei Unicode geht, gibt Ihnen <a href="http://www.unicode.org/">www.unicode.org</a> alle Informationen, die Sie je benîtigen werden und noch mehr.
+		<p>Die Unicode-UnterstÅtzung von WarpIN ist jedoch fÅr den Benutzer vîllig transparent:</p>
+		<ol>
+			<li>Da die OS/2-Dateisystem-APIs Unicode nicht unterstÅtzen, wird die <b>Datei- und Komprimierungs-Engine</b> von WarpIN immer mit der Standard-Codepage arbeiten, mit der der WarpIN-Proze· gestartet wurde. Dies ist normalerweise die erste Codepage, die mit der <code>CODEPAGE</code>-Einstellung in der CONFIG.SYS angegeben wurde, die auf den meisten Systemen 850 entspricht. Dadurch wird sichergestellt, da· alle Dateinamen usw. immer mit der Standard-Codepage des Benutzers verarbeitet werden.
+			<p><i>Um jedoch sicherzustellen</i>, da· die Dateioperationen von WarpIN auch dann funktionieren, wenn der Benutzer seine Standard-Codepage Ñndert (zwischen Paketinstallation und Deinstallation), wird dringend empfohlen, da· Paketersteller niemals Nicht-ASCII-Zeichen (Åber ASCII 127) in den Dateinamen der Pakete verwenden. Andernfalls kann die Dateiverifizierung und Deinstallation von WarpIN fehlschlagen, wenn der Benutzer die Systemcodepage an einer Stelle Ñndert. (Aber dann ist dies ein allgemeines Problem mit OS/2, das WarpIN nicht leicht beheben kann.)</p>
+			<p></p>
+			<li>Die <b>WarpIN-Datenbank</b> speichert nun alle Daten in Unicode (kodiert als UTF-8). Aus KompatibilitÑtsgrÅnden mit Paketen, die mit Ñlteren Versionen gespeichert wurden, Åbersetzt WarpIN Ñltere Daten aus der Codepage, in der sie gespeichert wurden, transparent in Unicode.
+			<p></p>
+			<li>Das <b>Frontend</b> (d.h. die Fenster, die Sie entweder im &quot;Install&quot;- oder im &quot;Database&quot;-Modus sehen) verwendet immer die Systemcodepage. Alle Unicode-Daten aus den Installationsskripten und der Datenbank werden so konvertiert, da· sie korrekt angezeigt werden. Dies kann jedoch dazu fÅhren, dass einige Daten nicht korrekt angezeigt werden, wenn einige Unicode-Codepunkte auf Ihrem System nicht angezeigt werden kînnen, z.B. wenn Sie versuchen, ein Paket zu installieren, das in asiatischen oder russischen Sprachen erstellt wurde.
+		</ol>
+	</body>
+
+</html>

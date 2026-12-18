@@ -1,0 +1,44 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Soporte de p ginas de c¢digos
+    </TITLE>
+</HEAD>
+<BODY>
+WarpIN soporta varias p ginas de c¢digos en los datos de aplicaci¢n, aunque
+recomendamos no cambiar la p gina de c¢digos por omisi¢n (850).
+
+<P>El soporte de p ginas de c¢digos de WarpIN est  estructurado en tres capas:
+
+<OL><LI>El c¢digo no visto (es decir, el m¢dulo de compresi¢n) de WarpIN
+siempre opera en la p gina de c¢digos por omisi¢n del proceso en el que se
+iniciara WarpIN. Normalmente ‚sta es la primera p gina de c¢digos especificada
+en la directiva <CODE>CODEPAGE</CODE> del archivo CONFIG.SYS, que es 850 en la
+mayor¡a de sistemas. Esto asegura que todos los nombres de archivo, etc. se
+procesen siempre con la p gina de c¢digos por omisi¢n del usuario.
+
+<P><I>Sin embargo</I>, para asegurar que las operaciones de archivo de WarpIN
+contin£en funcionando incluso si el usuario cambia la p gina de c¢digos del
+sistema, <i>nunca</i> deber¡an usarse caracteres especiales (por encima del
+ASCII 127) en los nombres de archivo de los paquetes. De lo contrario, la
+verificaci¢n de archivos y desinstalaci¢n de WarpIN podr¡an fallar.
+
+<P><LI>En modo ®instalar¯, el c¢digo visible de WarpIN puede cambiar a una
+p gina de c¢digos diferente si la secuencia de instalaci¢n lo ha especificado
+en el elemento <A HREF="sref_1_WARPIN.html"><CODE>WARPIN</CODE></A>. Es decir,
+todas las ventanas PM se mostrar n con esa p gina de c¢digos
+(p ginas de instalaci¢n, la lista de paquetes, etc.).
+
+<P>Si esto no se especifica, por omisi¢n se utiliza la p gina de c¢digos 850,
+incluso si ‚ste no es el valor por omisi¢n de su sistema. En modo ®instalar¯,
+WarpIN almacena los datos junto al n£mero de la p gina de c¢digos que se debe
+utilizar para mostrarlos.
+
+<P><LI>En modo ®base de datos¯, el c¢digo visto de WarpIN siempre opera en la
+p gina de c¢digos por omisi¢n (del archivo CONFIG.SYS) y traduce los caracteres
+de la base de datos si se ha almacenado en ella un paquete con una p gina de
+c¢digos distinta.
+
+</OL>
+</BODY>
+</HTML>

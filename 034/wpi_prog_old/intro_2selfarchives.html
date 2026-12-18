@@ -1,0 +1,58 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Archivos autoinstalables
+    </TITLE>
+</HEAD>
+<BODY>
+Empezando con la v0.9.14, WarpIN tambi‚n permite crear archivos
+autoinstalables, que son archivos WPI normales con una cabecera ejecutable.
+Estos archivos tendr n la extensi¢n <CODE>.EXE</CODE> y se ejecutar n
+independientemente, incluso si WarpIN no est  instalado localmente.
+
+<P>Hay tres tipos de archivos autoinstalables:
+
+<OL><LI>En el caso m s simple, el archivo <CODE>.EXE</CODE> es
+<B>simplemente el archivo WPI</B> con una cabecera ejecutable (normalmente
+el archivo <CODE>STUB.EXE</CODE> del directorio de instalaci¢n de WarpIN). Al
+hacer una pulsaci¢n doble sobre un archivo as¡, la cabecera s¢lo intentar 
+determinar si WarpIN ya est  instalado en el sistema. En ese caso, se usa la
+instalaci¢n local de WarpIN para instalar el archivo. Si WarpIN no est 
+instalado localmente, la instalaci¢n se detendr  con un mensaje de error.
+
+<P>La ventaja de tener un archivo <CODE>.EXE</CODE> en vez de los archivos
+<CODE>.WPI</CODE> normales es que se evitan los problemas de descarga que han
+experimentado muchos usuarios con los archivos WPI. Adem s, si el usuario no
+sabe lo que es un archivo <CODE>WPI</CODE> y d¢nde obtener WarpIN, el
+ejecutable mostrar  un mensaje indic ndolo si WarpIN no est  instalado.
+
+<P><LI>Tambi‚n es posible incluir un <B>WarpIN m¡nimo</B> con el archivo
+ejecutable. Si WarpIN no est  instalado entonces en el sistema, se extrae un
+WarpIN temporal del archivo que se utiliza para instalar el resto de lo que
+haya en el archivo. Sin embargo, si WarpIN ya est  instalado localmente, se usa
+esa copia local para permitir desinstalaciones correctas.
+
+<P>Este m‚todo es £til si, como creador de archivos de instalaci¢n, no quiere
+obligar a los usuarios a instalar WarpIN por separado antes de poder instalar
+su aplicaci¢n. Sin embargo, para poder desinstalarla correctamente, los
+usuarios a£n deber n tener una instalaci¢n completa de WarpIN.
+
+<P><LI>Finalmente, un creador de archivos de instalaci¢n puede elegir incluir
+una <B>instalaci¢n completa de WarpIN</B> y puede que instalar WarpIN junto a
+la aplicaci¢n al instalar ‚sta.
+
+<P>Un ejemplo de esto es la propia distribuci¢n de WarpIN. Empezando con la
+v0.9.14, el mismo WarpIN se distribuye como archivo <CODE>.EXE</CODE> -- as¡ es
+como funciona ahora la instalaci¢n de WarpIN.
+</OL>
+
+La cabecera ejecutable por omisi¢n incluida con WarpIN (<CODE>STUB.EXE</CODE>)
+admite estos tres m‚todos.
+
+<P>Para que pueda instalarse a s¡ mismo, se han reservado para el propio WarpIN
+los ¡ndices de paquete 30000 y superiores. Consulte
+<A HREF="wic_2add.html">®WIC: modo a¤adir¯</A> para m s detalles.
+<BR>
+</BODY>
+</HTML>
+

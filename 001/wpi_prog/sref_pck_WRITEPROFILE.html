@@ -1,0 +1,78 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;WRITEPROFILE /&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+A <CODE>WRITEPROFILE</CODE> element specifies profile (INI) data
+which should be added to a profile when a package is installed.
+
+<P>This can only be specified in a
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> block and defines that if
+the package in which the <CODE>WRITEPROFILE</CODE> element appears is
+selected for installation, the specified data should be added to the profile.
+
+<P>This element is optional, but can appear more than once per <CODE>PCK</CODE> block.
+If several <CODE>WRITEPROFILE</CODE> elements appear, they are processed in the
+order in which they are specified.
+
+<P>The data is automatically removed again on de-installation of the profile.
+As a result, you do not have to specify a separate
+<A HREF="sref_pck_CLEARPROFILE.html"><CODE>CLEARPROFILE</CODE></A> element
+for the data added with <CODE>WRITEPROFILE</CODE>. In other words,
+<CODE>WRITEPROFILE</CODE> includes <CODE>CLEARPROFILE</CODE>.
+
+<P><B>Syntax:</B>
+
+<PRE>&lt;WRITEPROFILE
+    PROFILE="<I>profile</I>"
+    APPLICATION="<I>app</I>"
+    KEY="<I>key</I>"
+    DATA="<I>string</I>"
+/&gt;
+</PRE>
+
+This is an empty element and must therefore be terminated with a <CODE>"/"</CODE>
+character.
+
+<P><B>Attributes:</B>
+
+<DL>
+<DT><CODE>PROFILE="<I>profile</I>"</CODE>
+<DD>Required. The profile (INI) file to work on.
+This can be <CODE>"USER"</CODE> or <CODE>"SYSTEM"</CODE>
+for the user or system profiles (usually <CODE>OS2.INI</CODE> and
+<CODE>OS2SYS.INI</CODE>) or an explicit full path specification of an INI file.
+<P>This supports <A HREF="sref_0_macros.html">macro resolution.</A>
+
+<BR><DT><CODE>APPLICATION="<I>app</I>"</CODE>
+<DD>Required. The application to add data to in <CODE><I>profile</I></CODE>.
+
+<BR><DT><CODE>KEY="<I>key</I>"</CODE>
+<DD>Required. The subkey of <CODE><I>app</I></CODE> to add data to in
+<CODE><I>profile</I></CODE>.
+
+<BR><DT><CODE>DATA="<I>string</I>"</CODE>
+<DD>Required. The string data to write into the specified key. If the key exists,
+its contents are overwritten. Otherwise the key is added to the profile.
+<P>WarpIN only supports writing string data to profiles. If you need binary data,
+your application must do this by itself, or specify a program using
+the <CODE>EXECUTE</CODE> attribute which does this on install.
+<P>WarpIN will always add a terminating null byte to the string.
+<P>This supports <A HREF="sref_0_macros.html">macro resolution.</A>
+</DL>
+
+<P><B>Example:</B> This will store the path where package 1 was written to
+in an entry in the user profile (usually <CODE>OS2.INI</CODE>).
+
+<PRE>&lt;WRITEPROFILE
+    PROFILE="USER"
+    APPLICATION="SuperWord"
+    KEY="InstallPath"
+    DATA="$(1)"
+/&gt;
+</PRE>
+</BODY>
+</HTML>
+

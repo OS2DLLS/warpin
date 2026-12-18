@@ -1,0 +1,52 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>&lt;REXX&gt; ... &lt;/REXX&gt;</title>
+	</head>
+
+	<body>
+		Ein <code>REXX</code>-Block enth„lt ein Stck REXX-Code fr die dynamische Skriptbearbeitung. Diesem Stck Code wird ein Name zugewiesen, um ihn sp„ter als Teil anderer Bl”cke zu referenzieren (aufrufen).
+		<p>WarpIN REXX-Untersttzung wurde hinzugefgt, um dynamische Skripte zu erm”glichen. Um dies zu untersttzen, mssen Sie einen REXX-Block definieren (und ihm einen Funktionsnamen geben) und diese Funktion von einem anderen Teil des Skripts aufrufen, der dynamisch sein soll. Der Skriptteil, der die Funktion aufgerufen hat, wird dann dynamisch durch den Rckgabewert der REXX-Funktion ersetzt. Unter <a href="050x1rexx.html">&quot;REXX-Support-Referenz&quot;</a> finden Sie eine Einfhrung in die REXX-Untersttzung von WarpIN.</p>
+		<p>Dies kann nur auf der Root-Ebene im Skript, d.h. im <a href="sref_1_WARPIN.html"><code>WARPIN</code></a>-Block, angegeben werden.</p>
+		<p><b>Syntax:</b></p>
+		<pre>
+&lt;REXX NAME=&quot;<i>functionname</i>&quot;&gt;
+&lt;![CDATA[
+    <i>rexx code</i>
+]]&gt;
+&lt;/REXX&gt;
+</pre>
+		with:
+		<dl>
+			<dt><code>NAME=&quot;<i>functionname</i>&quot;</code>
+			<dd>Erforderlich. Der Name der REXX-Funktion ist im gesamten WarpIN-Skript gltig. Er ist erforderlich, um die REXX-Funktion von einem anderen Teil des Skripts aus aufzurufen. Siehe &quot;<a href="rexx_1intro.html">Einfhrung in REXX</a>&quot; fr weitere Informationen.<br>
+			<dt><code><i>rexx code</i></code>
+			<dd>Dies kann jeder beliebige Standard-REXX-Code sein.
+			<p>Der REXX-Code muá in einen zus„tzlichen <tt>&lt;![CDATA[ .... ]]&gt;-</tt>Block eingeschlossen werden, der in XML formuliert ist, und nicht fr Markup geparst werden soll. Das ist erforderlich, da sonst spitze Klammern (insbesondere &quot;kleiner als&quot; und &quot;gr”áer als&quot; Vergleiche im REXX-Code) als XML-Elemente interpretiert werden wrden.</p>
+			<p>Im REXX-Code k”nnen Sie...<br>
+				- externe Bibliotheken verwenden (z.B. REXXUTIL laden)<br>
+				- mehrere Befehle innerhalb einer Zeile durch ein Semikolon trennen (&quot;;&quot;)<br>
+				- Befehle in der n„chsten Zeile mit dem Zeilenfortsetzungskommma (&quot;,&quot;) fortsetzen.</p>
+			<p>Achtung: Das Semilkolon als Trennzeichen wird an Zeilenenden nicht ben”tigt!</p>
+			<p>Auáerdem exportiert WarpIN eine Reihe von integrierten <b>REXX-Funktionen</b>, die aus jedem REXX-Code heraus aufgerufen werden k”nnen, ohne sie vorher zu laden. Siehe &quot;<a href="rexx_3functions.html">Exportierte REXX-Funktionen</a>&quot; fr Details.</p>
+			<p><b>Funktionsparameter</b> k”nnen mit der regul„ren Parse-Funktion ausgewertet werden. Siehe &quot;<a href="rexx_2examples.html">REXX-Beispiele</a>&quot;: So werden Parameter bergeben.</p>
+			<p>Als Ergebnis der Funktion kann ein Wert <b>zurckgegeben werden</b>. Dies ersetzt das Stck dynamischen XML-Codes, das die Funktion aufgerufen hat. Siehe &quot;<a href="rexx_1intro.html">REXX Einfhrung</a>&quot; fr weitere Informationen.</p>
+		</dl>
+		<p><b>Beispiel:</b></p>
+		<pre>
+&lt;REXX NAME=&quot;MyREXXCode&quot;&gt;
+&lt;![CDATA[
+  rc=rxFuncAdd('SysLoadFuncs',,
+               'REXXUTIL','SysLoadFuncs'); rc=SysLoadFuncs();
+  parse arg parameter . /* Kommentare k”nnen in den Code eingefgt werden. */
+  result='ABC'||parameter||'XYZ'
+  return result
+]]&gt;
+&lt;/REXX&gt;
+</pre>
+	</body>
+
+</html>

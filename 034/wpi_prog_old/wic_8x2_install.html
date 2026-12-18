@@ -1,0 +1,57 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Modo ÆinstalarØ
+    </TITLE>
+</HEAD>
+<!-- V0.9.20 -->
+<BODY>
+El modo ÆinstalarØ se habilita usando la opci¢n <CODE>-i</CODE> y le permite
+realizar una instalaci¢n completa de WarpIN desde el indicador de mandatos,
+incluidos toda la configuraci¢n del sistema y mantenimiento de la base de
+datos. Se a§adi¢ con la v0.9.20.
+
+<P>Al contrario que el <A HREF="wic_8extract.html">modo ÆextraerØ</A>, que
+simplemente vuelca a disco los archivos contenidos en el instalador, el modo
+ÆinstalarØ realiza la misma instalaci¢n que <CODE>WARPIN.EXE</CODE>, el
+instalador PM completo de WarpIN. En otras palabra, se puede usar para realizar
+instalaciones automatizadas masivas, tambiÇn conocidas como ÆConfiguraci¢n,
+instalaci¢n y distribuci¢nØ (CID), incluidos los cambios al archivo
+<CODE>CONFIG.SYS</CODE> y la manipulaci¢n del WPS.
+
+<P>Para poder hacer esto, adem†s del archivo de instalaci¢n, WIC necesita una
+secuencia de instalaci¢n CID XML, que se puede crear usando el men£ ÆArchivoØ
+en el instalador PM. êsta contiene informaci¢n sobre las v°as de instalaci¢n de
+cada paquete as° como la configuraci¢n del sistema. Es necesario porque los
+archivos podr°an aplicar ciertas restricciones a las v°as de instalaci¢n y los
+ajustes del sistema.
+
+<P>La sintaxis del modo Æinstalaci¢nØ es:
+
+<P><CODE>wic -i [-R] <I>cid.xcd</I></CODE>
+
+<P>donde <CODE><I>cid.xcd</I></CODE> es la secuencia CID XML. El par†metro
+opcional -R permite que se ejecute el c¢digo REXX de la secuencia de
+instalaci¢n; por omisi¢n se evita que se ejecute.
+
+<P>Note que no habr† <B>ninguna confirmaci¢n</B> en absoluto. Si la secuencia
+de instalaci¢n del archivo decide echar a perder su archivo
+<CODE>CONFIG.SYS</CODE>, as° se har†.
+
+<P>El modo ÆinstalarØ no se puede combinar con los otros.
+
+<P>Con la v0.9.20, esto funciona con muchos archivos de instalaci¢n,
+excepto por las siguientes restricciones:
+
+<UL><LI>WIC siempre usar† el archivo de base de datos por omisi¢n
+(<CODE>DATBAS_?.INI</CODE> en el directorio donde reside <CODE>WIC.EXE</CODE>).
+
+<P><LI>Las acciones simepre se registran en <CODE>install.log</CODE> en el
+directorio donde reside <CODE>WIC.EXE</CODE>.
+
+</UL>
+Estas restricciones se eliminar†n en una versi¢n futura.
+<BR>
+</BODY>
+</HTML>
+

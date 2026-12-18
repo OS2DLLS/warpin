@@ -1,0 +1,32 @@
+; $Id: wicpm.tmf 577 2021-07-02 16:01:06Z pr $
+
+;       wicpm.tmf:
+;           text message file for WICPM.EXE national
+;           language support (NLS).
+
+;
+;      This file Copyright (C) 2000 Teemu Ahola.
+;      This program is free software; you can redistribute it and/or modify
+;      it under the terms of the GNU General Public License as published by
+;      the Free Software Foundation, in version 2 as it comes in the COPYING
+;      file of this distribution.
+;      This program is distributed in the hope that it will be useful,
+;      but WITHOUT ANY WARRANTY; without even the implied warranty of
+;      MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+;      GNU General Public License for more details.
+;
+WPM
+WPM0100I: WicPM
+WPM0101W: Ошибка архива.
+WPM0102W: Архив должен содержать как минимум один пакет.
+WPM0103I: Выбран файл сценария.
+WPM0104I: Вы выбрали файл "%1" для сценария.
+         Этот файл должен содержать сценарии, связанные как с пакетом,
+		 так и с архивом, в текстовом формате.
+WPM0105W: Ошибка в описании пути.
+WPM0106W: Вы не можете хранить абсолютные спецификации дисков в архиве,
+		 так как для этого потребуется, чтобы у пользователя были
+		 одинаковые буквы дисков.
+WPM0107W: Ошибка архива.
+WPM0108W: Создание архива отменено пользователем.
+

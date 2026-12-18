@@ -1,0 +1,99 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html sublinks="sref_pck_" width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>&lt;PCK&gt; ... &lt;/PCK&gt;</title>
+	</head>
+
+	<body>
+		Der <code>PCK</code>-Block beschreibt ein <a href="intro_3packages.html">einzelnes Paket</a> im aktuellen oder einem externen <a href="intro_2archives.html">Archiv</a>.
+		<p>Dies kann nur auf der Root-Ebene im Skript, d.h. im <a href="sref_1_WARPIN.html"><code>WARPIN</code></a>-Block, angegeben werden. Die einzige Ausnahme ist, da· <code>PCK</code>-Elemente innerhalb von <a href="sref_main_GROUP.html"><code>GROUP</code></a>-Elementen erscheinen kînnen, um Pakete zusammenzufassen.</p>
+		<p>Auf der Seite <a href="intro_3scripts.html">&quot;Installationsskripte&quot;</a> finden Sie eine öbersicht, wo dieses Element platziert werden sollte. Siehe <a href="splscr_1simple.html">&quot;Minimum-Script fÅr ein Paket&quot;</a> fÅr ein Beispielskript mit einem einfachen <code>PCK</code>-Element.</p>
+		<p>Sie mÅssen mindestens einen <code>PCK</code>-Block im Skript angeben, jedoch kînnen es auch mehrere sein. Die <code>PCK</code>-Blîcke im Skript mÅssen mit den physischen Paketen in der Archivdatei (der mit <a href="040wicexe.html"><code>WIC.EXE</code></a> erstellten WPI-Datei) Åbereinstimmen.</p>
+		<p><b>Syntax:</b></p>
+		<pre>&lt;PCK INDEX=&quot;<i>x</i>&quot;
+     PACKAGEID=&quot;Anbieter\Anwendung\Paket\Haupt\Neben[\Revision]&quot;
+     TITLE=&quot;<i>Titel</i>&quot;
+     [SELECT=&quot;{YES|NO|NODESELECT}&quot;]
+     TARGET=&quot;Pfad&quot;
+     [BASEPATH=&quot;{YES|NO}&quot;]
+     [FIXEDPATH=&quot;{YES|NO}&quot;]
+     [EXTERNAL=&quot;<i>Archiv&quot;</i>]
+     [REQUIRED=&quot;{YES|NO}&quot;]
+&gt;
+    <a href="sref_pck_DESCRIPTION.html">&lt;DESCRIPTION&gt; ... &lt;/DESCRIPTION&gt;</a>
+    [<a href="sref_pck_CLEARPROFILE.html">&lt;CLEARPROFILE ... /&gt;</a>]
+    [<a href="sref_pck_CONFIGSYS.html">&lt;CONFIGSYS ... /&gt;</a>]
+    [<a href="sref_pck_CREATEOBJECT.html">&lt;CREATEOBJECT ... /&gt;</a>]
+    [<a href="sref_pck_DEEXECUTE.html">&lt;DEEXECUTE ... /&gt;</a>]
+    [<a href="sref_pck_EXECUTE.html">&lt;EXECUTE ... /&gt;</a>]
+    [<a href="sref_pck_KILLPROCESS.html">&lt;KILLPROCESS ... /&gt;</a>]
+    [<a href="sref_pck_REGISTERCLASS.html">&lt;REGISTERCLASS ... /&gt;</a>]
+    [<a href="sref_pck_REPLACECLASS.html">&lt;REPLACECLASS ... /&gt;</a>]
+    [<a href="sref_pck_REQUIRES.html">&lt;REQUIRES&gt; ... &lt;/REQUIRES&gt;</a>]
+    [<a href="sref_pck_WRITEPROFILE.html">&lt;WRITEPROFILE ... /&gt;</a>]
+&lt;/PCK&gt;
+</pre>
+		<b>Zwischen</b> den Tags <code>&lt;PCK&gt;</code> und <code>&lt;/PCK&gt;</code> mÅssen Sie ein <a href="sref_pck_DESCRIPTION.html"><code>DESCRIPTION</code></a>-Element angeben. Alle anderen Elemente sind optional.
+		<p><b>Attribute:</b></p>
+		<dl>
+			<br>
+			<dt><code>INDEX=&quot;<i>i</i>&quot;</code>
+			<dd>Erforderlich. Hiermit wird der Index des Pakets im aktuellen Archiv angegeben (z.B. eine Dezimalzahl). Da Pakete im Archiv durch eine Nummer referenziert werden, kann WarpIN ein Paket nicht finden, wenn Sie diese Nummer nicht angeben, und wird mit einer Fehlermeldung abbrechen.
+			<p>Dieser Wert mu· 1 oder grî·er sein; ein Index von 0 wird nicht unterstÅtzt. Geben Sie hier die gleiche Paketnummer wie auf der <a href="040wicexe.html"><code>WIC.EXE</code></a>-Befehlszeile beim Erstellen des Archivs an.</p>
+			<p>Beachten Sie, da· dieser Index nur fÅr das Archiv, zu dem das Skript gehîrt, eindeutig sein mu·. Sie wird nicht in der globalen Datenbank gespeichert und nur verwendet, wenn das Archiv von WarpIN geîffnet wird. Um das Paket nach der Installation zu identifizieren, verwendet WarpIN das Attribut <code>PACKAGEID</code> (unten).<br>
+			</p>
+			<dt><code>PACKAGEID=&quot;</code>Anbieter\Anwendung\Paket\Haupt\Neben[\Revision]<code>&quot;</code>
+			<dd>Erforderlich. Dadurch wird das Paket fÅr die <a href="intro_5database.html">globale Datenbank</a> identifiziert. Aus dieser Identifikationszeichenkette ermittelt WarpIN, ob das Paket bereits auf dem Computer installiert ist und wenn ja, ob das installierte Paket Ñlter oder neuer ist als das Paket im Archiv.
+			<p>Siehe <a href="sref_0_pckids.html">&quot;Paket-IDs&quot;</a> fÅr Details.<br>
+			</p>
+			<dt><code>TITLE=&quot;T<i>itel</i>&quot;</code>
+			<dd>Erforderlich. Hiermit wird festgelegt, was auf der Container-Seite in WarpIN angezeigt wird. Dies kann, mu· aber nicht der Teilzeichenkette &quot;<i>package</i>&quot; im Attribut <code>PACKAGEID</code> entsprechen.
+			<p>Diese wird ebenfalls in der globalen Datenbank gespeichert und bei der Deinstallation wieder angezeigt. Dies ist jedoch rein informativ und wird nicht zur Identifizierung des Pakets verwendet. Im obigen Beispiel wÅrden Sie wahrscheinlich <code>TITLE=&quot;Rechtschreibwîrterbuch&quot;</code> angeben.<br>
+			</p>
+			<dt><code>SELECT=&quot;{YES|NO|NODESELECT}&quot;</code>
+			<dd>Optional. Hiermit wird das Selektionsverhalten des Pakets festgelegt.
+			<ul>
+				<li><code>SELECT=&quot;YES&quot;</code> wÑhlt zunÑchst das Paket fÅr die Installation aus.
+				<li><code>SELECT=&quot;NO&quot;</code> wÑhlt das Paket zunÑchst nicht aus. Dies ist die <b>Voreinstellung.</b>
+				<li><code>SELECT=&quot;NODESELECT&quot;</code> wÑhlt zunÑchst das Paket aus. Auch kann das Paket nicht abgewÑhlt werden. NÅtzlich fÅr &quot;Basis&quot;-Pakete, von denen andere Pakete abhÑngen.
+				<p>Hinweis: AbhÑngigkeiten werden dabei nicht in der Datenbank gespeichert. FÅr komplexere AbhÑngigkeiten sollten Sie das Element <a href="sref_pck_REQUIRES.html"><code>REQUIRES</code></a>-Element verwenden.</p>
+			</ul>
+			<dt><code>TARGET=&quot;<i>Pfad</i>&quot;</code>
+			<dd>Erforderlich. Hiermit wird der vollstÑndige Pfad (z.B. <code>&quot;C:\TEST&quot;</code>) angegeben, den WarpIN dem Benutzer zunÑchst als Installationspfad fÅr das Paket vorschlagen wird. Normalerweise kann der Benutzer dann diesen Zielpfad Ñndern, es sei denn, Sie sperren dies mittels des Attributs <code>FIXEDPATH=&quot;YES&quot;</code> (unten).
+			<p>Dieses Attribut unterstÅtzt die <a href="sref_0_macros.html">Makroauflîsung</a>.</p>
+			<p>Hinweis: Um zu vermeiden, da· der Benutzer den Zielpfad fÅr jedes installierte Paket Ñndern mu·, unterstÅtzt WarpIN zwei vordefinierte Umgebungsvariablen namens <code>WARPIN_DEFAULTAPPSPATH</code> und <code>WARPIN_DEFAULTTOOLSPATH</code>. Es wird dringend empfohlen, da· der Archiversteller eine dieser beiden Variablen im Attribut <code>TARGET</code> verwendet. Siehe <a href="env_2script.html">&quot;Skriptvariablen&quot;</a> fÅr nÑhere Informationen.</p>
+			<p><b>Beispiel:</b></p>
+			<pre>TARGET=&quot;$(WARPIN_DEFAULTAPPSPATH)\Super-Word&quot;
+TARGET=&quot;$(WARPIN_DEFAULTTOOLSPATH)\Super-Tool&quot;
+TARGET=&quot;?:\OS2\DLL&quot;
+TARGET=&quot;$(MMBASE)\DLL&quot;</pre>
+			<dt><code>BASEPATH=&quot;{YES|NO|NEVER}&quot;</code>
+			<dd>Optional. Wenn Sie <code>BASEPATH=&quot;YES&quot;</code> angeben, wird der Pfad des Pakets als ein Pfad betrachtet, von dem die Pfade anderer Pakete abhÑngen. Das hei·t, wenn der Benutzer den Pfad dieses Pakets auf der Containerseite von WarpIN Ñndert, geht WarpIN durch die Pfade der anderen Pakete und aktualisiert sie automatisch mit, wenn er den alten Basispfad in den Pfaden anderer Pakete findet.<br>
+				Wenn Sie <code>BASEPATH=&quot;NEVER&quot;</code> angeben, ist der Pfad des Pakets immun gegen énderungen, die durch ein anderes Paket mit <code>BASEPATH=&quot;YES&quot;</code> verursacht werden.
+			<p><b>Standard</b> ist: <code>BASEPATH=&quot;NO&quot;</code>.</p>
+			<p>Beispiel:</p>
+			<pre>&lt;PCK INDEX=&quot;1&quot; ... TARGET=&quot;C:\TEST&quot; BASEPATH=&quot;YES&quot;&gt;Paket 1&lt;/PCK&gt;
+&lt;PCK INDEX=&quot;2&quot; ... TARGET=&quot;C:\TEST\SUBDIR&quot;&gt;Paket 2&lt;/PCK&gt;
+&lt;PCK INDEX=&quot;3&quot; ... TARGET=&quot;D:\OTHER&quot;&gt;Paket 3&lt;/PCK&gt;</pre>
+			Wenn der Benutzer den Pfad des Basispakets (Index 1) auf <code>&quot;D:\TEST2&quot;</code> Ñndert, wird der Pfad des Pakets 2 automatisch auf <code>&quot;D:\TEST2\SUBDIR&quot;</code> geÑndert. Das Paket 3 wird jedoch nicht geÑndert, da es nicht die Teilzeichenkette <code>&quot;C:\TEST&quot;</code> enthÑlt.<br>
+			<dt><code>FIXEDPATH=&quot;{YES|NO}&quot;</code>
+			<dd>Optional. Wenn Sie <code>FIXEDPATH=&quot;YES&quot;</code> angeben, kann der Pfad dieses Pakets, der durch das Attribut <code>TARGET</code> angegeben wird, vom Benutzer nicht geÑndert werden. Dies ist nÅtzlich fÅr Dateien, die in die OS/2-Systemverzeichnisse geschrieben werden mÅssen. Andernfalls (<code>FIXEDPATH=&quot;NO&quot;</code>), kann der Benutzer dies auf der Containerseite von WarpIN Ñndern. Dies ist die <b>Voreinstellung</b>.<br>
+				<br>
+			<dt><code>EXTERNAL=&quot;<i>Archiv.wpi</i>&quot;</code>
+			<dd>Optional. Dies markiert ein Paket als &quot;extern&quot;. Das bedeutet, da· dieses Paket nicht im Archiv enthalten ist, das das Skript enthÑlt, sondern stattdessen im Archiv <code><i>Archiv.wpi</i></code>.
+			<p>WarpIN sucht nur nach Archiven in einem Verzeichnis, in dem sich das Originalarchiv (dasjenige, mit dem WarpIN gestartet wurde, dessen Skript verwendet wird) befindet.</p>
+			<p>Wenn das Archiv nicht gefunden wird, wird das Verhalten von WarpIN durch das Attribut <code>REQUIRED</code> (unten) bestimmt.</p>
+			<p>Das Skript im externen <code><i>Archiv</i></code> wird nicht analysiert; WarpIN prÅft einfach, ob es ein Paket mit dem Index enthÑlt, der mit <i>diesem</i> <code>PCK</code>-Tag angegeben wurde. Sie kînnen dasselbe externe <i>Archiv</i> fÅr mehrere Pakete verwenden (natÅrlich mit unterschiedlichen Indizes).</p>
+			<p>Mit anderen Worten, wenn Sie externe Archive verwenden, mÅssen Paketindizes unter allen Archiven eindeutig sein.<br>
+			</p>
+			<dt><code>REQUIRED=&quot;{YES|NO}&quot;</code>
+			<dd>Optional. Hier wird angegeben, ob das Paket fÅr den Betrieb benîtigt wird, d.h. ob der WarpIN-Vorgang fehlschlagen soll, wenn das Paket nicht vorhanden ist.
+			<p>Dies ist meist in Verbindung mit dem Attribut <code>EXTERNAL</code> sinnvoll. Wenn kein externes Archiv gefunden wird und <code>REQUIRED=&quot;YES&quot;</code> angegeben ist, zeigt WarpIN eine Fehlermeldung an. Andernfalls (<code>REQUIRED=&quot;NO&quot;</code>, was <b>der Standard</b> ist), wird WarpIN das Paket einfach nicht auf der Seite &quot;Container&quot; anzeigen und fortfahren.</p>
+		</dl>
+		<br>
+	</body>
+
+</html>

@@ -1,0 +1,82 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;WARPIN&gt; ... &lt;/WARPIN&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+La secuencia de instalaci¢n entera debe situarse entre las etiquetas
+<CODE>&lt;WARPIN&gt;</CODE> y <CODE>&lt;/WARPIN&gt;</CODE> (de forma
+parecida a las etiquetas <CODE>&lt;HTML&gt; ... &lt;/HTML&gt;</CODE> en los
+archivos HTML ®de verdad¯). Consulte el panel
+®<A HREF="intro_3scripts.html">Secuencias de instalaci¢n</A>¯ para una visi¢n
+general de d¢nde deber¡a colocarse esta etiqueta.
+
+<P>La etiqueta <CODE>WARPIN</CODE> de apertura admite los siguientes
+atributos:
+
+<DL>
+<BR><DT><CODE>VERSION="<I>mayor.menor[.revisi¢n]</I>"</CODE>
+
+<DD>Opcional. Especifica la versi¢n m¡nima de WarpIN que debe estar
+instalada. Es £til si la secuencia de instalaci¢n utiliza etiquetas que
+necesitan una versi¢n espec¡fica de WarpIN.
+
+<P><CODE>®<I>mayor.menor</I>¯</CODE> debe tener los n£meros principal y menor
+de versi¢n de WarpIN (p.e. ®0.9¯). Opcionalmente, puede especificar el nivel
+de revisi¢n (la tercera parte del n£mero de versi¢n de WarpIN). Si falta la
+tercera parte, se supone que es ®0¯.
+
+<P>Si falta el atributo <CODE>VERSION</CODE>, se supone que es ®0.9.0¯.
+
+<P><B>Nota:</B> no use aqu¡ n£meros de versi¢n p£blica estable (n£mero menor
+par), pues esto har  que la secuenca falle con las £ltimas versiones para
+programadores. En vez de ®1.0¯ use ®0.9¯, en vez de ®1.2¯ use ®1.1¯.
+
+<BR>
+<DT><CODE>OS="<I>sistema_operativo</I>"</CODE>
+
+<DD>Opcional. Especifica el sistema operativo de destino en el que se puede
+instalar esta aplicaci¢n. <CODE>®<I>sistema_operativo</I>¯</CODE> puede ser uno
+de los siguientes:
+
+<UL><LI>®OS2_2x¯ para OS/2 versi¢n 2.x o superior. Es el valor por omisi¢n.
+<LI>®OS2_3x¯ para OS/2 Warp versi¢n 3.x o superior.
+<LI>®OS2_4x¯ para OS/2 Warp versi¢n 4.x o superior.
+<LI>®OS2_45x¯ para OS/2 Warp versi¢n 4.5x o superior (s¢lo WarpIN v0.9.16 y
+superior).</UL>
+
+Es £til para asegurarse de que su producto no se instale en sistemas operativos
+en los que no se podr¡a ejecutar. Si el sistema del usuario no cumple los
+requisitos especificados, se aborta la instalaci¢n.
+
+<P>Las versiones m s recientes de OS/2 y eComStation devuelven las siguientes
+cadenas de versi¢n:
+
+<UL><LI>OS/2 Warp 4 con FP13 y superior: 4.50
+<LI>OS/2 Warp Server para e-Business: 4.50
+<LI>Merlin/Aurora Convenience Pak 1: 4.51
+<LI>Merlin/Aurora Convenience Pak 2: 4.52
+</UL>
+
+<BR><DT><CODE>CODEPAGE=<I>p gina de c¢digos</I></CODE>
+
+<DD>Opcional. Especifica la p gina de c¢digos en que est  escrita la secuencia
+de instalaci¢n. Es £til para idiomas que necesitan caracteres especiales para
+mostrarse, como los asi ticos o el ruso.
+
+<P>Si no se especifica, se supone p gina de c¢digos 850, que es la que contiene
+m s caracteres internacionales.
+
+<P>El efecto de este atributo ha cambiado ligeramente con la v0.9.18. Sin
+embargo, el cambio es compatible hacia atr s. Puesto que WarpIN ahora procesa
+internamente todos los caracteres de los datos como Unicode, la secuencia
+entera se convierte a Unicode de todas formas. Como resultado, ahora esto
+simplemente expresa la p gina de c¢digos de origen para la conversi¢n a
+Unicode. Esto por fin permite crear secuencias de instalaci¢n que se ejecutar n
+en cualquier sistema.
+
+</DL>
+</BODY>
+</HTML>
+

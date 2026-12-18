@@ -1,0 +1,64 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;REXX&gt; ... &lt;/REXX&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+Los bloques de <CODE>REXX</CODE> se definen en la secci¢n <CODE>HEAD</CODE> de
+una secuencia y cada uno contiene un fragmento de c¢digo REXX. A este c¢digo se
+le asigna un nombre para referenciarlo (llamarlo) despu‚s como parte de otros
+bloques. Para este prop¢sito, hay un atributo <CODE>NAME=xyz</CODE> obligatorio
+en la etiqueta <CODE>REXX</CODE> de apertura.
+
+<P><B>Ejemplo:</B>
+<PRE>
+&lt;REXX NAME=MiC¢digoREXX&gt;
+  rc=rxFuncAdd('SysLoadFuncs',,
+               'REXXUTIL','SysLoadFuncs'); rc=SysLoadFuncs();
+  parse arg parametro . /* se pueden insertar comentarios en el c¢digo */
+  result='ABC'||parametro||'XYZ'
+  return result
+&lt;/REXX&gt;
+</PRE>
+
+<P>Este ejemplo no hace nada £til excepto mostrar cierto n£mero de cosas:
+<DL>
+
+<DT>C¢digo REXX
+<DD>El c¢digo REXX parece completamente ®normal¯ en que puede hacer uso de
+bibliotecas externas (REXXUTIL en el ejemplo), separar mandatos diferentes en
+la misma l¡nea usando punto y coma (;), pero no se necesita este separador en
+los fines de l¡nea ni continuar mandatos en otra l¡nea con una coma (,).
+
+<DT>Par metros
+<DD>Los par metros se pueden evaluar con la funci¢n <CODE>parse</CODE> normal
+de REXX. Consulte
+<A HREF="rexx_2examples.html">®Ejemplos de REXX¯</A> sobre c¢mo pasar
+par metros.
+
+<DT>Valor devuelto
+<DD>Se puede devolver un valor. Consulte
+<A HREF="rexx_1intro.html">®Introducci¢n a REXX¯</A> sobre qu‚ pasa con ‚l.
+</DL>
+
+<P>WarpIN exporta cierto n£mero de <B>funciones REXX</B> que se pueden
+llamar desde cualquier c¢digo REXX sin cargarlas primero. Consulte
+<A HREF="rexx_3functions.html">®Funciones de REXX exportadas¯</A> para m s
+detalles.
+
+<P><B>Comentario:</B> hay un problema con las secuencias de instalaci¢n de
+WarpIN que incluyen REXX y el int‚rprete de c¢digo de WarpIN: si ‚ste encuentra
+una etiqueta de apertura, necesita encontrar tambi‚n la de cierre para aislar
+el bloque de c¢digo contenido en la secuencia. Pero si este bloque de c¢digo
+resulta contener los caracteres &lt; o &gt;, mostrar  mensajes de error sin
+motivo y se cerrar . Aunque puede evitar estos caracteres en cualquier texto,
+pueden ser necesarios para que el c¢digo REXX funcione correctamente. Una forma
+de soslayar el problema es insertar siempre un signo complementario en un
+comentario, tal como:
+<BR><BR><CODE>if x &lt; y then... /* &gt; */</CODE>
+<BR><BR>o
+<BR><BR><CODE>/* &lt; */ if x &gt; y then...</CODE>
+</BODY>
+</HTML>
+

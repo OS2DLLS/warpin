@@ -1,0 +1,126 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Secuencia de ejemplo con REXX
+    </TITLE>
+</HEAD>
+<BODY>
+Lo siguiente se ha adaptado de la secuencia de instalaci¢n de PmAs:
+
+<PRE>
+&lt;WARPIN VERSION=0.9&gt;
+&lt;HEAD&gt;
+
+&lt;!--
+  Macros REXX
+  ===========
+--&gt;
+
+&lt;REXX NAME="DondeEstaPmAs"&gt;
+  rc=rxFuncAdd('SysLoadFuncs','REXXUTIL','SysLoadFuncs')
+  rc=SysLoadFuncs()
+  dirpmas=WirexxGetEnv('PMAS_INI')
+  if ''=dirpmas then do
+    irc=SysIni('BOTH','FolderWorkareaRunningObjects','ALL:','Objects')
+    UnidadArranque=left(Objects.1,1)
+    return UnidadArranque||':\PmAs'
+  end
+  else do
+    cfgpos=lastpos('\CFG',dirpmas)
+    if 0&lt;&gt;cfgpos then
+      dirpmas=left(dirpmas,cfgpos-1)
+    return dirpmas
+  end
+&lt;/REXX&gt;
+
+&lt;REXX NAME=ExistelArchivo&gt;
+  rc=rxFuncAdd('SysLoadFuncs','REXXUTIL','SysLoadFuncs')
+  rc=SysLoadFuncs()
+  parse arg nombre .
+  dirinstal=WirexxGetEnv('WI_ARCHIVE_PATH');
+  completo=dirinstal||nombre
+  rc=sysfiletree(completo,'lista','FT')
+  max=lista.0
+  if 0=max then
+    rc=WirexxShowMessage('Falta un archivo',,
+         '≠No se encuentra el archivo Æ'||nombre||'Ø buscado!');
+  return nombre
+&lt;/REXX&gt;
+
+&lt;!--
+  Archivo principal
+  =================
+--&gt;
+
+&lt;PCK INDEX=1
+     PACKAGEID="...."
+     TITLE="...."
+     REQUIRES=2
+     TARGET="=("DondeEstaPmAs")"
+     BASE
+     SELECT
+&gt;...&lt;/PCK&gt;
+
+&lt;!--
+  Datos b†sicos
+  =============
+--&gt;
+
+&lt;PCK INDEX=2
+     PACKAGEID="..."
+     EXTERNAL="=("ExistelArchivo PaDat111.WPI")"
+     TITLE="..."
+     REQUIRES=1
+     TARGET="=("DondeEstaPmAs")"
+     BASE
+     SELECT
+&gt;...&lt;/PCK&gt;
+
+>...
+</PRE>
+
+<P><B>Algunos comentarios:</B>
+
+<DL>
+
+<DT>La funci¢n REXX <B>DondeEstaPmAs</B>
+
+<DD>Hay versiones anteriores de PmAs que a£n no se instalaban utilizando
+WarpIN, as° que a£n no est†n en la base de datos de WarpIN. La ubicaci¢n de
+estas versiones antiguas se puede encontrar mediante la variable de entorno
+PMAS_PATH, pero WarpIN no podr°a utilizar esta informaci¢n sin el c¢digo REXX.
+DondeEstaPmAs busca una definici¢n existente de PMAS_PATH y devuelve su
+contenido. Si no se encuentra dicha variable, devuelve el directorio \PmAs en
+la unidad de arranque como ubicaci¢n por omisi¢n para la instalaci¢n. La
+funci¢n se invoca justo antes de evaluar las dos etiquetas PCK, creando el
+atributo TARGET correcto.
+
+<DT>La funci¢n REXX <B>ExistelArchivo</B>
+
+<DD>La segunda etiqueta PCK se refiere a un paquete en un archivo externo
+(atributo EXTERNAL) con el atributo REQUIRED. Si no se encontrara el archivo
+externo, WarpIN mostrar°a un mensaje de error bastante cr°ptico que nunca dar°a
+al usuario una pista de cu†l es el verdadero problema. Por este motivo se pasa
+primero el archivo a la funci¢n ExistelArchivo, que env°a un mensaje de error
+m†s claro.
+
+<DT>Llamar a las funciones <B>Wirexx*</B>
+
+<DD>Ambas funciones REXX usan otras funciones REXX internas que WarpIN exporta
+haciÇndolas accesibles. êstas se pueden reconocer por el prefijo ÆWirexxØ.
+Consulte Æ<A HREF="rexx_3functions.html">Funciones REXX exportadas</A>Ø para
+m†s detalles.
+
+<DT>La variable de entorno <B>WI_ARCHIVE_PATH</B>
+
+<DD>La funci¢n REXX ExistelArchivo usa la variable de entorno WI_ARCHIVE_PATH:
+WarpIN establece temporalmente esta variable antes de que se ejecute ning£n
+c¢digo REXX y contiene la v°a de acceso donde se halla el primer archivo .WPI,
+para poder buscar otros archivos (EXTERNAL) en el mismo directorio. (Nota: el
+valor de esta variable s¢lo es accesible usando la funci¢n WirexxGetEnv(), no
+mediante otras formas de leer el entorno en REXX, porque s¢lo existe
+temporalmente en el espacio de ejecuci¢n de WarpIN.)
+
+</DL>
+</BODY>
+</HTML>

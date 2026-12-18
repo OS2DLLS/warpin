@@ -1,0 +1,30 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>WarpIN XML-Dokumenten-Header</title>
+	</head>
+
+	<body>
+		Bei WarpIN-Skripten muá der XML-Dokumentkopf genau so aussehen wie folgt:
+		<pre>
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;iso-8859-1&quot;?&gt;
+&lt;!DOCTYPE warpin SYSTEM &quot;warpin.dtd&quot;&gt;
+</pre>
+		Dies muá vor dem <code><a href="sref_1_WARPIN.html">WARPIN</a></code>-Element stehen, also erhalten wir folgendes:
+		<pre>
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;iso-8859-1&quot;?&gt;
+&lt;!DOCTYPE warpin SYSTEM &quot;warpin.dtd&quot;&gt;
+
+			<p>
+&lt;WARPIN VERSION=&quot;0.9.6&quot;&gt;
+    ...     &lt;!-- alle anderen Elemente, aus denen das Skript besteht --&gt;
+&lt;/WARPIN ...&gt;
+</p>
+		</pre>
+		<br>
+	</body>
+
+</html>

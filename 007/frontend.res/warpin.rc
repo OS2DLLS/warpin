@@ -1,0 +1,264 @@
+#include <os2.h>
+
+#include "frontend\dlgids.h"
+
+POINTER ID_ICON LOADONCALL MOVEABLE DISCARDABLE warpin.ico
+
+POINTER IDP_DESELECTED LOADONCALL MOVEABLE DISCARDABLE select1.ico
+POINTER IDP_SELECTED LOADONCALL MOVEABLE DISCARDABLE select2.ico
+POINTER IDP_SOMESELECTED LOADONCALL MOVEABLE DISCARDABLE select3.ico
+POINTER IDP_DEINSTALL LOADONCALL MOVEABLE DISCARDABLE deinstall.ico
+
+POINTER IDP_DB_QMARK LOADONCALL MOVEABLE DISCARDABLE db_qmark.ico
+POINTER IDP_DB_ERROR LOADONCALL MOVEABLE DISCARDABLE db_error.ico
+POINTER IDP_DB_OK    LOADONCALL MOVEABLE DISCARDABLE db_ok.ico
+POINTER IDP_DB_NEWER LOADONCALL MOVEABLE DISCARDABLE db_newer.ico
+POINTER IDP_DB_APP   LOADONCALL MOVEABLE DISCARDABLE db_app.ico
+
+BITMAP IDB_WARPINLOGO LOADONCALL MOVEABLE DISCARDABLE warpin.bmp
+
+MENU ID_WIM_MAINMENU
+BEGIN
+    SUBMENU     "~WarpIN", ID_WIM_WARPIN, MIS_TEXT
+    BEGIN
+        MENUITEM    "~Настройки...", ID_WIMI_PREFERENCES
+        MENUITEM    "~Каталоги по умолчанию...", ID_WIMI_DEFAULTPATHS
+        MENUITEM SEPARATOR
+        MENUITEM    "~Выход\tAlt+F4", ID_WIMI_EXIT
+    END
+
+    /* the "Archive" menu is removed database mode */
+    SUBMENU     "~Архив",    ID_WIM_ARCHIVE,   MIS_TEXT
+    BEGIN
+        MENUITEM    "~Просмотр...", ID_WIMI_ARCHIVE_VIEW, MIS_TEXT
+        MENUITEM    "~Создать файл CID...", ID_WIMI_ARCHIVE_CREATE_CID, MIS_TEXT
+    END
+
+    /* the "selections" menu is removed in database mode */
+    SUBMENU     "~Выборочно",    ID_WIM_SELECT,   MIS_TEXT
+    BEGIN
+        MENUITEM    "~По умолчанию (использовать информацию из архива)", ID_WIMI_SELECT_DEFAULT, MIS_TEXT
+        MENUITEM    "~Исправить (выбрать установленные)", ID_WIMI_SELECT_REPAIR, MIS_TEXT
+        MENUITEM    "~Обновить (выбрать устаревшие)", ID_WIMI_SELECT_UPDATE, MIS_TEXT
+        MENUITEM SEPARATOR
+        MENUITEM    "Полная ~установка (выбрать всё)", ID_WIMI_SELECT_FULL, MIS_TEXT
+        MENUITEM    "~Не инсталлировать (отменить выбор)", ID_WIMI_SELECT_DEINSTALL, MIS_TEXT
+    END
+
+    /* the "View" menu is removed for all but database modes */
+    SUBMENU     "~Вид",    ID_WIM_VIEW,   MIS_TEXT
+    BEGIN
+        MENUITEM    "~Дерево Приложений/Пакетов", ID_WIMI_DATABASE_TREEVIEW
+        MENUITEM    "~Только сведения о пакете", ID_WIMI_DATABASE_DETAILSVIEW
+        MENUITEM    SEPARATOR
+        MENUITEM    "~Список файлов", ID_WIMI_VIEW_FILES, MIS_TEXT
+        MENUITEM    "~Конфигурация", ID_WIMI_VIEW_CONFIG, MIS_TEXT
+    END
+
+    MENUITEM     "~Пакет", ID_WIM_PACKAGE, MIS_TEXT
+
+    SUBMENU     "~Справка",    ID_WIM_HELP,   MIS_TEXT
+    BEGIN
+        /* MENUITEM    "Индекс ~справки",       ID_WIMI_HELPINDEX,      MIS_TEXT */
+        MENUITEM    "~Общая справка\tF1",     ID_WIMI_HELPGENERAL,    MIS_TEXT
+        MENUITEM    "~Использование справки",       ID_WIMI_HELPUSINGHELP,  MIS_TEXT
+        MENUITEM SEPARATOR
+        MENUITEM    "~Информация о продукте",  ID_WIMI_HELPPRODUCTINFO, MIS_TEXT
+    END
+END
+
+MENU ID_WIM_DATABASE_APP LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    MENUITEM "~Деинсталлировать все пакеты...", ID_WIMI_DATABASE_DEINSTALLAPP
+    MENUITEM "~Проверить целостность...", ID_WIMI_DATABASE_VERIFYAPP
+    MENUITEM "", 1, MIS_SEPARATOR
+    MENUITEM "~Убрать все записи базы данных...", ID_WIMI_DATABASE_REMOVEAPP
+END
+
+MENU ID_WIM_DATABASE_PACKAGE LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    MENUITEM "~Деинсталлировать пакет...", ID_WIMI_DATABASE_DEINSTALLPCK
+    MENUITEM "~Проверить целостность...", ID_WIMI_DATABASE_VERIFYPCK
+    MENUITEM "", 1, MIS_SEPARATOR
+    MENUITEM "~Убрать запись базы данных...", ID_WIMI_DATABASE_REMOVEPCK
+END
+
+MENU ID_WIM_DATABASE_LEFT_WHTSPACE LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    MENUITEM "~Вид", ID_WIM_DATABASE_VIEW, MIS_SUBMENU
+    BEGIN
+        MENUITEM "~Дерево Приложений/Пакетов", ID_WIMI_DATABASE_TREEVIEW
+        MENUITEM "~Только сведения о пакете", ID_WIMI_DATABASE_DETAILSVIEW
+    END
+END
+
+MENU ID_WIM_DATABASE_RIGHT_WHTSPACE LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    MENUITEM "~Вид", ID_WIM_DATABASE_VIEW, MIS_SUBMENU
+    BEGIN
+        MENUITEM    "~Список файлов", ID_WIMI_VIEW_FILES, MIS_TEXT
+        MENUITEM    "~Конфигурация", ID_WIMI_VIEW_CONFIG, MIS_TEXT
+    END
+END
+
+STRINGTABLE
+BEGIN
+    // package verification error messages
+    WPSI_FILEERROR                          "Ошибка с файлом ""%s"". Сообщение OS/2: ""%s"""
+    WPSI_EXISTINGFILENEWER                  "Файл ""%s"" был перезаписан более новым файлом "
+                                            "(существующий: %s %s, база данных: %s %s)"
+    WPSI_EXISTINGFILEOLDER                  "Файл ""%s"" был перезаписан более старым файлом "
+                                            "(существующий: %s %s, база данных: %s %s)"
+    /* the following added V1.0.11 (2006-08-09) [pr] */
+    WPSI_FILESIZECHANGED                    "Размер файла ""%s"" был изменён "
+                                            "(существующий: %s байт, база данных: %s байт)"
+    WPSI_DELETEERROR                        "Файл ""%s"" не удалось удалить. Сообщение OS/2: ""%s"""
+    WPSI_DELETEDIRERROR                     "Каталог ""%s"" не может быть удалён, так как всё ещё содержит каталог(и) %d и файл(ы) %d. Уберите их вручную."
+    WPSI_PACKAGEREMOVED                     "Пакет ""%s"" был удалён из базы данных"
+
+    // configuration error messages
+    WPSI_CLASSDEREGISTERED                  "Отмена регистрации WPS класса ""%s"""
+    WPSI_ERRORDEREGISTERINGCLASS            "Ошибка отмены регистрации WPS класса ""%s"""
+    WPSI_CLASSUNREPLACED                    "Отмена замены классов WPS ""%s"" на ""%s"""
+    WPSI_ERRORUNREPLACINGCLASS              "Ошибка отмены замены классов WPS ""%s"" на ""%s"""
+    WPSI_OBJECTDELETED                      "Удаление объекта ""%s"""
+    WPSI_ERRORDELETINGOBJECT                "Ошибка удаления объекта ""%s"""
+    WPSI_CFGSYSUNDONE                       "Отмена изменений в CONFIG.SYS (строка: ""%s"")"
+    WPSI_ERRORUNDOINGCFGSYS                 "Ошибка отмены изменений в CONFIG.SYS (строка: ""%s"")"
+    WPSI_PROFILECLEARED                     "Очистка записей профиля ""%s"""
+    WPSI_ERRORCLEARINGPROFILE               "Ошибка очистки записей профиля (""%s"")"
+
+    WPSI_DEEXECUTING                        "Выполняется деинсталляция exec ""%s"", params ""%s"""
+    WPSI_DEEXECUTEDONE                      "Завершена деинсталляция exec"
+    WPSI_DEEXECUTEERROR                     "Произошла ошибка %d при выполнении деинсталляции exec ""%s"", params ""%s""!"
+
+    // extra warning message in "File exists" dialog
+    WPSI_WARNINGEXISTINGNEWER               "Предупреждение: существующий файл новее!"
+
+    // window text after installation
+    WPSI_UPDATINGCONFIGSYS                  "Обновление CONFIG.SYS..."
+    WPSI_REGISTERINGCLASSES                 "Регистрация классов Workplace Shell..."
+    WPSI_CREATINGOBJECTS                    "Создание объектов Workplace Shell..."
+
+    // stuff on Install dialog
+    WPSI_DRIVEXFREE                         "Накопитель %c: %s Кбайт свободно"
+    WPSI_ELAPSED                            "прошло"
+    WPSI_TOGO                               "выходит"
+    WPSI_PACKAGEX                           "Пакет %d не в %d"
+    WPSI_FILEX                              "Файл %d не в %d"
+
+    // column titles in Drive info window
+    WPSI_DRIVE                              "Накопитель"
+    WPSI_FREEKB                             "Свободно\n(Кбайт)"
+    WPSI_REQUIREDKB                         "Требуется\n(Кбайт)"
+
+    // Titles for database windows
+    WPSI_DB_MAINWINDOWTITLE                 "База данных WarpIN"
+    WPSI_DB_DEINSTALLINGARCHIVE             "Деинсталляция архива"
+    WPSI_DB_DEINSTALLINGPACKAGE             "Деинсталляция пакета"
+    WPSI_DB_DEINSTALLINGAPPLICATION         "Деинсталляция приложения"
+    WPSI_DB_VERIFYINGPACKAGE                "Верификация пакета"
+    WPSI_DB_VERIFYINGAPPLICATION            "Верификация приложения"
+
+    // column titles in Package info window
+    WPSI_FILENAME                           "Имя файла"
+    WPSI_SIZE                               "Размер"
+    WPSI_CREATIONDATE                       "Дата создания"
+    WPSI_LASTWRITEDATE                      "Дата крайней записи"
+
+    WPSI_APPLICATION                        "Приложение"
+    WPSI_PACKAGENAME                        "Название пакета"
+    WPSI_VERSION                            "Версия"
+    WPSI_AUTHOR                             "Вендор"
+    WPSI_TARGETPATH                         "Путь установки"
+    WPSI_FILES                              "Файлов"
+    WPSI_INSTALLDATE                        "Дата установки"
+    WPSI_INSTALLTIME                        "Время установки"
+
+    WPSI_VERIFYING                          "Верификация"
+    WPSI_DELETING                           "Удаление"
+    WPSI_DONE                               "Готово!"
+
+    WPSI_NEXTBUTTON                         "~Далее"
+    WPSI_BACKBUTTON                         "~Вернуться"
+
+    WPSI_YES                                "~Да"
+    WPSI_NO                                 "~Нет"
+
+    /* the following two changed V1.0.1 (2002-12-11) [umoeller] */
+    DID_OK                                 "~ОК"
+    DID_CANCEL                             "О~тменить"
+
+    WPSI_HELP                              "~Справка"      // new V1.0.1 (2002-12-11) [umoeller]
+
+    WPSI_ABORT                              "~Прервать"
+    WPSI_RETRY                              "~Повторить"
+    WPSI_IGNORE                             "~Игнорировать"
+    WPSI_ENTER                              "~Ввод"
+    WPSI_YESTOALL                           "Да для ~всех"
+
+    WPSI_CLOSE                              "~Закрыть"
+
+    WPSI_VIEWSCRIPT                         "Просмотр ~сценария..."
+    WPSI_SHOWMSGAGAIN                       "~Показать это сообщение ещё раз"
+
+    WPSI_SCRIPT                             "Сценарий"
+
+    WPSI_TYPE                               "Тип"
+    WPSI_CONFIGDATA                         "Данные конфигурации"
+
+    WPSI_PACKAGES                           "Пакеты"
+    WPSI_INSTALLPATH                        "~Путь установки:"
+    WPSI_INSTALLEDVERSION                   "~Установленная версия:"
+    WPSI_SYSTEMCONFIG                       "Системная конфигурация"
+
+    // default paths dialog V1.0.1 (2002-12-11) [umoeller]
+    ID_WID_DEFAULTPATHS                     "Пути по умолчанию"
+    ID_WIDI_DEFAULTAPPSPATH_TXT             "Каталог ~приложений по умолчанию:"
+    ID_WIDI_DEFAULTTOOLSPATH_TXT            "Каталог ~инструментов по умолчанию:"
+
+    WPSI_CODEPAGENOSUPPORT1 "Выбранная Вами кодовая страница %u не поддерживается WarpIN. "
+    WPSI_CODEPAGENOSUPPORT2 "WarpIN не смог создать таблицу преобразования между этой кодовой "
+                            "страницей и Unicode.  Кодовая страница была сброшена на кодовую страницу процесса %u."
+    WPSI_USERGUIDE          "Руководство пользователя^WarpIN"
+    WPSI_PROGRAMMERGUIDE    "Руководство разработчика^и Справочник WarpIN"
+    WPSI_ERRORREADINGPCKFILE    "Ошибка %d при чтении файла ""%s"" из пакета %d.\n"
+    WPSI_ERROREXTRACTINGPCKFILE "Ошибка %d при извлечении файла ""%s"" из пакета %d.\n"
+    WPSI_BYTES              "байт"
+    WPSI_ARCHIVEREVISION    "Архив: ""%s""\n Ревизия WPI: %d"
+    WPSI_PACKAGE            "Пакет %d:\n"
+    WPSI_UNCOMPRESSEDFILES  "%s Кбайт несжатых файлов"
+
+    WPSI_ERRORMESSAGEERROR  "Ошибка при получении сообщения об ошибке OS/2 %d"
+
+    WPSI_TOTAL              "Всего:"
+    WPSI_ERROR              "Ошибка"
+
+    WPSI_INSTALLERROR       "WarpIN: Ошибка установки"
+    WPSI_WARPINERROR        "WarpIN: Ошибка"
+    WPSI_PROCESSCODEPAGE    "Использовать кодовую страницу процесса (текущая %u)"
+
+    WPSI_TRAPMESSAGE1       "\nWarpIN сообщение-ловушка -- Дата: %04d-%02d-%02d, Время: %02d:%02d:%02d\n"
+    WPSI_TRAPMESSAGE2       "-------------------------------------------------------\n"
+                            "\nПроизошла внутренняя ошибка в WarpIN.\n"
+                            "Пожалуйста, свяжитесь с автором, чтобы эту ошибку можно было\n"
+    WPSI_TRAPMESSAGE3       "исправить в будущих версиях WarpIN. Адрес электронной почты\n"
+                            "автора можно узнать из Руководства пользователя WarpIN.\n"
+                            "Отправьте этот файл (%s) вместе со своим электронным письмом\n"
+    WPSI_TRAPMESSAGE4       "и как можно точнее опишите условия, при которых произошла\n"
+                            "ошибка.\n"
+                            "\nВыполняется WarpIN версия: %s сборка %s\n"
+    WPSI_UNEXPECTEDEXCEPTION  "WARPIN.EXE: Неожиданно в потоке %d обнаружено исключение C++"
+    WPSI_THREADNAME           " (название потока: %s)"
+    WPSI_UNSUPPORTEDCODEPAGE1 "Неподдерживаемая кодовая страница %u. "
+                              "WarpIN не смог создать таблицу преобразования между этой кодовой страницей и Unicode. "
+    WPSI_UNSUPPORTEDCODEPAGE2 "Вероятно, это означает, что текущая системная кодовая страница (то есть %u) не поддерживается. "
+                              "Попробуйте переключиться на одну из поддерживаемых кодовых страниц, например 850 или 1004."
+    WPSI_MAINEXCEPTION        "Исключение произошло в основном потоке."
+    WPSI_INTERNALERROR        "WarpIN: Внутренняя ошибка"
+
+END
+
+rcinclude "warpin.dlg"
+
+

@@ -1,0 +1,57 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;REXX&gt; ... &lt;/REXX&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+The <CODE>REXX</CODE> blocks are defined in the <CODE>HEAD</CODE> section
+of a script and each contain a piece of REXX code. This code is assigned a
+name in order to reference (call) it later on as part of other blocks.
+For this purpose, there is one mandatory <CODE>NAME=xyz</CODE> attribute in
+the opening <CODE>REXX</CODE> tag.
+
+<P><B>Example:</B>
+<PRE>
+&lt;REXX NAME=MyREXXCode&gt;
+  rc=rxFuncAdd('SysLoadFuncs',,
+               'REXXUTIL','SysLoadFuncs'); rc=SysLoadFuncs();
+  parse arg parameter . /* comments may be placed in the code */
+  result='ABC'||parameter||'XYZ'
+  return result
+&lt;/REXX&gt;
+</PRE>
+
+<P>This example doesn't do anything useful, but it shows a number of things:
+<DL>
+<DT>REXX code
+<DD>The REXX code looks quite "normal" in that you can make use of external
+libraries (REXXUTIL in the example), separate several commands on one line
+using semicolon (;), but not needing this separator at line ends or continue
+commands on another line with the line continuation comma (,).
+<DT>Parameters
+<DD>Parameters can be evaluated with the regular <CODE>parse</CODE> function. See
+<A HREF="rexx_2examples.html">"REXX Examples"</A> about how to pass parameters.
+<DT>Return value
+<DD>A value may be returned. See <A HREF="rexx_1intro.html">"REXX Introduction"</A>
+about what happens with it.
+</DL>
+
+<P>WarpIN exports a number of built-in <B>REXX functions</B> that may be called from
+within any REXX code without loading them first.
+See <A HREF="rexx_3functions.html">"Exported REXX functions"</A> for details.
+
+<P><B>Remark:</B> There is a problem with WarpIN scripts including REXX
+code and the WarpIN parser: If the parser finds any start tag, it needs
+to find the corresponding end tag in order to isolate the script code block
+enclosed. But if this code block happens to contain any &lt; or &gt; signs, it
+will issue unmotivated error messages and exit. You can avoid the signs
+in any text but REXX code may need them in order to work properly. A
+workaround is to always provide a matching sign in a comment, such as:
+<BR><BR><CODE>if x &lt; y then... /* &gt; */</CODE>
+<BR><BR>or
+<BR><BR><CODE>/* &lt; */ if x &gt; y then...</CODE>
+
+</BODY>
+</HTML>
+

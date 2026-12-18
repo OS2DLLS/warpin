@@ -1,0 +1,96 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;README&gt; ... &lt;/README&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+El bloque <CODE>README</CODE> especifica texto adicional que mostrar en una
+<B>ventana de texto</B> (campo de entrada multil¡nea, o MLE) en una p gina con
+el atributo <CODE>TYPE=README</CODE>. Esta etiqueta s¢lo puede aparecer en un
+bloque <A HREF="tags_5PAGE.html"><CODE>PAGE</CODE></A>. Si una p gina no tiene
+el atributo <CODE>TYPE=README</CODE>, este bloque se ignorar .
+
+<P><B>Entre</B> las etiquetas <CODE>&lt;README&gt;</CODE> y
+<CODE>&lt;/README&gt;</CODE> debe especificar, bien
+
+<UL><LI>el texto como deber¡a mostrarse en el campo de entrada multil¡nea
+si no se especifica <CODE>EXTRACTFROMPCK</CODE>, o
+
+<P><LI>el nombre de la v¡a de acceso relativa en el paquete
+<CODE><I>i</I></CODE>, si se especifica <CODE>EXTRACTFROMPCK</CODE>.
+
+</UL>
+La etiqueta de apertura <CODE>&lt;README&gt;</CODE> puede tener los siguientes
+<B>atributos:</B>
+
+<DL>
+<BR><DT><CODE>EXTRACTFROMPCK="<I>i</I>"</CODE>
+<DD>Opcional. Si se especifica, el texto que mostrar se extrae del paquete con
+el ¡ndice <CODE><I>i</I></CODE> y el texto entre las etiquetas
+<CODE>README</CODE> y <CODE>&lt;/README&gt;</CODE> especifica la v¡a de acceso
+relativa al archivo en el paquete <CODE><I>i</I></CODE> que contiene el texto,
+que ser  mejor que sea realmente un archivo de texto. Es £til si no quiere
+volver a insertar el texto correspondiente desde un archivo en la secuencia de
+instalaci¢n de cada versi¢n.
+
+<P>Ejemplo:
+
+<P><CODE>&lt;README EXTRACTFROMPCK="1"&gt;help\readme.txt&lt;/README&gt;</CODE>
+
+<P>Esta funci¢n es nueva con WarpIN v0.9.9. Si la utiliza, aseg£rese de
+especificar v0.9.9 como requisito m¡nimo en la
+<A HREF="tags_5WARPIN.html">etiqueta <CODE>WARPIN</CODE></A>.
+
+<P>Si no se especifica, el contenido del bloque <CODE>README</CODE> ser  el
+texto que se muestre directamente.
+
+<BR><DT><CODE>CODEPAGE=<I>p gina de c¢digos</I></CODE>
+<DD>Opcional. Especifica la p gina de c¢digos en la que est  escrito el archivo l‚ame anterior.
+Si no se especifica, se supone que es la misma que la de la secuencia.
+
+<BR><DT><CODE>FORMAT={PLAIN|FLOW|HTML}</CODE>
+
+<DD>Opcional. Determina c¢mo se deber¡a formatear el texto. Los tipos de
+formato admitidos son:
+
+<UL><BR><LI><CODE>PLAIN</CODE>: el texto se muestra ®tal cual¯. No se formatea
+en absoluto, ni siquiera se dividen l¡neas. Esto significa que el texto debe
+tener saltos de l¡nea apropiados, p.e. a los 50-60 caracteres por l¡nea, o ser 
+dif¡cil de leer en la ventana README. Es el valor por omisi¢n.
+
+<P><LI><CODE>FLOW</CODE>: se eliminan los saltos de l¡nea aislados y se dividen
+las l¡neas. Como nunca se puede tener la seguridad de d¢nde dividir  las l¡neas
+la ventana de texto de WarpIN, puede especificar este formato para que WarpIN
+retire todos los saltos de l¡nea simples y los p rrafos fluyan en la ventana.
+Si hay saltos de l¡nea dobles en el texto (es decir, existen l¡neas en blanco),
+WarpIN los considerar  divisiones de p rrafo y tambi‚n insertar  un salto de
+l¡nea en el MLE.
+
+<P><LI><CODE>HTML</CODE>: el texto se considera HMTL y se formatea en
+consonancia. WarpIN puede convertir un subconjunto limitado de etiquetas HTML,
+que son:
+
+<UL><LI><CODE>&lt;P&gt;</CODE> inicia un nuevo p rrafo. Necesaria para insertar
+saltos de l¡nea.
+<LI><CODE>&lt;BR&gt;</CODE> inicia una nueva l¡nea dentro del mismo p rrafo.
+<LI><CODE>&lt;PRE&gt; ... &lt;/PRE&gt;</CODE> contiene un bloque de texto
+preformateado con fuente monoespaciada, en el que se respetan los saltos de
+l¡nea.
+<LI><CODE>&lt;UL&gt; ... &lt;LI&gt; ... &lt;/UL&gt;</CODE> describe una lista
+sin ordenar.
+<LI><CODE>&lt;OL&gt; ... &lt;LI&gt; ... &lt;/OL&gt;</CODE> describe una lista
+ordenada.
+<LI><CODE>&lt;DL&gt; ... &lt;DD&gt; ... &lt;DT&gt; &lt;/DL&gt;</CODE> describe
+una lista de definiciones.
+<LI><CODE>&lt;B&gt; ... &lt;/B&gt;</CODE> texto <B>en negrita</B>.
+<LI><CODE>&lt;I&gt; ... &lt;/I&gt;</CODE> texto en <I>cursiva</I>.
+<LI><CODE>&lt;U&gt; ... &lt;/U&gt;</CODE> texto <U>subrayado</U>.
+<LI><CODE>&lt;CODE&gt; ... &lt;/CODE&gt;</CODE> texto
+<CODE>monoespaciado</CODE>.
+<LI><CODE>&lt;A&gt; ... &lt;/A&gt;</CODE> define un enlace.
+</UL>
+</DL>
+<BR>
+</BODY>
+</HTML>

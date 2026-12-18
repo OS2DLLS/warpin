@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html sublinks="sref_main_" width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>&lt;WARPIN&gt; ... &lt;/WARPIN&gt;</title>
+	</head>
+
+	<body>
+		<p>In XML kann ein Dokument nur ein &quot;Wurzelelement&quot; nach dem Dokumentenkopf enthalten. FÅr WarpIN ist dies das <code>WARPIN</code>-Element.</p>
+		<p>Alle anderen Elemente im Installationsskript (au·er dem XML-Header) mÅssen daher in <code>&lt;WARPIN&gt;</code> und <code>&lt;/WARPIN&gt;</code>-Tags eingeschlossen sein (Ñhnlich wie bei den <code>&lt;HTML&gt; .... &lt;/HTML&gt;</code>-Tags mit &quot;echten&quot; HTML-Dateien). Auf der Seite &quot;<a href="intro_3scripts.html">Installationsskripte</a>&quot; finden Sie eine öbersicht, wo dieses Element platziert werden soll.</p>
+		<p>Die einzigen gÅltigen Unterelemente dieses Elements sind <a href="sref_main_GROUP.html">GROUP</a>, <a href="sref_main_MSG.html">MSG</a>, <a href="sref_main_PAGE.html">PAGE</a>, <a href="sref_main_PCK.html">PCK</a>, <a href="sref_main_REXX.html">REXX</a>, <a href="sref_main_TITLE.html">TITLE</a>, und <a href="sref_main_VARPROMPT.html">VARPROMPT</a>.</p>
+		<p><b>Attribute:</b></p>
+		<dl>
+			<br>
+			<dt><code>VERSION=&quot;<i>Haupt.Neben[.Revision]</i>&quot;</code>
+			<dd>Optional. Hier wird die Mindestversion von WarpIN angegeben, die installiert sein mu·. Dies ist nÅtzlich, wenn das Installationsskript Elemente verwendet, die eine bestimmte WarpIN-Version erfordern.
+			<p><code>&quot;<i>Haupt.Neben</i>&quot;</code> A1 mu· den Haupt- und Nebenversionscode fÅr WarpIN haben (z.B. &quot;0.9&quot;). Optional kînnen Sie den Revisionsstand (den dritten Teil der WarpIN-Versionsnummer) angeben. Fehlt der dritte Teil, wird &quot;0&quot; angenommen.</p>
+			<p>Wenn das Attribut <code>VERSION</code> fehlt, wird die Version des laufenden WarpIN angenommen, d.h. das Skript wird auf jeder WarpIN-Version ausgefÅhrt.</p>
+			<p><b>Anmerkungen:</b></p>
+			<p>Da sich die WarpIN-Skriptsprache mit V0.9.6 geÑndert hat, sollten Sie immer VERSION=&quot;0.9.6&quot; oder hîher angeben, um dem Benutzer eine aussagekrÑftige Fehlermeldung zu geben, wenn das Skript auf einer alten WarpIN ausgefÅhrt wird. Der alte Parser kann ein Skript im neuen Stil analysieren, soweit es sich um dieses <code>WARPIN</code>-Tag handelt.</p>
+			<dt><code>OS=&quot;<i>Betriebssystem</i>&quot;</code>
+			<dd>Optional. Hier wird das Zielbetriebssystem angegeben, auf dem dieses Archiv installiert werden kann. &quot;<i>Betriebssystem</i>&quot; kann eines der folgenden sein:
+			<ul>
+				<li>&quot;OS2_2x&quot; fÅr OS/2 Version 2.x oder hîher. Dies ist der Standardwert.
+				<li>&quot;OS2_3x&quot; fÅr OS/2 Warp Version 3.x oder hîher.
+				<li>&quot;OS2_4x&quot; fÅr OS/2 Warp Version 4.x oder hîher.
+			</ul>
+			Dies ist nÅtzlich, um sicherzustellen, da· Ihr Produkt nicht auf Betriebssystemen installiert wird, auf denen es nicht lÑuft. Wenn die angegebenen Anforderungen auf dem System des Benutzers nicht erfÅllt sind, wird die Installation abgebrochen.<br>
+			<dt><code>CODEPAGE=&quot;<i>Codepage</i>&quot;</code>
+			<dd>Optional. Dies gibt die (dezimale) Codepage an, in die das Skript geschrieben wird. Dies ist nÅtzlich fÅr Sprachen, die Sonderzeichen anzeigen mÅssen, wie z.B. russische oder asiatische Sprachen.
+			<p>Wenn dies angegeben ist, versucht WarpIN, zur angegebenen Codepage zu wechseln, wenn sich die Codepage des Benutzers (auf dessen Computer das Skript geparst wird) von der Codepage des Skripts unterscheidet. Wenn dies fehlschlÑgt, versucht WarpIN, das Skript in die Codepage des Benutzers zu Åbersetzen. Wenn auch das fehlschlÑgt, zeigt WarpIN eine Warnmeldung, und vermutlich marsianische Zeichen an.</p>
+			<p>Wenn dies nicht angegeben ist, wird WarpIN standardmÑ·ig auf <code>CODEPAGE=&quot;850&quot;</code> gesetzt. Das ist die Codepage mit den meisten internationalen Zeichen. Sie sollten dies nur angeben, wenn Sie einen guten Grund dafÅr haben, z.B. weil Sie sicher sind, da· nur koreanische Benutzer Ihr Archiv verwenden werden.</p>
+			<p>Weitere Einzelheiten zu Codepages kînnen Sie der Dokumentation &quot;<a href="nls_7cp.html">Codepage-UnterstÅtzung</a>&quot; entnehmen.</p>
+		</dl>
+	</body>
+
+</html>

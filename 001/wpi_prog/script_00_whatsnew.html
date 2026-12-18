@@ -1,0 +1,84 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Changes From the Old Script Language
+    </TITLE>
+</HEAD>
+<BODY>
+WarpIN's script language has changed with V0.9.6. The original motivation for
+this change was to make WarpIN XML-compliant, since the old script language (which
+was used before V0.9.6) was not for a number of reasons.
+
+<P>After a short debate, we decided to slightly redesign the script language. The
+new script language itself is <I>not</I> backwards-compatible with the old language,
+even though it is very similar.
+
+<P>WarpIN still supports the old script language in two ways:
+
+<OL><LI>When WarpIN is given an archive with an old script, it switches to
+"compatibility mode" and interprets the script according to the old syntax rules.
+As a result, all archives created for WarpIN versions before 0.9.6 should still
+work.
+<P>However, the old script language is no longer documented in this reference
+to convince developers to migrate to the new language.
+
+<P><LI>WarpIN contains a small utility which automatically converts an old script
+(a <CODE>.WIS</CODE> text file) to the new style.
+
+</OL>The new language is not that much different from the old language. A few
+changes had to be made however to achieve XML compatibility. The changes
+are mainly the following:
+
+<OL><LI>An <A HREF="sref_0_xmlheader.html">XML header</A> was added. This is also
+the single item upon which WarpIN decides whether to switch to "compatibility mode".
+If the XML header is found, WarpIN will enforce the strict new XML syntax and
+report errors if an old-style script follows. Reversely, if you forget to add the
+XML header to a new-style script, the old parser will choke on the script.
+
+<P><LI>XML is case-sensitive. As a result, you are now required to use the WarpIN
+tags and attributes in upper case, as specified in this documentation. The
+old parser allowed you to use mixed case.
+
+<P><LI>The <CODE>HEAD</CODE> and <CODE>BODY</CODE> tags are gone. All elements which
+used to be subelements of these two tags are now direct subelements of the
+<A HREF="sref_1_WARPIN.html"><CODE>WARPIN</CODE></A> element.
+
+<P><LI>XML requires that all attributes have values.
+As a result, a number of attributes had to be redefined, such as the
+old <CODE>SELECT</CODE>, <CODE>NODESELECT</CODE>, <CODE>BASE</CODE> and <CODE>NOBASE</CODE>
+attributes to the <CODE>PCK</CODE> element. See the documentation for the
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> element for the new definitions.
+
+<P><LI>XML requires that all attribute values be in quotes. As a result, specifying
+things like <CODE>INDEX=1</CODE> is now invalid. It must be <CODE>INDEX="1"</CODE>.
+
+<P><LI>XML requires that an attribute appear once per element.
+We therefore had to convert the various <CODE>PCK</CODE> attributes for system
+configuration into subelements of the <CODE>PCK</CODE> element, which may appear
+more than once. See the documentation for the new
+<A HREF="sref_pck_CLEARPROFILE.html"><CODE>CLEARPROFILE</CODE></A>,
+<A HREF="sref_pck_CONFIGSYS.html"><CODE>CONFIGSYS</CODE></A>,
+<A HREF="sref_pck_CREATEOBJECT.html"><CODE>CREATEOBJECT</CODE></A>,
+<A HREF="sref_pck_DEEXECUTE.html"><CODE>DEEXECUTE</CODE></A>,
+<A HREF="sref_pck_EXECUTE.html"><CODE>EXECUTE</CODE></A>,
+<A HREF="sref_pck_KILLPROCESS.html"><CODE>KILLPROCESS</CODE></A>,
+<A HREF="sref_pck_REGISTERCLASS.html"><CODE>REGISTERCLASS</CODE></A>,
+<A HREF="sref_pck_REPLACECLASS.html"><CODE>REPLACECLASS</CODE></A>,
+<A HREF="sref_pck_REQUIRES.html"><CODE>REQUIRES</CODE></A>, and
+<A HREF="sref_pck_WRITEPROFILE.html"><CODE>WRITEPROFILE</CODE></A> elements for details.
+
+<P><LI>While we were at it, we greatly cleaned up the syntax of these former
+attributes, which had become quite complex and difficult to type correctly. Since
+these attributes are now elements, we defined new attributes for the various
+parameters and cleaned them up at the same time.
+
+<P><LI>The REXX code in the <A HREF="sref_main_REXX.html"><CODE>REXX</CODE></A>
+element needs to be in an extra XML <CODE>&lt;![CDATA[ ... ]]&gt;</CODE> block
+because it can contain angle brackets. This also solves the problems the old
+parser had with "less than" and "greater than" comparisons in REXX code. These
+are now simply skipped.
+
+</OL>
+</BODY>
+</HTML>
+

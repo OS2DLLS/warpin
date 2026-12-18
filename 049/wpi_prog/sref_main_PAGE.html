@@ -1,0 +1,70 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html sublinks="sref_page_" width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>&lt;PAGE&gt; ... &lt;/PAGE&gt;</title>
+	</head>
+
+	<body>
+		Die verschiedenen <code>PAGE</code>-Blîcke beschreiben jeweils <b>eine Dialogseite</b> fÅr den WarpIN-Installationsproze·. Der Benutzer wechselt zwischen den Seiten, indem er die SchaltflÑchen am unteren Rand des WarpIN-Fensters verwendet. WarpIN nutzt Dezimalindizes, um die verschiedenen Seiten zu identifizieren und zwischen ihnen zu wechseln.		<p>Dies kann nur auf der Root-Ebene im Skript angegeben werden, d.h. im <a href="sref_1_WARPIN.html"><code>WARPIN</code></a> Block. Auf der Seite <a href="intro_3scripts.html">&quot;Installationskripte&quot;</a> finden Sie eine öbersicht darÅber, wie dieses Element eingesetzt werden kann.</p>
+		<p><b>Syntax:</b></p>
+		<pre>&lt;PAGE
+    INDEX=&quot;<i>i</i>&quot;
+    TYPE=&quot;{TEXT|README|CONTAINER|CONFIGURE}&quot;
+&gt;
+    <a href="sref_page_TEXT.html">&lt;TEXT&gt; ... &lt;/TEXT&gt;</a>
+    [<a href="sref_page_README.html">&lt;README ...&gt; ... &lt;/README&gt;</a>]
+        &lt;!-- if TYPE=README --&gt;
+    [<a href="sref_page_NEXTBUTTON.html">&lt;NEXTBUTTON ...&gt; ... &lt;/NEXTBUTTON&gt;</a>]
+        &lt;!-- if non-standard or last button  --&gt;
+&lt;/PAGE&gt;
+</pre>
+		<p><b>Zwischen</b> den <code>&lt;PAGE&gt;</code> und <code>&lt;/PAGE&gt;</code> Tags mÅssen Sie den Text, der angezeigt werden soll, mit Hilfe der <a href="sref_page_TEXT.html"><code>&lt;TEXT&gt; .... &lt;/TEXT&gt;</code></a> Elemente angeben. Beachten Sie, da· unabhÑngig vom Attribut <code>TYPE</code>, <i>alle</i> Seiten die Angabe von Text zusÑtzlich zu den Steuerelementen ermîglichen, die von WarpIN angezeigt werden.</p>
+		<p><b>Attribute:</b></p>
+		<dl>
+			<br>
+			<dt><code>INDEX=&quot;<i>i</i>&quot;</code>
+			<dd>Erforderlich. Hier wird der Index der Seite angegeben, der eine Dezimalzahl &gt;= 1 sein mu·. Mit diesem Index identifiziert WarpIN Seiten, wenn die SchaltflÑche &quot;Weiter&quot; gedrÅckt wird (siehe die Beschreibung des <a href="sref_page_NEXTBUTTON.html"><code>NEXTBUTTON</code></a>-Elements).<br>
+			<dd>
+			<dt><code>TYPE=&quot;{TEXT|README|CONTAINER|CONFIGURE}&quot;</code>
+			<dd>Erforderlich. Dies gibt an, was die Seite tun soll. <code><i>type</i></code> mu· einer der folgenden sein:<br>
+			<ul>
+				<li><code>TEXT</code>: Dies ist eine reine Text-Seite. Sie hat keine andere FunktionalitÑt als die Anzeige von Text.<br>
+					<code>TEXT</code>-Seiten sind optional, werden aber dringend fÅr einfÅhrende Informationen auf der ersten Seite empfohlen. Sie kînnen beliebig viele <code>TEXT</code>-Seiten angeben.<br>
+					Eine <code>TEXT</code>-Seite mu· nur ein einziges <a href="sref_page_TEXT.html"><code>TEXT</code></a> Element enthalten. Der Text wird sich Åber die gesamte Seite erstrecken.<br>
+					<br>
+				<li><code>README</code>: Dies ist ebenfalls eine reine Textseite, aber im Gegensatz zum <code>TEXT</code>-Typ wird hier sowohl ein statischer EinfÅhrungstext (wie Åblich mit dem <a href="sref_page_TEXT.html"><code>TEXT</code></a> -Block angegeben) als auch ein <a href="sref_page_README.html"><code>README</code></a>-Block angezeigt, der zusÑtzlichen, mîglicherweise formatierten Text in einem mehrzeiligen Eingabefeld anzeigt. Dieser Seitentyp wird fÅr die Anzeige eines Lizenzvertrages oder anderer README-Informationen empfohlen.
+				<p>Daher mu· eine <code>README</code>-Seite sowohl ein einzelnes <a href="sref_page_TEXT.html"><code>TEXT</code></a> -Element, als auch ein einzelnes <a href="sref_page_README.html"><code>README</code></a>-Element enthalten.</p>
+				<p>Sie kînnen beliebig viele <code>README</code>-Seiten angeben.</p>
+				<p></p>
+				<li><code>CONTAINER</code>: Dies ist die Seite &quot;Container&quot;, die die im Archiv enthaltenen Pakete (beschrieben durch die <a href="sref_main_PCK.html"><code>PCK</code></a>-Elemente) in einer Containerbaumansicht auflistet und es dem Benutzer ermîglicht, Installationsparameter anzugeben, wie z.B. welche Pakete installiert werden sollen und wo.
+				<p>Eine <code>TEXT</code>-Seite darf nur ein einziges <a href="sref_page_TEXT.html"><code>TEXT</code></a>-Element fÅr einen einleitenden Text Åber dem Container enthalten.</p>
+				<p>Es mu· genau eine <code>CONTAINER</code>-Seite im Skript vorhanden sein. Die nÑchste Seite sollte <code>CONFIGURE</code> sein.</p>
+				<p></p>
+				<li><code>CONFIGURE</code>: Dies ist die Seite &quot;Systemkonfiguration&quot;, auf der der Benutzer angeben kann, welche énderungen an der OS/2-Systemkonfiguration vorgenommen werden sollen. Auf dieser Seite befindet sich auch die SchaltflÑche &quot;Antwortdatei erstellen...&quot;, mit der der Benutzer die Paket- und Konfigurationsinformationen in einer WarpIN-Antwortdatei fÅr die CID-Installation speichern kann. Sie sollten daher immer eine <code>CONFIGURE</code>-Seite angeben, auch wenn es nichts zu konfigurieren gibt.
+				<p>Auch wenn eine <code>CONFIGURE</code>-Seite optional ist, ist dies die einzige Mîglichkeit, wie WarpIN die folgenden Dinge erledigen kann:</p>
+				<ol>
+					<li>énderungen an der CONFIG.SYS vornehmen;
+					<li>WPS-Klassen registrieren und ersetzen;
+					<li>eine WarpIN-Antwortdatei erstellen.
+				</ol>
+				<br>
+				Beachten Sie, da· die tatsÑchlichen Konfigurationsdaten mit den verschiedenen Konfigurationsattributen zu den <a href="sref_main_PCK.html"><code>PCK</code></a>-Elementen im Skript angegeben werden. Beim Aufruf der Seite <code>CONFIGURE</code> bestimmt WarpIN automatisch aus den Daten der ausgewÑhlten Pakete, ob eine Konfiguration Åberhaupt erforderlich ist. Wenn ja, werden KontrollkÑstchen angezeigt, mit denen der Benutzer verhindern kann, da· WarpIN die Systemkonfiguration Ñndert.				<p>Eine <code>TEXT</code>-Seite darf nur ein einziges <a href="sref_page_TEXT.html"><code>TEXT</code></a>-Element fÅr einen einleitenden Text Åber dem Container enthalten.</p>
+				<p>Auf dieser Seite sollte das Element <a href="sref_page_NEXTBUTTON.html"><code>NEXTBUTTON</code></a> das Attribut <code>INDEX=&quot;0&quot;</code> haben, damit nach dieser Seite die eigentliche Installation beginnt.</p>
+				<p>Alternativ kînnen Sie nach der Seite <code>CONFIGURE</code> wieder eine andere <code>TEXT</code>-Seite anzeigen, bei der der <code>INDEX</code> dann auf 0 gesetzt werden mu·.</p>
+			</ul>
+			<br>
+			Eine typische Reihenfolge der Seiten in einem Installationsskript wÑre (siehe z.B. <a href="splscr_1simple.html">Minimium Script</a>):
+			<ol>
+				<li>Eine einleitende <code>TEXT</code>-Seite, die Hallo sagt;
+				<li>vielleicht eine <code>README</code>-Seite, die die Lizenzvereinbarung fÅr Ihr Produkt anzeigt;
+				<li>dann die Seite <code>CONTAINER</code> mit den Paketen;
+				<li>und dann die Seite <code>CONFIGURE</code>.
+			</ol>
+		</dl>
+		<br>
+	</body>
+
+</html>

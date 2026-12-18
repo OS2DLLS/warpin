@@ -1,0 +1,69 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;REGISTERCLASS /&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+Un elemento <CODE>REGISTERCLASS</CODE> especifica un nombre de clase del
+Workplace Shell que registrar cuando se selecciona un paquete para
+seleccionarlo.
+
+<P>S¢lo puede especificarse en un bloque
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> y define que si el paquete
+en el que aparece el elemento <CODE>REGISTERCLASS</CODE> se selecciona para
+instalarse, deber°a registrarse la clase del WPS especificada.
+
+<P>Este elemento es opcional, pero puede aparecer m†s de una vez por bloque
+<CODE>PCK</CODE>. Si aparecen varios elementos <CODE>REGISTERCLASS</CODE>, se
+procesan en el orden en que se declaran.
+
+<P>Si se ha seleccionado para instalar alg£n paquete con un elemento
+<CODE>REGISTERCLASS</CODE>, WarpIN mostrar† la casilla correspondiente en la
+p†gina ÆConfiguraci¢n del sistemaØ (consulte el elemento
+<A HREF="sref_main_PAGE.html">PAGE</A> para m†s detalles sobre ello).
+
+<P><B>Sintaxis:</B>
+
+<PRE>&lt;REGISTERCLASS
+    CLASSNAME="<I>nombre de la clase</I>"
+    DLLPATH="<I>v°a de acceso a la DLL</I>"
+/&gt;
+</PRE>
+
+<P>êste es un elemento sin contenido y por tanto debe cerrarse con un car†cter
+Æ<CODE>/</CODE>Ø.
+
+<P><B>Atributos:</B>
+
+<DL>
+<DT><CODE>CLASSNAME="<I>nombre de la clase</I>"</CODE>
+
+<DD>El nombre de la clase del WPS que se registrar†. Note que los nombres de
+clase del WPS distinguen may£sculas y min£sculas: <CODE>WPFOLDER</CODE> no es
+lo mismo que <CODE>WPFolder</CODE>.
+
+<DT><CODE>DLLPATH="<I>v°a de acceso a la DLL</I>"</CODE>
+
+<DD>La v°a de acceso completa a la DLL que contiene la clase. Si la DLL est† en
+la lista <CODE>LIBPATH</CODE>, es suficiente especificar el nombre del archivo.
+Sin embargo, se recomienda no colocar DLLs del WPS en directorios listados en
+<CODE>LIBPATH</CODE>, ya que esto hace la desinstalaci¢n m†s dif°cil.
+
+<P>La subcadena <CODE>"<I>v°a de acceso a la DLL</I>"</CODE> admite
+<A HREF="sref_0_macros.html">resoluci¢n de macros</A>.
+</DL>
+
+<P><B>Ejemplo:</B>
+
+<PRE>
+&lt;PCK INDEX="2" ...&gt;
+&lt;REGISTERCLASS
+    CLASSNAME="XFolder"
+    DLLNAME="$(1)\bin\xfldr.dll" /&gt;
+...
+&lt;/PCK&gt;
+</PRE>
+<BR>
+</BODY>
+</HTML>

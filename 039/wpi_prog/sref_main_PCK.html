@@ -1,0 +1,180 @@
+<HTML SUBLINKS="sref_pck_" WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;PCK&gt; ... &lt;/PCK&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+The <CODE>PCK</CODE> block describes a single <A HREF="intro_3packages.html">package</A>
+in the current or an external <A HREF="intro_2archives.html">archive</A>.
+
+<P>This can only be specified at the root level in the script, i.e. in the
+<A HREF="sref_1_WARPIN.html"><CODE>WARPIN</CODE></A> block. The only exception
+is that <CODE>PCK</CODE> elements can appear within
+<A HREF="sref_main_GROUP.html"><CODE>GROUP</CODE></A> elements to group packages
+together.
+
+<P>See the <A HREF="intro_3scripts.html">"Installation Scripts"</A>
+page for an overview where this element should be placed.
+See <A HREF="splscr_1simple.html">"Minimum script for one package"</A>
+for a sample script with a simple <CODE>PCK</CODE> element.
+
+<P>You must specify at least one <CODE>PCK</CODE> block in the script, but
+you can specify more than one. The <CODE>PCK</CODE> blocks in the
+script must match the physical packages in the archive file (the WPI file
+created with <A HREF="040wicexe.html"><CODE>WIC.EXE</CODE></A>).
+
+<P><B>Syntax:</B>
+
+<PRE>&lt;PCK INDEX="<I>x</I>"
+     PACKAGEID="<I>vendor</I>\<I>application</I>\<I>package</I>\<I>major</I>\<I>minor</I>[\<I>revision</I>]"
+     TITLE="<I>title</I>"
+     [SELECT="{YES|NO|NODESELECT}"]
+     TARGET="<I>path</I>"
+     [BASEPATH="{YES|NO}"]
+     [FIXEDPATH="{YES|NO}"]
+     [EXTERNAL="<I>archive</I>"]
+     [REQUIRED="{YES|NO}"]
+&gt;
+    <A HREF="sref_pck_DESCRIPTION.html">&lt;DESCRIPTION&gt; ... &lt;/DESCRIPTION&gt;</A>
+    [<A HREF="sref_pck_CLEARPROFILE.html">&lt;CLEARPROFILE ... /&gt;</A>]
+    [<A HREF="sref_pck_CONFIGSYS.html">&lt;CONFIGSYS ... /&gt;</A>]
+    [<A HREF="sref_pck_CREATEOBJECT.html">&lt;CREATEOBJECT ... /&gt;</A>]
+    [<A HREF="sref_pck_DEEXECUTE.html">&lt;DEEXECUTE ... /&gt;</A>]
+    [<A HREF="sref_pck_EXECUTE.html">&lt;EXECUTE ... /&gt;</A>]
+    [<A HREF="sref_pck_KILLPROCESS.html">&lt;KILLPROCESS ... /&gt;</A>]
+    [<A HREF="sref_pck_REGISTERCLASS.html">&lt;REGISTERCLASS ... /&gt;</A>]
+    [<A HREF="sref_pck_REPLACECLASS.html">&lt;REPLACECLASS ... /&gt;</A>]
+    [<A HREF="sref_pck_REQUIRES.html">&lt;REQUIRES&gt; ... &lt;/REQUIRES&gt;</A>]
+    [<A HREF="sref_pck_WRITEPROFILE.html">&lt;WRITEPROFILE ... /&gt;</A>]
+&lt;/PCK&gt;
+</PRE>
+
+<B>In between</B> the <CODE>&lt;PCK&gt;</CODE> and <CODE>&lt;/PCK&gt;</CODE> tags,
+you <I>must</I> specify a <A HREF="sref_pck_DESCRIPTION.html"><CODE>DESCRIPTION</CODE></A>
+element. All the other elements are optional.
+
+<P><B>Attributes:</B>
+
+<DL>
+<BR><DT><CODE>INDEX="<I>i</I>"</CODE>
+<DD>Required. This specifies the index of the package in the current archive
+(i.e. a decimal number).
+Since packages are referenced by number in the archive, WarpIN
+cannot find a package if you don't specify this number and will abort with an error message.
+<P>This must be 1 or greater; an index of 0 is not supported. Specify the same
+package number here as on the <A HREF="040wicexe.html"><CODE>WIC.EXE</CODE></A>
+command line when creating the archive.
+<P>Note that this index only has to be unique for the archive to which the script
+belongs. It is not stored in the global database and only used while the archive is
+opened by WarpIN. To identify the package after installation, WarpIN will use the
+<CODE>PACKAGEID</CODE> attribute (below).
+
+<BR><DT><CODE>PACKAGEID="<I>vendor</I>\<I>application</I>\<I>package</I>\<I>major</I>\<I>minor</I>[\<I>revision</I>]"</CODE>
+<DD>Required. This identifies the package for the
+<A HREF="intro_5database.html">global database</A>. From this identification
+string, WarpIN determines whether the package is already installed on the
+computer and, if so, whether the installed package is older or newer than
+the package in the archive.
+<P>See <A HREF="sref_0_pckids.html">"Package IDs"</A> for details.
+
+<BR><DT><CODE>TITLE="<I>title</I>"</CODE>
+<DD>Required. This specifies what will be displayed on the Container page
+in WarpIN. This can, but does not have to be, the same as the "<I>package</I>"
+substring in the <CODE>PACKAGEID</CODE> attribute.
+<P>This is also stored in the global database and re-displayed during
+de-installation. However, this is purely informational and not used to
+identify the package. In the above <B>example,</B> you would probably specify
+<CODE>TITLE="Spelling dictionary"</CODE>.
+
+<BR><DT><CODE>SELECT="{YES|NO|NODESELECT}"</CODE>
+<DD>Optional. This specifies the selection behavior of the package.
+<UL><LI><CODE>SELECT="YES"</CODE> initially selects the package for installation.
+<LI><CODE>SELECT="NO"</CODE> does not initially select the package. This is
+the <B>default.</B>
+<LI><CODE>SELECT="NODESELECT"</CODE> initially selects the package. In addition,
+the package cannot be deselected. Useful for "base" packages on which other
+packages depend.
+<P>Note: This does not store dependencies in the database.
+For more complicated dependencies,
+you should use the <A HREF="sref_pck_REQUIRES.html"><CODE>REQUIRES</CODE></A> element.
+</UL>
+
+<DT><CODE>TARGET="<I>path</I>"</CODE>
+<DD>Required. This specifies the full path (e.g. <CODE>"C:\TEST"</CODE>)
+which WarpIN will initially propose to the user as the installation path
+for the package. Normally, the user can then change this target path,
+unless you also specify the <CODE>FIXEDPATH="YES"</CODE> attribute (below).
+
+<P>This attribute supports <A HREF="sref_0_macros.html">macro resolution</A>.
+
+<P><B>Note:</B> In order to save the user from having to change the target path
+for every package that is installed, WarpIN supports two predefined environment
+variables called <CODE>WARPIN_DEFAULTAPPSPATH</CODE> and
+<CODE>WARPIN_DEFAULTTOOLSPATH</CODE>. It is strongly recommended for archive
+creators to use one of these two variables in the <CODE>TARGET</CODE> attribute.
+See <A HREF="env_2script.html">"Script variables"</A> for details.
+
+<P><B>Example:</B>
+<PRE>TARGET="$(WARPIN_DEFAULTAPPSPATH)\SuperWord"
+TARGET="$(WARPIN_DEFAULTTOOLSPATH)\SuperUtility"
+TARGET="?:\OS2\DLL"
+TARGET="$(MMBASE)\DLL"</PRE>
+
+<DT><CODE>BASEPATH="{YES|NO|NEVER}"</CODE>
+<DD>Optional. If you specify <CODE>BASEPATH="YES"</CODE>,
+the package's path is considered a path
+on which the paths of other packages depend. That is, if the user changes the path
+of this package on WarpIN's container page, WarpIN goes through the paths of the
+other packages and automatically updates them too if it finds the old base path
+in the paths of other packages.<BR>
+If you specify <CODE>BASEPATH="NEVER"</CODE>, the package's path is immune from any
+changes made as a result of any other package having <CODE>BASEPATH="YES"</CODE>.
+<P>The <B>default</B> is <CODE>BASEPATH="NO"</CODE>.
+<P>Example:
+<PRE>&lt;PCK INDEX="1" ... TARGET="C:\TEST" BASEPATH="YES"&gt;Package 1&lt;/PCK&gt;
+&lt;PCK INDEX="2" ... TARGET="C:\TEST\SUBDIR"&gt;Package 2&lt;/PCK&gt;
+&lt;PCK INDEX="3" ... TARGET="D:\OTHER"&gt;Package 3&lt;/PCK&gt;</PRE>
+If the user changes the path of the base package (index 1) to <CODE>"D:\TEST2"</CODE>,
+the path of package 2 will automatically be changed to <CODE>"D:\TEST2\SUBDIR"</CODE>.
+However, package 3 will not be changed since it does not contain the
+<CODE>"C:\TEST"</CODE> substring.
+
+<BR><DT><CODE>FIXEDPATH="{YES|NO}"</CODE>
+<DD>Optional. If you specify <CODE>FIXEDPATH="YES"</CODE>,
+the path of this package specified by
+the <CODE>TARGET</CODE> attribute cannot be changed by the user.
+This is useful for files which must be written to the OS/2 system directories.
+Otherwise (<CODE>FIXEDPATH="NO"</CODE>), the user may change this on WarpIN's
+container page. This is the <B>default.</B>
+
+<BR><DT><CODE>EXTERNAL="<I>archive.wpi</I>"</CODE>
+<DD>Optional. This marks a package as "external", which means that this package
+is not contained in the archive which holds the script, but in the archive
+<CODE><I>archive.wpi</I></CODE> instead.
+<P>WarpIN only searches for archives in one directory, the directory where the
+original archive (the one WarpIN was started with, whose script is used) resides.
+<P>If the archive is not found, WarpIN's behavior is determined by the
+<CODE>REQUIRED</CODE> attribute (below).
+<P>The script in the external <CODE><I>archive</I></CODE>
+does not get parsed; WarpIN will simply check <CODE><I>archive</I></CODE> for
+whether it contains a package with the index that was specified with <I>this</I>
+<CODE>PCK</CODE> tag. You may use the same external <CODE><I>archive</I></CODE>
+for multiple packages (with different indices, of course).
+<P>In other words, if you use external archives, package indices must be unique
+among all archives.
+
+<BR><DT><CODE>REQUIRED="{YES|NO}"</CODE>
+<DD>Optional. This specifies whether the package is required for operation,
+i.e. whether WarpIN should fail if the package is not present.
+<P>This mostly makes sense in conjunction with the <CODE>EXTERNAL</CODE> attribute.
+If an external archive is not found and <CODE>REQUIRED="YES"</CODE> is specified,
+WarpIN will display an error message. Otherwise (<CODE>REQUIRED="NO"</CODE>, which
+is the <B>default</B>), WarpIN will simply not display the package on the "Container"
+page and continue.
+</DL>
+<BR>
+</BODY>
+</HTML>
+
+

@@ -1,0 +1,26 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Wozu XML?</title>
+	</head>
+
+	<body>
+		Wir sind uns der Tatsache bewu·t, da· die Neugestaltung der WarpIN-Skriptsprache nichts ist, was wir auf die leichte Schulter nehmen sollten. Dies erfordert natÅrlich, da· die Archiversteller die neue Skriptsprache erlernen.
+		<p>Die Verwendung einer XML-konformen Skriptsprache hat jedoch so viele Vorteile, da· diese Kosten Åberwiegen. Daher haben  wir uns entschieden, die KompatibilitÑt in dieser Hinsicht zu brechen. (Beachten Sie noch einmal, da· WarpIN selbst noch immer alte Skripte versteht. Nur die Angabe der neuen Sprache selbst ist inkompatibel.)</p>
+		<p>Die Vorteile sind:</p>
+		<ol>
+			<li>Jeder XML-Parser kann ein WarpIN-Skript lesen, und selbst wenn er kein Archiv installiert, kann er das Skript anzeigen und validieren. Beispielsweise kînnen Sie ein WarpIN-Skript in Mozilla (das Åber einen integrierten XML-Parser verfÅgt) einlesen, und Mozilla zeigt Ihnen das Skript an und kann Fehler in der XML-Syntax melden. Noch besser, da die WarpIN-DTD in einer separaten Datei vorliegt, kann Mozilla sogar das WarpIN-Skript gegen die WarpIN-DTD validieren.
+			<p></p>
+			<li>Der alte Skriptparser in WarpIN war in bestimmten Situationen ziemlich wackelig. Es lief auf viele Probleme mit spitzen Klammern in normalen Texten hinaus, war ziemlich langsam und auch wirklich hÑ·licher Code.  Um diese Probleme zu beheben, hatten wir im Grunde genommen die Wahl, einen neuen Parser von Grund auf zu schreiben oder auf einen XML-Parser umzusteigen, was wir dann auch taten. 
+			<p></p>
+			<li>Der neue Skriptparser unterstÅtzt den vollen XML-Standard. Es basiert auf &quot;expat&quot;, das in vielen anderen Projekten auf vielen Plattformen verwendet wurde, zum Beispiel in Mozilla und perl.
+			<p>Obwohl dieses Dokument nicht alle Funktionen von XML vollstÑndig beschreiben kann, sollten sie von expat unterstÅtzt werden. Sie kînnen beispielsweise interne EntitÑten in Ihrem WarpIN-Skript definieren, um skriptinterne Variablen und solche schînen Dinge zu definieren.</p>
+			<p></p>
+			<li>Der neue Parser erzeugt viel genauere Fehlermeldungen als der alte. In einigen Situationen wÅrde der alte Parser ein fehlerhaftes Skript nicht erkennen und trotzdem WarpIN ausfÅhren, obwohl das Skript Syntaxprobleme hatte. Der neue Parser validiert das Skript gegen die WarpIN-DTD, die sicherstellt, da· alle Elemente nur genau dort erscheinen, wo sie erlaubt sind und die richtigen Attribute haben.
+		</ol>
+	</body>
+
+</html>

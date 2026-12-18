@@ -1,0 +1,31 @@
+; $Id: wicpm.tmf 604 2022-02-01 18:47:33Z pr $
+
+;       wicpm.tmf:
+;           text message file for WICPM.EXE national
+;           language support (NLS).
+
+;
+;      This file Copyright (C) 2000 Teemu Ahola.
+;      This program is free software; you can redistribute it and/or modify
+;      it under the terms of the GNU General Public License as published by
+;      the Free Software Foundation, in version 2 as it comes in the COPYING
+;      file of this distribution.
+;      This program is distributed in the hope that it will be useful,
+;      but WITHOUT ANY WARRANTY; without even the implied warranty of
+;      MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+;      GNU General Public License for more details.
+;
+WPM
+WPM0100I: WicPM
+WPM0101W: Errore archivio.
+WPM0102W: Deve esserci almeno un pacchetto nell'archivio.
+WPM0103I: File script selezionato.
+WPM0104I: È stato selezionato il file "%1" per lo script.
+         Questo file dovrebbe contenere entrambi gli script in formato testo
+         relativi sia per il pacchetto e per l'archivio.
+WPM0105W: Errore nel nome del percorso.
+WPM0106W: Non è permesso registrare nell'archivio il riferimento assoluto ad uno specifico disco
+         poiché ciò richiederebbe all'utente di avere sul proprio sistema le medesime lettere di unità.
+WPM0107W: Errore archivio.
+WPM0108W: La creazione dell'archivio è stata annullata dall'utente.
+

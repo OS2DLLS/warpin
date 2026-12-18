@@ -1,0 +1,48 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Script Variables List
+    </TITLE>
+</HEAD>
+<BODY>
+This page lists environment variables which are set internally by WarpIN
+when it is starting up, before any scripts are processed.
+
+<P>These variables are called "script variables" because WarpIN will set them to
+certain predefined values if they are not set before WarpIN is started.
+As a result, all these environment variables will <I>always</I> have a value
+and can safely be referenced from script tags which support
+<A HREF="tags_5PCK3macros.html">macro resolution</A>.
+
+<DL><DT><CODE>SET WARPIN_DEFAULTAPPSPATH=<I>&lt;path&gt;</I></CODE>
+<DD>This determines the default target directory for applications.
+
+<P>Archive creators should use this variable in the <CODE>TARGET</CODE> attribute
+to the <A HREF="tags_5PCK.html"><CODE>PCK</CODE> tag</A> to allow the user to
+install all applications into the same directory tree without having to change
+the target path for every archive.
+If you consider your program an "application", use this environment variable.
+
+<P>Example (for a word processor package):
+<PRE>&lt;PCK ... TARGET="$(WARPIN_DEFAULTAPPSPATH)\SuperWord" ... &gt;</PRE>
+
+<P>The user can set this environment variable before starting WarpIN and also
+from the "Default directories" dialog. If this is not specified by the user,
+WarpIN will set this to the <CODE>"\APPS"</CODE> directory on the user's boot
+drive before processing the script.
+
+<BR><DT><CODE>SET WARPIN_DEFAULTTOOLSPATH=<I>&lt;path&gt;</I></CODE>
+<DD>Similar to <CODE>WARPIN_DEFAULTAPPSPATH</CODE>, this determines the default
+target directory for tool (utility) programs. If you consider your program
+a "utility", use this variable instead for the <CODE>TARGET</CODE> attribute
+to the <A HREF="tags_5PCK.html"><CODE>PCK</CODE> tag</A>.
+
+<P>The user can set this environment variable before starting WarpIN and also
+from the "Default directories" dialog. If this is not specified by the user,
+WarpIN will set this to the <CODE>"\TOOLS"</CODE> directory on the user's boot
+drive before processing the script.
+
+</DL>
+<BR>
+</BODY>
+</HTML>

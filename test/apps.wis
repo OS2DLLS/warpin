@@ -1,0 +1,123 @@
+
+<!-- This is a sample WarpIn installation profile. -->
+
+<WARPIN>
+
+<!-- Every .WPI archive contains one or more packages. -->
+
+<HEAD>
+<PCK INDEX=1
+     PACKAGEID="Ulrich M”ller\OS/2 applications\Mahjongg\1\0"
+     TARGET="$(WARPIN_DEFAULTTOOLSPATH)\TEST"
+     TITLE="Mahjongg"
+     CREATEOBJECT="WPFolder|OS/2 Applications|<WP_DESKTOP>|OBJECTID=<TEST_MAHJONGGFOLDER>"
+     CREATEOBJECT="WPProgram|Mahjongg|<TEST_MAHJONGGFOLDER>|EXENAME=$(1)\mahjongg.exe;OBJECTID=<TEST_MAHJONGGEXE>"
+     CLEARPROFILE="USER\WarpINTestApp"
+     WRITEPROFILE="USER\WarpINTestApp\WarpINTestKey|Test String."
+     SELECT
+     >This package contains the OS/2 "Mahjongg" game.</PCK>
+
+<PCK INDEX=2
+     PACKAGEID="Ulrich M”ller\OS/2 applications\Klondike\1\0"
+     TARGET="$(WARPIN_DEFAULTTOOLSPATH)\TEST"
+     TITLE="Klondike"
+     CREATEOBJECT="WPFolder|OS/2 Applications|<WP_DESKTOP>|OBJECTID=<TEST_KLONDIKEFOLDER>"
+     CREATEOBJECT="REPLACE WPProgram|Klondike|<TEST_KLONDIKEFOLDER>|EXENAME=$(1)\klondike.exe;OBJECTID=<TEST_KLONDIKEEXE>"
+     SELECT
+     >This package contains the OS/2 "Klondike" game.</PCK>
+
+<PCK INDEX=5
+     PACKAGEID="Ulrich M”ller\OS/2 applications\Sounds\1\0"
+     TARGET="$(WARPIN_DEFAULTTOOLSPATH)\TEST"
+     TITLE="Sounds"
+     REQUIRES=2
+     CONFIGSYS="SET DPATH=$(1) | ADDRIGHT"
+     CONFIGSYS="SET TESTKEY=$(5) | UNIQUE"
+     >This package has additional sounds for the other packages. This will modify your DPATH in CONFIG.SYS for demonstration purposes.</PCK>
+
+<PCK INDEX=6
+     PACKAGEID="Ulrich M”ller\OS/2 applications\Libraries\1\0"
+     TARGET="$(WARPIN_DEFAULTTOOLSPATH)\TEST\DLL"
+     TITLE="Libraries"
+     >This is a copy of \OS2\DLL, just to make the archive nicely large and for testing.</PCK>
+</HEAD>
+
+<!-- Here come the different pages. They are linked by
+     the <NEXTBUTTON> tags, which must have a target.
+     Each page must have a TYPE= attribute, which tells
+     WarpIn what will be visible on that page. -->
+
+<BODY>
+
+<PAGE INDEX=1 TYPE=TEXT>
+<NEXTBUTTON TARGET=2>~Next</NEXTBUTTON>
+<TEXT>
+
+
+Welcome!
+
+This demo archive has four packages with files from the OS2\APPS directory.
+
+You can unpack the files in here in a new directory (specify the path on the next page), have CONFIG.SYS updated with a demo string, and have WPS objects created.
+
+If you select the Sounds package, your DPATH entry in CONFIG.SYS will be updated to contain the target path of that package.
+
+The "Libraries" package is just a copy of \OS2\DLL to make the archive nicely large.
+
+Select "Next" to continue.
+
+Select "Cancel" to abort installation.</TEXT>
+</PAGE>
+
+
+<!-- The TYPE_README will show a README text in a multi-line entry field. -->
+
+<PAGE INDEX=2 TYPE=README>
+<NEXTBUTTON TARGET=3>~I agree</NEXTBUTTON>
+<TEXT>
+By pressing the "I agree" button, you agree to all terms and conditions to the below licence agreement.
+</TEXT>
+<README>
+Hmmm. I guess this would be your licence agreement.
+</README>
+</PAGE>
+
+<!-- The TYPE=CONTAINER will list the packages which can be installed. -->
+
+<PAGE INDEX=3 TYPE=CONTAINER>
+<NEXTBUTTON TARGET=4>~Next</NEXTBUTTON>
+<TEXT>
+Please select the packages which are to be installed. You may change the target paths for the packages.
+</TEXT>
+</PAGE>
+
+
+<!-- The TYPE=CONFIGURE will allow the user to set the CONFIG.SYS and
+     WPS classes/objects stuff. -->
+
+<PAGE INDEX=4 TYPE=CONFIGURE>
+<NEXTBUTTON TARGET=5>~Next</NEXTBUTTON>
+<TEXT>
+
+Please select additional configuration that WarpIN should perform after installing this archive.
+
+</TEXT>
+</PAGE>
+
+<!-- Here's another TYPE=TEXT page before we install.
+     The special target "0" indicates that after this page we
+     should start installation.
+     Note that the TYPE=INSTALL page (which we had in Alpha #3)
+     is no longer supported. -->
+
+<PAGE INDEX=5 TYPE=TEXT>
+<NEXTBUTTON TARGET=0>I~nstall</NEXTBUTTON>
+<TEXT>
+
+
+
+Press "Install" to begin installing this archive.</TEXT>
+</PAGE>
+</BODY>
+</WARPIN>
+

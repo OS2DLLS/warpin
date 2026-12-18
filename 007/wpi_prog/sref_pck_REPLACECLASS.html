@@ -1,0 +1,67 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;REPLACECLASS /&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+A <CODE>REPLACECLASS</CODE> element specifies a Workplace Shell class
+to be replaced with another class when a package is selected for installation.
+
+<P>This can only be specified in a
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> block and defines that if
+the package in which the <CODE>REPLACECLASS</CODE> element appears is selected
+for installation, the specified WPS class should be replaced.
+
+<P>This element is optional, but can appear more than once per <CODE>PCK</CODE> block.
+If several <CODE>REPLACECLASS</CODE> elements appear, they are processed in the
+order in which they are specified. Also, all
+<A HREF="sref_pck_REGISTERCLASS.html"><CODE>REGISTERCLASS</CODE></A> elements
+are processed before the <CODE>REPLACECLASS</CODE> elements. This allows you
+to register and replace classes with the same package.
+
+<P>If any package with a <CODE>REPLACECLASS</CODE> element has been selected
+for installation,
+WarpIN will display a corresponding checkbox on the "System Configuration" page
+(see the <A HREF="sref_main_PAGE.html">PAGE</A> element for more on that).
+
+<P><B>Syntax:</B>
+
+<PRE>&lt;REPLACECLASS
+    OLDCLASSNAME="<I>classname</I>"
+    NEWCLASSNAME="<I>classname</I>"
+/&gt;
+</PRE>
+
+<P>This is an empty element and must therefore be terminated with a <CODE>"/"</CODE>
+character.
+
+<P><B>Attributes:</B>
+
+<DL>
+<DT><CODE>OLDCLASSNAME="<I>classname</I>"</CODE>
+<DD>The name of the WPS class to be replaced (the "replacee").
+
+<DT><CODE>NEWCLASSNAME="<I>classname</I>"</CODE>
+<DD>The name of of the WPS class which replaces the class specified with
+<CODE>OLDCLASSNAME</CODE>.
+</DL>
+
+<P>Both classes must already be registered. Note that WPS class names are
+case-sensitive: <CODE>WPFOLDER</CODE> is not the same as <CODE>WPFolder</CODE>.
+
+<P><B>Example:</B>
+<PRE>
+&lt;PCK INDEX="2" ...&gt;
+&lt;REGISTERCLASS
+    CLASSNAME="XFolder"
+    DLLNAME="$(1)\bin\xfldr.dll" /&gt;
+&lt;REPLACECLASS
+    OLDCLASSNAME="WPFolder"
+    NEWCLASSNAME="XFolder" /&gt;
+...
+&lt;/PCK&gt;
+</PRE>
+</BODY>
+</HTML>
+

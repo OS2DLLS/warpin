@@ -1,0 +1,22 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Anforderungen</title>
+	</head>
+
+	<body>
+		WarpIN wurde auf OS/2 Warp 4 entwickelt und wird nur auf dieser Plattform getestet. Da jedoch keine Warp-4-spezifischen Funktionen verwendet werden, sollte WarpIN auch auf Warp 3 und eventuell sogar auf OS/2 2.x laufen.
+		<p>WarpIN ben”tigt die folgenden OS/2-Komponenten:</p>
+		<ol>
+			<li>WarpIN ist ein <b>Presentation Manager (PM)</b>-Programm, daher kann es nicht fr eine reine OS/2-Installation im Textmodus verwendet werden. Es verwendet jedoch keine Multimedia, so dass MMPM/2 nicht erforderlich ist.			<p></p>
+			<li>Auch wenn WarpIN startet, wenn die <b>Workplace Shell (WPS)</b> nicht ausgefhrt wird, werden viele Archive wahrscheinlich versuchen, WPS-Objekte zu erstellen oder WPS-Klassen zu registrieren (was von WarpIN untersttzt wird). Es wird daher dringend empfohlen, die WPS beim Start von WarpIN laufen zu lassen.			<p></p>
+			<li>WarpIN verfgt ber eine integrierte REXX-Untersttzung, sodaá die Installation von REXX erforderlich ist. Dies ist immer noch ein experimentelles Feature, und ein umfangreicher Test, ob auch Object REXX funktioniert, ist noch nicht durchgefhrt worden.	<br>
+				Selbst wenn ein Archiv keine REXX-Funktionen verwendet, startet WarpIN derzeit nicht, wenn es die REXX-System-DLLs nicht findet. Dieses Verhalten k”nnte in einem sp„teren Release ge„ndert werden.
+			<p></p>
+			<li>WarpIN hat eine integrierte <b>Untersttzung fr Paketabh„ngigkeiten</b>. Wenn ein Archiv Pakete enth„lt, die eine Installation anderer Pakete erfordern, wird WarpIN Sie ber diese Anforderung informieren.</ol>
+	</body>
+
+</html>

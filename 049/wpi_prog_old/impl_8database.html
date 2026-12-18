@@ -1,0 +1,110 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+  <TITLE>The Global Database</TITLE>
+</HEAD>
+<BODY>
+Currently, the Global Database is a plain OS/2 INI file, so if you have
+any OS/2 INI editor, you can easily open the database yourself.
+
+<P>This approach was chosen in case the database should ever become corrupt
+(which is not probable though), so that experienced users can attempt
+to fix the database themselves.
+
+<P>The applications in the INI file are the five-part package IDs as specified
+with the <A HREF="tags_5PCK.html"><CODE>PCK</CODE></A> tag in the
+<A HREF="intro_3scripts.html">installation script</A>.
+
+<P>For each INI "application" (i.e. installed package), there are several INI keys,
+not all of which have to be present (depending on the package).
+
+<P>The following lists the INI keys which are presently used (per package). "SZ"
+means zero-terminated string.
+
+<UL><LI><B>"ClearPrfAttrs"</B> (SZ): what was specified with the <CODE>CLEARPROFILE</CODE>
+attributes of the <A HREF="tags_5PCK.html">PCK</A> tag.
+
+<P><LI><B>"Codepage"</B> (SZ): what was specified with the <CODE>CODEPAGE</CODE>
+attribute of the <A HREF="tags_5WARPIN.html">WARPIN</A> tag.
+
+<P><LI><B>"ConfigSysAttrs"</B> (SZ): what was specified with the <CODE>CONFIGSYS</CODE>
+attributes of the <A HREF="tags_5PCK.html">PCK</A> tag.
+
+<P><LI><B>"ConfigSysDone"</B> (SZ): a list of entries that were actually written to
+CONFIG.SYS. The first three letters specify in a somewhat awkward way what happened
+exactly.
+
+<P><LI><B>"DeExecuteAttrs"</B> (SZ): what was specified with the <CODE>DEEXECUTE</CODE>
+attributes of the <A HREF="tags_5PCK.html">PCK</A> tag.
+
+<P><LI><B>"DeExecuteResolved"</B> (SZ): a list of entries to execute at de-install time,
+with any macros already resolved.
+
+<P><LI><B>"Description"</B> (SZ): the package description from the
+<A HREF="tags_5PCK.html">PCK</A> tag.
+
+<P><LI><B>"DirsCreated"</B> (SZ): a list of directories created during installation.
+
+<P><LI><B>"ExecuteAttrs"</B> (SZ): what was specified with the <CODE>EXECUTE</CODE> attribute
+of the <A HREF="tags_5PCK.html">PCK</A> tag.
+
+<!--
+<P><LI><B>"ExecuteDone"</B> (SZ): what was actually executed at installation time. Not
+currently used.
+-->
+
+<P><LI><B>"Files":</B> a binary list of all files that were installed. Each file entry
+has the following format:
+<PRE>
+CHAR[]   BYTE time_t    time_t   ULONG    BYTE
+filename  0   lastwrite creation filesize  0</PRE>
+That is, first comes the SZ filename, then the last-write date of the file, then
+the creation date.
+<CODE>time_t</CODE> is a four-byte structure of the C runtime library
+(defined in <CODE>time.h</CODE>).
+Then there's the uncompressed file size (ULONG = four bytes), then
+another zero byte.
+
+<P><LI><B>"InstallDateTime"</B>: the date and time of installation of the package.
+
+<P><LI><B>"InstalledUsing"</B> (SZ): the version of WarpIN used to install the package.
+
+<P><LI><B>"KillProcessAttrs"</B> (SZ): what was specified with the <CODE>KILLPROCESS</CODE>
+attributes of the <A HREF="tags_5PCK.html">PCK</A> tag.
+
+<P><LI><B>"RegisterAttrs"</B> (SZ): what was specified with the <CODE>REGISTERCLASS</CODE>
+attributes of the <A HREF="tags_5PCK.html">PCK</A> tag.
+
+<P><LI><B>"RegisterDone"</B> (SZ): the class names that were actually registered
+(even if registering failed).
+
+<P><LI><B>"ReplaceAttrs"</B> (SZ): what was specified with the <CODE>REPLACECLASS</CODE>
+attributes of the <A HREF="tags_5PCK.html">PCK</A> tag.
+
+<P><LI><B>"ReplaceDone"</B> (SZ): the class names that were actually replaced
+(even if replacements failed).
+
+<P><LI><B>"Requires"</B> (SZ): a five-part package ID (<CODE>REQUIRES</CODE> attribute
+of the <A HREF="tags_5PCK.html">PCK</A> tag).
+
+<P><LI><B>"TargetPath"</B> (SZ): what the user entered as the target path for
+this package.
+
+<P><LI><B>"WIPackHeader":</B> an exact copy of the package header found in the
+original archive. This is a binary structure; see the definition of
+<CODE>WIPackHeader</CODE> in <CODE>wiarchive.h</CODE>.
+
+<P><LI><B>"WPSObjectAttrs"</B> (SZ): what was specified with the <CODE>CREATEOBJECT</CODE>
+attributes of the <A HREF="tags_5PCK.html">PCK</A> tag.
+
+<P><LI><B>"WPSObjectDone"</B> (SZ): the object IDs of the objects that were actually created.
+
+<P><LI><B>"WritePrfAttrs"</B> (SZ): what was specified with the <CODE>WRITEPROFILE</CODE>
+attributes of the <A HREF="tags_5PCK.html">PCK</A> tag.
+
+<P><LI><B>"WritePrfDone"</B> (SZ): a list of entries that were actually written to
+the INI files.
+</UL>
+<BR>
+</BODY>
+</HTML>
+

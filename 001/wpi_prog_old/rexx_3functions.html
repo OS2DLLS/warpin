@@ -1,0 +1,92 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Exported REXX Functions
+    </TITLE>
+</HEAD>
+<BODY>
+WarpIN exports a number of <B>REXX functions</B> which may be used by
+any REXX macros:
+
+<DL>
+<DT><CODE>rc=WirexxPutEnv(<I>name</I>,<I>value</I>)</CODE>
+<DD>Temporarily sets an environment variable. It can be accessed by
+either WarpIN or another piece of REXX code, thus providing a means to
+exchange information. REXX code can also set environment variables
+in other ways, but these values will not be available to WarpIN.
+<P><CODE>rc</CODE> is 0 if the function succeeded, otherwise 1.
+
+<BR><DT><CODE>value=WirexxGetEnv(<I>name</I>)</CODE>
+<DD>Reads an environment variable. Reading environment variables can
+also be achieved in other ways with REXX, but if the variable was set
+by WarpIN, it will not be accessible other than by calling <CODE>WirexxGetEnv</CODE>.
+One such variable is <CODE>WI_ARCHIVE_PATH</CODE> which contains the
+current path where WarpIN looks for any external archives (which is
+always the path where the first archive was read by WarpIN).
+
+<BR><DT><CODE>value=WirexxVarPrompt(<I>name</I>)</CODE>
+<DD>As for <CODE>WirexxGetEnv</CODE> except that it will prompt for a value for
+<l>name</l> if the environment variable does not already exist.
+The prompt will use the settings from a
+<A HREF="tags_5VARPROMPT.html"><CODE>VARPROMPT</CODE></A> element if one exists
+for <l>name</l>.
+
+<BR><DT><CODE>rc=WirexxShowMessage(<I>title</I>,<I>message</I>,<I>flags</I>)</CODE>
+<DD>This function shows a message box with the provided <CODE><I>title</I></CODE>
+and <CODE><I>message</I></CODE>.
+<CODE><I>flags</I></CODE> is a numeric value which can be calculated by
+OR-ing any one item from each group of the following numeric codes:
+
+<PRE>
+0x0000 Message box contains an OK button.
+0x0001 Message box contains both OK and CANCEL buttons.
+0x0002 Message box contains both RETRY and CANCEL buttons.
+0x0003 Message box contains ABORT, RETRY and IGNORE buttons.
+0x0004 Message box contains both YES and NO buttons.
+0x0005 Message box contains YES, NO and CANCEL buttons.
+0x0006 Message box contains a CANCEL button.
+0x0007 Message box contains an ENTER button.
+0x0008 Message box contains both ENTER and CANCEL buttons.
+<BR>
+0x0010 Message box contains a question mark (?) icon.
+0x0020 Message box contains an exclamation point (!) icon.
+0x0030 Message box contains an information (i) icon.
+0x0040 Message box contains a small red circle with a red line across it.
+<BR>
+0x0100 The second button is the default selection. Default is first button.
+0x0200 The third button is the default selection.
+<BR>
+0x1000 Message box is system modal. Default is application modal.
+<BR>
+0x4000 Message box is moveable.
+</PRE>
+
+<P>The value of <CODE>rc</CODE> indicates with which button the message box was closed:
+
+<PRE>
+1     OK button
+2     CANCEL button
+3     ABORT button
+4     RETRY button
+5     IGNORE button
+6     YES button
+7     NO button
+9     ENTER button
+65535 Function not successful; an error occurred.
+</PRE>
+
+<DT><CODE>rc=WirexxExtract(<I>index</I>,[<I>filemask</I>],<I>directory</I>)</CODE>
+<DD>This function extracts files specified by <CODE><I>filemask</I></CODE> from the package
+index specified by <CODE><I>index</I></CODE> into <CODE><I>directory</I></CODE>.<BR>
+If <CODE><I>filemask</I></CODE> is not specified, "*" is assumed.<BR>
+The output directory must already exist and the REXX script is responsible for cleaning up
+any files and directories created in the process.
+<P><CODE>rc</CODE> is 0 if the function succeeded, otherwise 1.
+
+<BR><DT><CODE>call WirexxCancel</CODE>
+<DD>This function causes WarpIN to cancel installation and exit.
+</DL>
+
+</BODY>
+</HTML>
+

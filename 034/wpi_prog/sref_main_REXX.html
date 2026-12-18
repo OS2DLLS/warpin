@@ -1,0 +1,88 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;REXX&gt; ... &lt;/REXX&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+Un bloque <CODE>REXX</CODE> contiene un fragmento de c¢digo REXX para manipular
+din†micamente la secuencia de instalaci¢n. A este fragmento de c¢digo se le
+asigna un nombre para referenciarlo (invocarlo o llamarlo) m†s tarde como
+parte de otros bloques.
+
+<P>El soporte REXX de WarpIN se a§adi¢ para permitir secuencias de instalaci¢n
+din†micas. Para utilizarlo debe definir un bloque <CODE>REXX</CODE> (y darle
+un nombre de funci¢n) y llamar a esa funci¢n desde alguna otra parte de
+secuencia que tenga que ser din†mica. La parte de la secuencia que invoc¢ la
+funci¢n se sustituye entonces din†micamente con el valor devuelto por la
+funci¢n REXX. Consulte Æ<A HREF="050x1rexx.html">Referencia del soporte
+REXX</A>Ø si necesita una introducci¢n al soporte REXX de WarpIN.
+
+<P>S¢lo se puede especificar en el nivel ra°z de la secuencia, es decir, el
+bloque <A HREF="sref_1_WARPIN.html"><CODE>WARPIN</CODE></A>.
+
+<P><B>Sintaxis:</B>
+
+<PRE>
+&lt;REXX NAME="<I>nombredefunci¢n</I>"&gt; &lt;![CDATA[
+<I>c¢digo REXX</I>
+]]&gt;
+&lt;/REXX&gt;
+</PRE>
+
+donde:
+
+<DL>
+<DT><CODE>NAME="<I>nombredefunci¢n</I>"</CODE>
+
+<DD>Obligatorio. El nombre de la funci¢n REXX, que debe ser £nico dentro de la
+secuencia de instalaci¢n. Debe usarse para llamar la funci¢n REXX desde
+otra(s) parte(s) de la secuencia. Consulte
+Æ<A HREF="rexx_1intro.html">Introducci¢n a REXX</A>Ø para m†s informaci¢n.
+
+<BR><DT><CODE><I>c¢digo REXX</I></CODE>
+
+<DD>C¢digo REXX est†ndar arbitrario.
+
+<P>Debe estar incluido dentro de un bloque <CODE>&lt;![CDATA[ ... ]]&gt;</CODE>
+adicional, que es la forma de expresar en XML que no se debe analizar en busca
+de etiquetas. Esto es necesario, ya que de otra manera los corchetes angulares,
+(especialmente las comparaciones Æmenor queØ y Æmayor queØ, o ÆdistintoØ
+(Æ&lt;&gt;Ø) en el c¢digo REXX) se podr°an intentar interpretar como elementos
+XML.
+
+<P>En <CODE><I>c¢digo REXX</I></CODE>, se pueden usar bibliotecas de c¢digo
+externas (p.e. cargar REXXUTIL), separar varios mandatos dentro de la misma
+l°nea utilizando punto y coma (Æ<CODE>;</CODE>Ø, pero este separador no es
+necesario en fin de l°nea), o dividir mandatos para continuar en la l°nea
+siguiente con una coma al final (Æ<CODE>,</CODE>Ø).
+
+<P>Adem†s, WarpIN exporta algunas <B>funciones REXX</B> internas que se
+pueden llamar desde cualquier c¢digo REXX sin cargarlas expl°citamente antes.
+Consulte Æ<A HREF="rexx_3functions.html">Funciones REXX exportadas</A>Ø para
+m†s detalles.
+
+<P>Los <B>par†metros de la funci¢n</B> se pueden evaluar con la instrucci¢n
+<CODE>parse</CODE> est†ndar. Consulte Æ<A HREF="rexx_2examples.html">Ejemplos
+de REXX</A>Ø sobre c¢mo pasar par†metros.
+
+<P>Se puede <B>devolver</B> un valor. êste sustituye el fragmento din†mico de
+c¢digo XML que llam¢ a la funci¢n. Consulte Æ<A
+HREF="rexx_1intro.html">Introducci¢n a REXX</A>Ø para m†s informaci¢n.
+</DL>
+
+<P><B>Ejemplo:</B>
+
+<PRE>
+&lt;REXX NAME="MiC¢digoREXX"&gt;
+&lt;![CDATA[
+  rc=rxFuncAdd('SysLoadFuncs',,
+               'REXXUTIL','SysLoadFuncs'); rc=SysLoadFuncs();
+  parse arg par†metro . /* se pueden poner comentarios en el c¢digo */
+  resultado='ABC'||par†metro||'XYZ'
+  return resultado
+]]&gt;
+&lt;/REXX&gt;
+</PRE>
+</BODY>
+</HTML>

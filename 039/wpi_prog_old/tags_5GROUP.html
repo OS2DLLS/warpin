@@ -1,0 +1,67 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;GROUP&gt; ... &lt;/GROUP&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+The optional <CODE>GROUP</CODE> block describes a
+<B>group of packages.</B>
+This can only be specified in the
+<A HREF="tags_5HEAD.html"><CODE>HEAD</CODE></A> block.
+See the <A HREF="intro_3scripts.html">"Installation Scripts"</A>
+page for an overview where this tag should be placed.
+
+<P>Items which belong to the same group are displayed below the group
+item in the tree view on the "Container" page. The user can expand and
+collapse the group similar to Workplace Shell tree views.
+
+<P><B>Note:</B> Groups are not evaluated during the actual installation process.
+There is no corresponding concept in the archive file, and groups are not
+stored in the global database of installed packages either.
+All this is based on packages only.
+
+<P>The only purpose of groups is to give the user a visual clue
+on the "Container" page that certain packages have similar characteristics
+and to allow him/her to select a group of packages at once.
+
+<P>You can specify as many groups as you like, i.e. no group, one group or several
+groups. You may also nest <CODE>GROUP</CODE> blocks.
+However, you cannot specify one package to appear in several groups at once. This
+is not checked for, but will definitely lead to problems.
+
+<P><B>In between</B> the <CODE>&lt;GROUP&gt;</CODE> and <CODE>&lt;/GROUP&gt;</CODE> tags,
+you must specifiy the
+<A HREF="tags_5PCK.html"><CODE>&lt;PCK&gt; ... &lt;/PCK&gt;</CODE></A> tags for the packages to be
+contained in that group.
+
+<P>The opening <CODE>&lt;GROUP&gt;</CODE> tag can have the following <B>attributes:</B>
+
+<DL>
+
+<BR><DT><CODE>TITLE=<I>x</I></CODE>
+<DD>Required. This specifies the title of the group as it is shown on WarpIN's
+container page. This is only used for that display and not stored anywhere (since
+groups aren't stored in the first place).
+
+<BR><DT><CODE>EXPANDED</CODE>
+<DD>Optional. If this is specified, the group is initially expanded in the tree view
+of the "Container" page. Otherwise it is collapsed, that is, the user will have to
+press the "+" button to view the group's packages.
+
+</DL>
+
+<P>Note that there are no other attributes for the <CODE>&lt;GROUP&gt;</CODE> tag.
+Paths, indices, selections etc. are maintained individually for each package.
+
+<P>The selection status of the group depends solely on the selection status
+of the packages which are contained in that group. That is, if the user selects/deselects
+a group, all packages in it are selected/deselected. If the user selects/deselects
+a package, the selection status of the group to which the package belongs is
+updated automatically. If you want all packages of a group to be initially selected,
+you have to specify <CODE>SELECT</CODE> with the opening <CODE>PCK</CODE> tag of
+each package in the group.
+<BR>
+</BODY>
+</HTML>
+

@@ -1,0 +1,31 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Soporte de idiomas
+    </TITLE>
+</HEAD>
+<BODY>
+WarpIN soporta diversos idiomas. Naturalmente, esto no es trivial para un
+instalador, puesto que la informaci¢n que se muestra al usuario puede depender
+de los paquetes que se est‚n instalando.
+
+<P>WarpIN por tanto incorpora el soporte de idiomas en dos ®capas¯, por as¡
+decirlo:
+
+<OL><LI>Todo el c¢digo dependiente del idioma que es independiente de los
+paquetes que se est n instalando reside en el propio directorio de WarpIN. Esto
+incluye los datos b sicos de los cuadros de di logo de WarpIN (tales como los
+t¡tulos de bot¢n ®Siguiente¯ o ®Anterior¯ o los mensajes de error de WarpIN).
+Esto permite que WarpIN se pueda traducir f cilmente sin tener que recompilar
+sus archivos binarios.
+
+<P><LI>Sin embargo, mucha informaci¢n depende de los paquetes que se est‚n
+instalando. Esto incluye los textos informativos en los cuadros de di logo de
+WarpIN, la informaci¢n de los paquetes que se est n instalando y tal. Es
+responsabilidad del programador que cree estos paquetes proporcionar el soporte
+de idiomas correspondiente a esta informaci¢n, por eso reside en el propio
+archivo de instalaci¢n. Si el programador no a¤ade soporte para su idioma, no
+hay nada que WarpIN pueda hacer al respecto.
+</OL>
+</BODY>
+</HTML>

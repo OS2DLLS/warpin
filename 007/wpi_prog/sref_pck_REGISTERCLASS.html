@@ -1,0 +1,68 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;REGISTERCLASS /&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+A <CODE>REGISTERCLASS</CODE> element specifies a Workplace Shell class
+to be registered when a package is selected for installation.
+
+<P>This can only be specified in a
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> block and defines that if
+the package in which the <CODE>REGISTERCLASS</CODE> element appears is selected
+for installation, the specified WPS class should be registered.
+
+<P>This element is optional, but can appear more than once per <CODE>PCK</CODE> block.
+If several <CODE>REGISTERCLASS</CODE> elements appear, they are processed in the
+order in which they are specified.
+
+<P>If any package with a <CODE>REGISTERCLASS</CODE> element has been selected
+for installation,
+WarpIN will display a corresponding checkbox on the "System Configuration" page
+(see the <A HREF="sref_main_PAGE.html">PAGE</A> element for more on that).
+
+<P><B>Syntax:</B>
+
+<PRE>&lt;REGISTERCLASS
+    CLASSNAME="<I>classname</I>"
+    DLLPATH="<I>dllpath</I>"
+/&gt;
+</PRE>
+
+<P>This is an empty element and must therefore be terminated with a <CODE>"/"</CODE>
+character.
+
+<P><B>Attributes:</B>
+
+<DL>
+<DT><CODE>CLASSNAME="<I>classname</I>"</CODE>
+<DD>The name of the WPS class to be registered. Note that WPS class names are
+case-sensitive: <CODE>WPFOLDER</CODE> is not the same as <CODE>WPFolder</CODE>.
+
+<DT><CODE>DLLPATH="<I>dllpath</I>"</CODE>
+<DD>The full path of the DLL containing the class.
+If this DLL resides on the <CODE>LIBPATH</CODE>, specifying the file name is
+sufficient.
+However, we do not recommend placing WPS DLL's on the <CODE>LIBPATH</CODE>, because
+this makes de-installation more difficult.
+<P>The <CODE>"<I>dllpath</I>"</CODE> substring supports
+<A HREF="sref_0_macros.html">macro resolution.</A>
+</DL>
+
+<P><B>Example:</B>
+<PRE>
+&lt;PCK INDEX="2" ...&gt;
+&lt;REGISTERCLASS
+    CLASSNAME="XFolder"
+    DLLNAME="$(1)\bin\xfldr.dll" /&gt;
+...
+&lt;/PCK&gt;
+</PRE>
+
+
+
+<BR>
+</BODY>
+</HTML>
+

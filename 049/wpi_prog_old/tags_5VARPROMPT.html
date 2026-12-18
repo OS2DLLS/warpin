@@ -1,0 +1,66 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;VARPROMPT&gt; ... &lt;/VARPROMPT&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+The <CODE>&lt;VARPROMPT&gt; ... &lt;/VARPROMPT&gt;</CODE> block defines a user message
+which is displayed if an environment variable is not defined. This can only appear in the
+<A HREF="tags_5HEAD.html"><CODE>HEAD</CODE></A> block.
+
+<P>If you specify environment variables with <A HREF="tags_5PCK.html"><CODE>PCK</CODE></A>
+tag <A HREF="tags_5PCK3macros.html">macro resolution,</A> you must make sure that the
+environment variable is defined on the user's system.
+
+<P>If it is defined, WarpIN will simply replace the <CODE>$(var)</CODE> stuff in a
+script part which supports macro resolution with the value of the environment variable.
+This is sufficient with many of the predefined system variables set through CONFIG.SYS
+and the predefined <A HREF="env_2script.html">script variables</A> defined by WarpIN.
+
+<P>However, there may be situations where you cannot be sure that an environment variable
+exists. For example, the <CODE>MMBASE</CODE> variable will only be set if the OS/2
+multimedia subsystem (MMPM/2) is installed on the user's system. In those cases, the
+installation must either fail with a meaningful error message or the user should get
+an opportunity to enter a value for that variable.
+
+<P>The same applies if you define your own environment variables for your application
+which are probably not defined on the user's system. You can therefore always force
+WarpIN to prompt for a value during the install process.
+
+<P>That's what the <CODE>VARPROMPT</CODE> block was made for.
+
+<P><B>In between</B> the <CODE>&lt;VARPROMPT&gt;</CODE> and <CODE>&lt;/VARPROMPT&gt;</CODE>
+tags, specify the message which should be shown to the user.
+
+<P>In addition, you must supply the following <B>attributes</B> to the opening
+<CODE>&lt;VARPROMPT&gt;</CODE> tag:
+
+<DL>
+<BR><DT><CODE>NAME=<I>name</I></CODE>
+<DD>Required. This specifies the name of the environment variable which is prompted for.
+<P><B>Example:</B>
+<PRE>&lt;VARPROMPT NAME=MMBASE TYPE=PATH
+&gt;Please specify the MPMM/2 base directory (e.g. F:\MMOS2):
+&lt;VARPROMPT&gt;
+</PRE>
+
+<BR><DT><CODE>TYPE={NUM(<I>min</I>,<I>max</I>)|ALPHA|PATH|FAIL}</CODE>
+<DD>Required. This specifies what the prompt will do. This must be one of the following:
+<BR><UL><LI><CODE>NUM(<I>min</I>,<I>max</I>)</CODE>: display the given message and prompt
+for a numberical input, which must be &gt;= <I><CODE>min</CODE></I> and
+&lt;= <CODE><I>max</I></CODE>.
+This will display an "OK" and a "Cancel" button with the prompt.
+<P><LI><CODE>ALPHA</CODE>: display the given message and prompt for any alphanumerical
+input.
+This will also display an "OK" and a "Cancel" button with the prompt.
+<P><LI><CODE>PATH</CODE>: prompt for a full path specification, which WarpIN should
+check for a valid syntax.
+This will also display an "OK" and a "Cancel" button with the prompt.
+<P><LI><CODE>FAIL</CODE>: do not prompt for input, but display the given message as
+an error message with a "Cancel" button only. WarpIN will terminate afterwards.
+</UL>
+</DL>
+</BODY>
+</HTML>
+

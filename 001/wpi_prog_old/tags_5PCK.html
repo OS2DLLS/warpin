@@ -1,0 +1,423 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;PCK&gt; ... &lt;/PCK&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+The <CODE>PCK</CODE> block describes a <B>package</B> in the current
+or an external archive.
+This can only be specified in the
+<A HREF="tags_5HEAD.html"><CODE>HEAD</CODE></A> block.
+At least one package must be specified
+to make WarpIN do anything meaningful.
+
+<P>See the <A HREF="intro_3scripts.html">"Installation Scripts"</A>
+page for an overview where this tag should be placed.
+See <A HREF="splscr_1simple.html">"Minimum script for one package"</A>
+for a sample script with a simple <CODE>PCK</CODE> tag.
+
+<P>The <CODE>&lt;PCK&gt; ... &lt;/PCK&gt;</CODE> block has the following
+syntax:
+<PRE>&lt;PCK INDEX=<I>x</I>
+     PACKAGEID="<I>vendor</I>\<I>application</I>\<I>package</I>\<I>major</I>\<I>minor</I>[\<I>revision</I>[\<I>fixlevel</I>]]"
+     TITLE="<I>title</I>"
+     [EXTERNAL="[REQUIRED|]<I>archive</I>"]
+     TARGET="<I>path</I>"
+     [BASE] [NOBASE] [FIXED] [SELECT] [NODESELECT]
+     [LONGFILENAMES]
+     [REQUIRES=<I>index</I>]...
+     [REQUIRES="<I>vendor</I>\<I>application</I>\<I>package</I>\<I>major</I>\<I>minor</I>[\<I>revision</I>]"]...
+     [CONFIGSYS="<I>statement</I>[|<I>modifiers</I>...]"]...
+     [REGISTERCLASS="<I>classname</I>|<I>dllpath</I>"]...
+     [REPLACECLASS="<I>oldclassname</I>|<I>newclassname</I>"]...
+     [CREATEOBJECT="[REPLACE] <I>classname</I>|<I>title</I>|<I>location</I>[|<I>config</I>]"]...
+     [CREATEOBJECT="[FAIL] <I>classname</I>|<I>title</I>|<I>location</I>[|<I>config</I>]"]...
+     [EXECUTE="[<I>context</I>|]<I>execfile</I>[|] <I>params</I>"]...
+     [DEEXECUTE="<I>execfile</I>[|] <I>params</I>"]...
+     [CLEARPROFILE="<I>profile</I>\<I>application</I>[\<I>key</I>]"]...
+     [WRITEPROFILE="<I>profile</I>\<I>application</I>\<I>key</I>|<I>string</I>"]...
+     [KILLPROCESS="<I>filename</I>"]...
+&gt;<I>package description displayed to the user</I>&lt;/PCK&gt;
+</PRE>
+If you need to use double quotes as part an attribute string, then you must use single
+quotes to contain the string, and vice-versa.
+
+<P><B>In between</B> the <CODE>&lt;PCK&gt;</CODE> and <CODE>&lt;/PCK&gt;</CODE> tags,
+you must specify the package description as it should be displayed to the user.
+This will be shown in a tooltip control ("bubble help")
+if the user moves the mouse over a package on the
+container page and leaves it there for a second.
+This description will also be stored in the global database so that it is available
+during de-installation too.
+
+<P>The opening <CODE>&lt;PCK&gt;</CODE> tag can have the following <B>attributes:</B>
+<DL>
+<BR><DT><CODE>INDEX=<I>x</I></CODE>
+<DD>Required. This specifies the index of the package in the current archive
+(i.e. a decimal number).
+Since packages are referenced by number in the archive, WarpIN
+cannot find a package if you don't specify this number and will abort with an error message.
+<P>This must be 1 or greater; an index of 0 is not supported. Specify the same
+package number here as on the <A HREF="040wicexe.html"><CODE>WIC.EXE</CODE></A>
+command line when creating the archive.
+<P>Note that this index only has to be unique for the archive to which the script
+belongs. It is not stored in the global database and only used while the archive is
+opened by WarpIN. To identify the package after installation, WarpIN will use the
+<CODE>PACKAGEID</CODE> attribute (below).
+
+<!-- V0.9.14 -->
+<P><B>Note:</B> Package indices above 30000 are reserved. See
+<A HREF="wic_2add.html">WIC.EXE -- Add mode</A> for details.
+
+<BR><DT><CODE>PACKAGEID="<I>vendor</I>\<I>application</I>\<I>package</I>\<I>major</I>\<I>minor</I>[\<I>revision</I>[\<I>fixlevel</I>]]"</CODE>
+<DD>Required. This identifies the package for the
+<A HREF="intro_5database.html">global database</A>. From this identification
+string, WarpIN determines whether the package is already installed on the
+computer and, if so, whether the installed package is older or newer than
+the package in the archive.
+<P>The ID string must consist of exactly five or six substrings, separated by
+backslash ("\") characters.
+The substrings are:
+<BR><OL><LI><CODE><I>vendor</I></CODE>: your company or personal name. This is
+displayed to the user.
+<LI><CODE><I>application</I></CODE>: the name of the application to which
+this package belongs. Since only packages, not archives, are stored in the
+global database, this groups applications together. This is displayed to
+the user only in database mode.
+<LI><CODE><I>package</I></CODE>: package ID. This
+is only stored in the global database to identify the package.
+This is displayed to the user only in database mode.
+In install mode, the user sees what is specified with the <CODE>TITLE</CODE>
+attribute instead (below).
+<LI><CODE><I>major</I></CODE>: the major version number of the package.
+<LI><CODE><I>minor</I></CODE>: the minor version number of the package.
+<LI><CODE><I>revision</I></CODE>: the revision version number of the package. This
+third number is optional; if not specified, this is assumed to be 0.
+<LI><CODE><I>fixlevel</I></CODE>: the fixlevel version number of the package. This
+fourth number is optional as well; if not specified, this is assumed to be 0.
+(The fixlevel requires WarpIN V0.9.20 to be running.)
+</OL><BR><B>Example:</B>
+<BR><CODE>PACKAGEID="SuperSoft\Super Word Processor\SpellingDict\1\0"</CODE>
+<P><B>Notes:</B>
+<BR><OL><LI>WarpIN package ID's are case-sensitive. <CODE>SUPERSOFT</CODE> is not the
+same as <CODE>SuperSoft</CODE>.
+<LI>If you use ASCII characters above 127 (such as German umlauts), you should set the
+CODEPAGE attribute
+to the <A HREF="tags_5WARPIN.html"><CODE>WARPIN</CODE> tag</A> also to make sure these
+strings work on all computers with all codepages.
+Otherwise WarpIN's string comparisons might fail later.
+<LI>You can use spaces in the substrings.
+</OL>
+
+<BR><DT><CODE>TITLE="<I>title</I>"</CODE>
+<DD>Required. This specifies what will be displayed on the Container page
+in WarpIN. This can, but does not have to be, the same as the "<I>package</I>"
+substring in the <CODE>PACKAGEID</CODE> attribute.
+<P>This is also stored in the global database and re-displayed during
+de-installation. However, this is purely informational and not used to
+identify the package. In the above <B>example,</B> you would probably specify
+<CODE>TITLE="Spelling dictionary"</CODE>.
+
+<BR><DT><CODE>EXTERNAL="[REQUIRED|]<I>archive</I>"</CODE>
+<DD>Optional. This marks a package as "external", which means that this package
+is not contained in the archive which holds the script, but in the archive
+<CODE><I>archive</I></CODE> instead.
+<P>WarpIN only searches for archives in one directory, the directory where the
+original archive (the one WarpIN was started with, whose script is used) resides.
+<P>If <CODE><I>archive</I></CODE> is not found in that directory, the package is
+silently ignored (not displayed on the container page and not installed). This is
+useful for installing several National Language Support (NLS) packages to an
+application so that the user does not have to download them all.
+<P>By contrast, if <CODE>REQUIRED</CODE> is also specified, WarpIN will fail if the
+package is not found.
+<P>The script in the external <CODE><I>archive</I></CODE>
+does not get parsed; WarpIN will simply check <CODE><I>archive</I></CODE> for
+whether it contains a package with the index that was specified with <I>this</I>
+<CODE>PCK</CODE> tag. You may use the same external <CODE><I>archive</I></CODE>
+for multiple packages (with different indices, of course).
+<P>In other words, if you use external archives, package indices must be unique
+among all archives.
+
+<BR><DT><CODE>TARGET="<I>path</I>"</CODE>
+<DD>Required. This specifies the full path (e.g. <CODE>"C:\TEST"</CODE>)
+which WarpIN will initially propose to the user as the installation path
+for the package. Normally, the user can then change this target path,
+unless you also specify the <CODE>FIXED</CODE> attribute (below).
+
+<P>This attribute supports <A HREF="tags_5PCK3macros.html">macro resolution</A>.
+
+<P><B>Note:</B> In order to save the user from having to change the target path
+for every package that is installed, WarpIN supports two predefined environment
+variables called <CODE>WARPIN_DEFAULTAPPSPATH</CODE> and
+<CODE>WARPIN_DEFAULTTOOLSPATH</CODE>. It is strongly recommended for archive
+creators to use one of these two variables in the <CODE>TARGET</CODE> attribute.
+See <A HREF="env_2script.html">"Script variables"</A> for details.
+
+<P><B>Example:</B>
+<PRE>TARGET="$(WARPIN_DEFAULTAPPSPATH)\SuperWord"
+TARGET="$(WARPIN_DEFAULTTOOLSPATH)\SuperUtility"
+TARGET="?:\OS2\DLL"
+TARGET="$(MMBASE)\DLL"</PRE>
+
+<BR><DT><CODE>BASE</CODE>
+<DD>Optional. If you specify this keyword, the package's path is considered a path
+on which the paths of other packages depend. That is, if the user changes the path
+of this package on WarpIN's container page, WarpIN goes through the paths of the
+other packages and automatically updates them too if it finds the old base path
+in the paths of other packages.
+<P>Example:
+<PRE>&lt;PCK INDEX=1 ... TARGET="C:\TEST" BASE&gt;Package 1&lt;/PCK&gt;
+&lt;PCK INDEX=2 ... TARGET="C:\TEST\SUBDIR"&gt;Package 2&lt;/PCK&gt;
+&lt;PCK INDEX=3 ... TARGET="D:\OTHER"&gt;Package 3&lt;/PCK&gt;</PRE>
+If the user changes the path of the base package (index 1) to <CODE>"D:\TEST2"</CODE>,
+the path of package 2 will automatically be changed to <CODE>"D:\TEST2\SUBDIR"</CODE>.
+However, package 3 will not be changed since it does not contain the
+<CODE>"C:\TEST"</CODE> substring.
+
+<BR><DT><CODE>NOBASE</CODE>
+<DD>Optional. If you specify <CODE>NOBASE</CODE>, the package's path is immune from any
+changes made as a result of any other package having <CODE>BASE</CODE> set.
+
+<BR><DT><CODE>FIXED</CODE>
+<DD>Optional. If you specify this keyword, the path of this package specified by
+the <CODE>TARGET</CODE> attribute cannot be changed by the user.
+Otherwise the user may change this on WarpIN's container page.
+This is useful for files which must be written to the OS/2 system directories.
+
+<BR><DT><CODE>SELECT</CODE>
+<DD>Optional. If you specify this keyword, the package is selected for installation
+per default. Otherwise, it will not be selected.
+
+<BR><DT><CODE>NODESELECT</CODE>
+<DD>Optional. If you specify this keyword, the package cannot be deselected. It will
+always be selected for installation. Useful for "base" packages on which other
+packages depend.
+<P>This does not store dependencies in the database. For more complicated dependencies,
+you should use the <CODE>REQUIRES</CODE> attribute (below).
+
+<BR><DT><CODE>LONGFILENAMES</CODE>
+<DD>Optional. If you specify this keyword, the package can only be installed on a
+drive that supports long filenames (e.g. HPFS or JFS). You should specify this
+attribute if your package contains files that do not conform to the FAT 8.3
+naming conventions.
+This option is new with V0.9.17 and will be silently ignored on older WarpIN versions.
+
+<BR><DT><CODE>REQUIRES="<I>vendor</I>\<I>application</I>\<I>package</I>\<I>major</I>\<I>minor</I>[\<I>revision</I>]"</CODE>
+<BR><CODE>REQUIRES=<I>index</I></CODE>
+<DD>Optional. This allows you to specify a certain package which must be installed
+for your package to work.
+<P>If a string is specified in quotes, this works just as in the <CODE>PACKAGEID</CODE>
+attribute.
+This is useful if a package in your product is an add-on to some other software which is
+distributed in WarpIN archive format also. This requires you to know the ID string
+of that package.
+<P>If a decimal number only is specified (without quotes), this references the package
+in the current archive with the index <CODE><I>index</I></CODE>, which must exist.
+Internally, this will then store the <CODE>PACKAGEID</CODE> of that package as a
+requirement, so this is just a shortcut so you don't have to retype those package IDs
+all the time. You can, of course, also specify the package ID string of another package
+in the archive instead. As opposed to the <CODE>NODESELECT</CODE> attribute, this
+does store a dependency in the database.
+<P>Note that in this context, the version substring
+(<CODE>"<I>major</I>\<I>minor</I>[\<I>revision</I>]"</CODE>) is understood as the <I>minimum</I>
+version of that package which is required for your package to work. Any
+installed higher version will be accepted by WarpIN. Also, if you specified the
+<I>index</I> number and a higher version of that package is already installed,
+WarpIN will accept that as well.
+<P>When a package ID is specified, WarpIN will query the user computer's
+<A HREF="intro_5database.html">global database</A> for the specified package.
+If that package is not installed or too old, WarpIN will give the user a
+warning message.
+<P>You can specify this attribute more than once per package.
+
+<BR><DT><CODE>CONFIGSYS="<I>statement</I>[|<I>modifiers</I>]..."</CODE>
+<DD>Optional. This allows you to update the CONFIG.SYS file, depending on the
+<CODE>"<I>statement</I>"</CODE> and optional <CODE>"<I>modifiers</I>"</CODE>.
+<P>If this is specified for any package which has been selected for installation,
+WarpIN will display a corresponding checkbox on the "System Configuration" page
+(see the <A HREF="tags_5PAGE.html">PAGE</A> tag for more on that).
+<P>This supports
+<A HREF="tags_5PCK3macros.html">macro resolution.</A>
+<P>See <A HREF="tags_5PCK5config.html">"The CONFIGSYS attribute"</A> for details about
+this (fairly complex, but flexible) attribute.
+<P>You can specify this attribute more than once per package.
+
+<BR><DT><CODE>REGISTERCLASS="<I>classname</I>|<I>dllpath</I>"</CODE>
+<DD>Optional. Registers the SOM class <CODE><I>classname</I></CODE> with the WPS,
+which must reside in the <CODE><I>dllpath</I></CODE> dynamic link library (DLL).
+<P>There can be several such attributes per package, all of which will be
+processed in the order specified in the script.
+<P>If this is specified for any package which has been selected for installation,
+WarpIN will display a corresponding checkbox on the "System Configuration" page
+(see the <A HREF="tags_5PAGE.html">PAGE</A> tag for more on that).
+<P>Keep in mind that WPS class names are case-sensitive. Also, using this tag
+requires that the WPS be running while WarpIN is working on the archive, or
+registering will fail.
+<P><CODE>"<I>dllpath</I>"</CODE> must be the full path name of the DLL containing the
+class. If this DLL resides on the <CODE>LIBPATH</CODE>, no path is required though.
+It is not recommended however to place WPS DLL's on the <CODE>LIBPATH</CODE>, because
+this makes de-installation more difficult.
+<P>The <CODE>"<I>dllpath</I>"</CODE> substring supports
+<A HREF="tags_5PCK3macros.html">macro resolution.</A>
+<P><B>Example:</B> <CODE>&lt;PCK INDEX=2 ... REGISTERCLASS="XFolder|$(1)\bin\xfldr.dll"&gt;</CODE>
+
+<BR><DT><CODE>REPLACECLASS="<I>oldclassname</I>|<I>newclassname</I>"</CODE>
+<DD>Optional. Replaces the WPS class <CODE>"<I>oldclassname</I>"</CODE> with
+<CODE>"<I>newclassname</I>"</CODE>. <CODE>"<I>newclassname</I>"</CODE> must have
+been registered using the <CODE>REGISTERCLASS</CODE> attribute before replacing.
+<P>Keep in mind that WPS class names are case-sensitive. Also, using this tag
+requires that the WPS be running while WarpIN is working on the archive, or
+replacing classes will fail.
+<P>There can be several such attributes per package, all of which will be
+processed in the order specified in the script.
+All <CODE>REGISTERCLASS</CODE> attributes are processed before the
+<CODE>REPLACECLASS</CODE> attributes by WarpIN.
+
+<BR><DT><CODE>CREATEOBJECT="[REPLACE] <I>classname</I>|<I>title</I>|<I>location</I>[|<I>config</I>]"</CODE>
+<BR><CODE>CREATEOBJECT="[FAIL] <I>classname</I>|<I>title</I>|<I>location</I>[|<I>config</I>]"</CODE>
+<DD>Optional. Creates a WPS object. This is similar to the REXX SysCreateObject
+function.
+The different substrings need to be separated by <CODE>"|"</CODE> characters.
+<P>Keep in mind that WPS class names are case-sensitive. Also, using this tag
+requires that the WPS be running while WarpIN is working on the archive, or
+creating the objects will fail.
+<P>There can be several such attributes per package, all of which will be
+processed in the order specified in the script, so you should create folders before
+program objects, for example.
+<P>Parameters:
+<DL>
+<DT><CODE>REPLACE</CODE>
+<DD>Optional. Just as the "R" parameter to SysCreateObject. Note that this must be
+specified <I>first</I>.
+<DT><CODE>FAIL</CODE>
+<DD>Optional. Just as the "F" parameter to SysCreateObject. Note that this must be
+specified <I>first</I>.
+<DT><CODE><I>classname</I></CODE>
+<DD>The WPS class of the new object.
+All <CODE>REGISTERCLASS</CODE> attributes are processed before the
+<CODE>CREATEOBJECT</CODE> attributes by WarpIN.
+<DT><CODE><I>title</I></CODE>
+<DD>The title of the new object. Do not enclose this in quotes, and do not use
+commas.
+<DT><CODE><I>location</I></CODE>
+<DD>Where the object should be created. This can either be an object ID (e.g.
+"&lt;WP_DESKTOP&gt;" or a full path.
+<P>The <CODE>"<I>location</I>"</CODE> substring supports
+<A HREF="tags_5PCK3macros.html">macro resolution.</A>
+<DT><CODE><I>config</I></CODE>
+<DD>Optional class-specific setup strings. Everything coming after the last comma
+is considered to be the setup string so you can use more commas here.
+<P>The <CODE>"<I>config</I>"</CODE> substring supports
+<A HREF="tags_5PCK3macros.html">macro resolution.</A>
+<P><B>Note:</B> Even though the <I>config</I> substring is optional, it is
+strongly recommended to always use an object ID setup string (like
+<CODE>"OBJECTID=&lt;APP_OBJECT&gt;"</CODE>), because otherwise WarpIN will not
+be able to delete your WPS objects upon de-installation.
+<P>Always terminate the setup string with a semicolon because some older versions
+of OS/2 (without fixpaks) get confused otherwise. Also, the <CODE>OBJECTID=</CODE>
+setup string should always be the last setup string for the same reason.
+</DL>
+
+<P><B>Example:</B> This will create a "SuperWord" folder on the Desktop and
+a program object for the "suprword.exe" executable in that new folder, using
+the target path specified with this package.
+<PRE>&lt;PCK INDEX=1 ...
+    CREATEOBJECT="WPFolder|SuperWord Installation|&lt;WP_DESKTOP&gt;|OBJECTID=&lt;SUPERWORDFOLDER&gt;;"
+    CREATEOBJECT="WPProgram|SuperWord|&lt;SUPERWORDFOLDER&gt;|EXENAME=$(1)\bin\suprword.exe;OBJECTID=&lt;SUPERWORD&gt;;"
+&gt;
+</PRE>
+
+<BR><DT><CODE>EXECUTE="[<I>context</I>|]<I>execfile</I>[|] <I>params</I>"</CODE>
+<DD>Optional. This will execute a program after the package has been installed.
+This might be useful if you need to have additional configuration performed which
+is not supported by WarpIN keywords directly.
+<P><CODE><I>execfile</I></CODE> will
+be started in a separate session using
+<CODE>"CMD.EXE /C <I>execfile</I> <I>params</I>"</CODE> so that you can also
+start a REXX script. This attribute gets processed after
+all files have been unpacked, so you can specify a program here which is part
+of the package. Both <CODE><I>execfile</I></CODE> and <CODE><I>params</I></CODE> support
+<A HREF="tags_5PCK3macros.html">macro resolution</A>.<BR>
+If <CODE><I>execfile</I></CODE> contains a space character, it <B>must</B> be separated from
+<CODE><I>params</I></CODE> by a <CODE>|</CODE> character, which is otherwise optional.
+<P><CODE><I>context</I></CODE> is an optional parameter specifying what the program
+does. If this is specified, this must come before <CODE><I>execfile</I></CODE> and must
+be terminated using a <CODE>|</CODE> character. <CODE><I>context</I></CODE> can be
+one or more of the following:
+<BR><UL><LI><CODE>CONFIGSYS</CODE>: the program modifies the CONFIG.SYS file.
+<LI><CODE>REGISTERCLASS</CODE>: the program modifies the WPS class list (by registering
+and/or replacing classes).
+<LI><CODE>CREATEOBJECT</CODE>: the program creates WPS objects.
+<BR></UL>According to the <CODE><I>context</I></CODE> flags, the respective checkboxes
+on the "Configure" page will be set. If the user disables the corresponding checkbox, the
+program does not get called. If you do not specify the <CODE><I>context</I></CODE>,
+your program will always get called.
+
+<P>You can specify this attribute more than once per package.
+
+<BR><DT><CODE>DEEXECUTE="<I>execfile</I>[|] <I>params</I>"</CODE>
+<DD>Optional. This will execute a program after the package has been de-installed.
+The details are the same as for <CODE>EXECUTE</CODE>.
+
+<BR><DT><CODE>CLEARPROFILE="<I>profile</I>\<I>application</I>[\<I>key</I>]"</CODE>
+<DD>Optional. Here you can specify profile (INI file) data which WarpIN should
+clean up upon de-installation of this package. Note that this attribute is only
+for de-installation. If you wish to write string data into a profile, use
+the <CODE>WRITEPROFILE</CODE> attribute (below).
+<P>We strongly recommend specifying this attribute if your application stores
+additional data in the system profiles.
+<P>You can specify this attribute more than once per package.
+<P><CODE>"<I>profile</I>"</CODE> specifies the INI file which should be cleaned
+up upon de-installation. This can be <CODE>"USER"</CODE> or <CODE>"SYSTEM"</CODE>
+for the user or system profiles (usually <CODE>OS2.INI</CODE> and
+<CODE>OS2SYS.INI</CODE>) or an explicit full path specification of an INI file.
+<P>The <CODE><I>profile</I></CODE> substring supports <A HREF="tags_5PCK3macros.html">macro resolution.</A>
+<P><CODE>"<I>application</I>"</CODE> specifies the application to be cleaned
+up in the profile.
+<P><CODE>"<I>key</I>"</CODE> specifies the key to be cleaned in
+<CODE>"<I>application</I>"</CODE>
+of <CODE>"<I>profile</I>"</CODE>. If this is not specified, the whole application
+is deleted.
+
+<BR><DT><CODE>WRITEPROFILE="<I>profile</I>\<I>application</I>\<I>key</I>|<I>string</I>"</CODE>
+<DD>Optional. Here you can specify a string which should be written to the given
+profile. <CODE>"<I>profile</I>"</CODE>, <CODE>"<I>application</I>"</CODE>, and
+<CODE>"<I>key</I>"</CODE> specify the location where to store the string (as with
+the <CODE>CLEARPROFILE</CODE> attribute above), while
+<CODE>"<I>string</I>"</CODE> specifies the string to store.
+As opposed to <CODE>CLEARPROFILE</CODE>, all of these must be specified here.
+<P>You can specify this attribute more than once per package.
+<P>The <CODE><I>profile</I></CODE> and <CODE><I>string</I></CODE> substrings
+support <A HREF="tags_5PCK3macros.html">macro resolution.</A>
+<P>WarpIN only supports writing string data to profiles. If you need binary data,
+your application must do this by itself, or specify a program using
+the <CODE>EXECUTE</CODE> attribute which does this on install.
+<P>The data specified here will be removed upon de-installation.
+
+<BR><DT><CODE>KILLPROCESS="<I>filename</I>"</CODE>
+<DD>Optional. Specifies a process that needs to be killed (using DosKillProcess)
+during installation or de-installation before files can be overwritten or deleted.
+<P>You can specify this attribute more than once per package.
+<P>Using this is strongly recommended for applications
+which have a daemon process running which locks files, especially if that process
+installs a system PM hook (using WinSetHook, a la NPS WPS).
+Even though WarpIN is
+capable of replacing files which are currently in use (using the DosReplaceModule API),
+this method must not be used on such processes and DLLs,
+because the hook DLL has become part of every single PM process on the system, and
+unlocking such a DLL will never unload the DLL until a system reboot or might even
+solidly hang the system.
+<P>You can also use this attribute with any other application to make sure it's not running.
+However, this invokes DosKillProcess on that process, which is not the most subtle way
+of terminating an application, because the application gets no chance to store its
+data.
+<P>So have the process which installs the hook killed using this attribute. WarpIN
+determines automatically whether this is necessary.
+<P><B>Example:</B> <CODE>KILLPROCESS="npswps.exe"</CODE> will killl NPS WPS (if it's
+running) before files are overwritten or removed for the current package.
+</DL>
+<BR>
+</BODY>
+</HTML>
+

@@ -1,0 +1,110 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Funciones REXX exportadas
+    </TITLE>
+</HEAD>
+<BODY>
+WarpIN exporta algunas <B>funciones REXX</B> que se pueden utilizar en
+cualquier macro REXX:
+
+<DL>
+<DT><CODE>rc=WirexxPutEnv(<I>nombre</I>, <I>valor</I>)</CODE>
+
+<DD>Establece temporalmente una variable de entorno en el proceso de WarpIN. A
+ella pueden acceder WarpIN u otros fragmentos de c¢digo REXX, lo cual
+proporciona un medio de intercambio de informaci¢n.
+Note que aunque el c¢digo REXX puede establecer variables de entorno de otras
+formas, estos valores no estar¡an disponibles para WarpIN, as¡ que
+siempre deber¡a utilizar esta funci¢n para establecer variables de entorno.
+Vea los comentarios m s abajo.
+
+<P><CODE>rc</CODE> es 0 si la funci¢n tiene ‚xito y 1 si no.
+
+<BR><DT><CODE>valor=WirexxGetEnv(<I>nombre</I>)</CODE>
+
+<DD>Devuelve el valor de una variable de entorno. Leer variables de entorno
+puede hacerse de otras formas en REXX, pero si la variable fue establecida por
+WarpIN, no se podr  acceder a ella a no ser que utilice
+<CODE>WirexxGetEnv</CODE>. Una de tales variables es
+<CODE>WI_ARCHIVE_PATH</CODE>, que contiene la v¡a de acceso actual donde WarpIN
+buscar  archivos externos (y siempre es la v¡a de acceso donde est  el archivo
+le¡do por WarpIN). Puesto que el entorno de WarpIN tambi‚n contiene todas las
+dem s variables heredadas del proceso padre o el archivo CONFIG.SYS,
+deber¡a utilizar siempre <CODE>WirexxGetEnv</CODE> para recuperar variables de
+entorno.
+<BR>
+
+<DT><CODE>valor=WirexxVarPrompt(<I>nombre</I>)</CODE>
+
+<DD>Igual que <CODE>WirexxGetEnv</CODE> excepto que solicitar  que se
+introduzca un valor para la variable <I>nombre</I> si la variable no existe. La
+solicitud utilizar  las opciones del elemento
+<A HREF="sref_main_VARPROMPT.html"><CODE>VARPROMPT</CODE></A> si existe uno
+para <I>nombre</I>.
+<BR>
+
+<DT><CODE>rc=WirexxShowMessage(<I>t¡tulo</I>, <I>mensaje</I>, <I>indicadores</I>)</CODE>
+
+<DD>Esta funci¢n muestra una ventana de mensaje con el
+<CODE><I>t¡tulo</I></CODE> y <CODE><I>mensaje</I> indicados</CODE>.
+<CODE><I>Indicadores</I></CODE> es un valor num‚rico que se puede calcular
+mediante la combinaci¢n l¢gica OR de los valores de un elemento de cada grupo
+de los siguientes valores num‚ricos:
+
+<PRE>
+0x0000 Ventana con bot¢n ®Bien¯.
+0x0001 Ventana con botones ®Bien¯ y ®Cancelar¯.
+0x0002 Ventana con botones ®Reintentar¯ y ®Cancelar¯.
+0x0003 Ventana con botones ®Abortar¯, ®Reintentar¯ e ®Ignorar¯.
+0x0004 Ventana con botones ®S¡¯ y ®No¯.
+0x0005 Ventana con botones ®S¡¯, ®No¯ y ®Cancelar¯.
+0x0006 Ventana con bot¢n ®Cancelar¯.
+0x0007 Ventana con bot¢n ®Enter¯.
+0x0008 Ventana con botones ®Enter¯ y ®Cancelar¯.
+<BR>
+0x0010 Ventana con icono de signo de interrogaci¢n (?).
+0x0020 Ventana con icono de signo de exclamaci¢n (!).
+0x0030 Ventana con icono de informaci¢n (i).
+0x0040 Ventana con un peque¤o c¡rculo atravesado por una flecha, rojos.
+<BR>
+0x0100 Segundo bot¢n seleccionado por omisi¢n. Por omisi¢n es el primero.
+0x0200 Tercer bot¢n seleccionado por omisi¢n.
+<BR>
+0x1000 La ventana es modal a nivel de sistema. Por omisi¢n es a nivel de programa.
+<BR>
+0x4000 La ventana se puede mover.
+</PRE>
+
+<P>El valor de <CODE>rc</CODE> indica con qu‚ bot¢n se cerr¢ la ventana:
+
+<PRE>
+1     Bot¢n Bien
+2     Bot¢n Cancelar
+3     Bot¢n Abortar
+4     Bot¢n Reintentar
+5     Bot¢n Ignorar
+6     Bot¢n S¡
+7     Bot¢n No
+9     Bot¢n Enter
+65535 La funci¢n no tuvo ‚xito; se produjo un error.
+</PRE>
+
+<DT><CODE>rc=WirexxExtract(<I>¡ndice</I>, [<I>filtro</I>], <I>directorio</I>)</CODE>
+
+<DD>Esta funci¢n extrae en <CODE><I>directorio</I></CODE> los archivos del
+paquete <CODE><I>¡ndice</I></CODE> que coincidan con
+<CODE><I>filtro</I></CODE>.<BR>
+Si no se especifica <CODE><I>filtro</I></CODE>, se da por supuesto ®*¯.<BR>
+El directorio de extracci¢n debe existir previamente y es responsabilidad del
+c¢digo REXX hacer limpieza de los archivos y directorios creados en el proceso.
+
+<P><CODE>rc</CODE> es 0 si la funci¢n tiene ‚xito y 1 si no.
+
+<BR><DT><CODE>call WirexxCancel</CODE>
+<DD>Esta funci¢n hace que WarpIN cancele la instalaci¢n y se cierre.
+
+</DL>
+
+</BODY>
+</HTML>

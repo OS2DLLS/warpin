@@ -1,0 +1,51 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        REXX Introduction
+    </TITLE>
+</HEAD>
+<BODY>
+In a WarpIN installation script, any REXX code is called
+<B>before the script segment is interpreted.</B> Any REXX calls
+in the script will be replaced with the return value of the called
+function or deleted from the script if no value is returned.
+
+<P>With WarpIN's REXX support, you can therefore dynamically alter the
+contents of an installation script. If you are familiar with JavaScript:
+this can simulate the functionality of the <CODE>document.write()</CODE> method,
+but this could also be used to execute any other REXX code.
+
+<P>To use WarpIN's REXX support, you need to do two things in your script:
+
+<OL><LI><B>define</B> REXX functions, which optionally can return a string
+which is meaningful in a WarpIN installation script, and
+<P><LI><B>invoke</B> (call) them from the position where the dynamic string
+should be inserted.
+
+</OL>REXX code is <B>defined</B> using the
+<A HREF="tags_5REXX.html"><CODE>&lt;REXX&gt;...&lt;/REXX&gt;</CODE></A>
+tag within the
+<A HREF="tags_5HEAD.html"><CODE>&lt;HEAD&gt;...&lt;/HEAD&gt;</CODE></A>
+block. While reading the <CODE>HEAD</CODE> of a script,
+WarpIN stores the REXX code sections internally with the function name
+given in the <CODE>NAME</CODE> attribute.
+
+<P>After that, the stored REXX code can be <B>invoked</B> as part of many
+other tags, either in the attributes or in the block section or even
+both using the following syntax:
+
+<BR><BR><CODE>=("MyREXXCode parameter1 parameter2")</CODE>
+
+<BR><BR>where "MyREXXCode" is the name under which the code was defined.
+The parameter(s) is/are passed to the REXX code when it is called.
+
+<P>The whole <CODE>=(...)</CODE> construct is then <B>replaced</B> with the returned
+value of the call. This means in other words you can think about the
+<CODE>=(...)</CODE> section as a variable part of the script which is only filled in
+just before the script code is being interpreted. It is of course possible
+not to return any value (or an empty string), which results in just calling
+the code and then removing the call from the script.
+
+</BODY>
+</HTML>
+

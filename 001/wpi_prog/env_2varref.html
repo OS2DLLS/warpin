@@ -1,0 +1,119 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Automation Variables List
+    </TITLE>
+</HEAD>
+<BODY>
+This page lists additional environment variables recognized by WarpIN to
+automate the install process for a given package.
+
+<P>These variables are called "automation" because WarpIN will not modify them,
+but only recognize them if they are set when WarpIN is started.
+As a result, if you set any of these variables before starting WarpIN,
+WarpIN will change its behavior during installation.
+
+<P>All these variables will be set in a CID script created on the "Configure" page
+during a regular WarpIN installation. As a result, you can do one regular WarpIN
+installation for an archive, save the CID script from the "Configure" page, and
+then use that CID script for subsequent installations to save time.
+
+<P>The following automation environment variables are currently defined:
+
+<DL><DT><CODE>SET WARPIN_DISPLAYPAGES={YES|NO}</CODE>
+<DD>This determines whether WarpIN displays the installation pages at all.
+<P>If <CODE>YES</CODE> is specified (which is the default), you get the regular installation
+sequence with all the pages specified in the archive's install script (introduction,
+readme, package selection etc., even though you may modify the default values with the
+other variables below).
+<P>If <CODE>NO</CODE> is specified, WarpIN will
+jump directly to the installation process with no further chance for you to
+interfere (except pressing the "Cancel" button).
+<P>Specify <CODE>YES</CODE> first to test your installation variables. If you're
+sure that everything works well, change it to <CODE>NO</CODE>.
+
+<BR><DT><CODE>SET WARPIN_IGNOREDEPENDENCIES={YES|NO}</CODE>
+<DD>Set this to <CODE>YES</CODE> to circumvent WarpIN's package dependency checks
+(that is, checking for required packages as specified with the <CODE>REQUIRES</CODE>
+attribute of the <A HREF="sref_main_PCK.html">PCK</A> element).
+<P>The default is <CODE>NO</CODE>.
+<P>This is only meant as a last resort; normally, you should <I>not</I> disable
+dependency checks.
+
+<BR><DT><CODE>SET WARPIN_SELECTPACKAGE<I>x</I>={INSTALL|DEINSTALL|IGNORE}</CODE>
+<DD>This sets the selection status of the package with the index <CODE><I>x</I></CODE>,
+depending on the argument.
+<P>The default selection status is determined by the archive's author in the
+install script and depending on whether the package is already installed.
+<P>To select a package for installation, use <CODE>INSTALL</CODE>. For de-installation,
+use <CODE>DEINSTALL</CODE>. To leave a package alone (that is, don't install if it's
+not installed and don't de-installed if it's installed), specify <CODE>IGNORE</CODE>.
+<P>WarpIN will terminate with an error message if the selection you specify here will
+violate package dependencies (e.g. if you attempt to de-install a package which is
+required by other packages), unless you also set
+<CODE>WARPIN_IGNOREDEPENDENCIES</CODE> to <CODE>YES</CODE> (above).
+<P>Note that if the archive's author has specified the <CODE>NODESELECT</CODE> attribute
+with a <A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> tag, you can't deselect it with
+this variable either.
+
+<BR><DT><CODE>SET WARPIN_TARGETPATH<I>x</I>=<I>path</I></CODE>
+<DD>This sets the target path for the package with the index <CODE>x</CODE>.
+The default is specified in the archive's install script for package.
+If you set the path for a package which has the <CODE>BASE</CODE> attribute
+set in its <A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> element, the other
+paths are automatically updated.
+
+<BR><DT><CODE>SET WARPIN_UPDATECONFIGSYS={YES|NO}</CODE>
+<DD>This has WarpIN update the CONFIG.SYS file.
+Note that this only has an effect if the packages to be installed contain
+any such information.
+The default is <CODE>YES</CODE>.
+
+<BR><DT><CODE>SET WARPIN_INSTALLWPSCLASSES={YES|NO}</CODE>
+<DD>This has WarpIN install additional WPS classes.
+Note that this only has an effect if the packages to be installed contain
+any such information.
+The default is <CODE>YES</CODE>.
+
+<BR><DT><CODE>SET WARPIN_CREATEWPSOBJECTS={YES|NO}</CODE>
+<DD>This has WarpIN create WPS objects.
+Note that this only has an effect if the packages to be installed contain
+any such information.
+The default is <CODE>YES</CODE>.
+
+<BR><DT><CODE>SET WARPIN_IFSAMEDATE={PROMPT|SKIP|OVERWRITE}</CODE>
+<BR><CODE>SET WARPIN_IFEXISTINGOLDER={PROMPT|SKIP|OVERWRITE}</CODE>
+<BR><CODE>SET WARPIN_IFEXISTINGNEWER={PROMPT|SKIP|OVERWRITE}</CODE>
+<BR><CODE>SET WARPIN_IFLOCKED={PROMPT|SKIP|UNLOCK}</CODE>
+<DD>The first three variables specify WarpIN's behavior if a file exists already,
+especially whether WarpIN will prompt the user for a response in the "File exists" dialog.
+Before WarpIN writes a file to disk, it checks whether that file exists already.
+If so, the last-write dates of the file on disk and the one in the archive are
+compared. Depending on the result, one of the three variables applies.
+<P>
+For each of them, the options have the following meaning:
+<UL><LI><CODE>PROMPT</CODE>: show the "File exists" dialog to have the user select
+an action for this file.
+<LI><CODE>SKIP</CODE>: skip the file, don't prompt.
+<LI><CODE>OVERWRITE</CODE>: overwrite the file, don't prompt.
+</UL>
+<P>The fourth variable specifies what happens if the file to be overwritten is locked
+open.
+<P>The default values are as follows:
+<PRE>SET WARPIN_IFSAMEDATE=OVERWRITE
+SET WARPIN_IFEXISTINGOLDER=OVERWRITE
+SET WARPIN_IFEXISTINGNEWER=PROMPT
+SET WARPIN_IFLOCKED=PROMPT</PRE>
+These defaults can be changed by the user in WarpIN's "Confirmations" dialog. However,
+specifying these environment variables will override the selections in that dialog.
+
+<BR><DT><CODE>SET WARPIN_LOGFILEPATH=<I>path</I></CODE>
+<DD>This overrides the log file setting as specified in the WarpIN "Preferences"
+dialog. <CODE><I>path</I></CODE> must be the fully qualified file name of the
+WarpIN log file (for example, <CODE>C:\OS2\INSTALL\WARPIN.LOG</CODE>). The file
+is created if it doesn't exist. If it exists, new entries are appended to the bottom.
+
+</DL>
+</BODY>
+</HTML>
+

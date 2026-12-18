@@ -1,0 +1,54 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Introducci¢n a REXX
+    </TITLE>
+</HEAD>
+<BODY>
+En una secuencia de instalaci¢n de WarpIN, se llama todo el c¢digo REXX
+<B>antes de que se interprete la secuencia de instalaci¢n</B>. Todas las
+llamadas a REXX de la secuencia se sustituir n por el valor devuelto por cada
+funci¢n que se llame o se eliminar n de la secuencia si no se devuelve ning£n
+valor.
+
+<P>Con el soporte de REXX de WarpIN puede alterar din micamene el contenido de
+una secuencia de instalaci¢n. Si conoce un poco JavaScript: esto puede simular
+la funcionalidad del m‚todo <CODE>document.write()</CODE>, pero tambi‚n se
+puede usar para ejecutar c¢digo REXX arbitrario.
+
+<P>Para utilizar el soporte de REXX de WarpIN, necesita dos cosas en su
+secuencia de instalaci¢n:
+
+<OL><LI><B>Declarar</B> funciones REXX que opcionalmente puedan devolver una
+cadena que tenga sentido en una secuencia de instalaci¢n de WarpIN, e
+
+<P><LI><B>Invocar</B> (llamar) las funciones desde la posici¢n en la que se
+deber¡a insertar la cadena din mica.</OL>
+
+El c¢digo REXX se <B>declara</B> usando la etiqueta
+<A HREF="tags_5REXX.html"><CODE>&lt;REXX&gt;...&lt;/REXX&gt;</CODE></A>
+dentro del bloque
+<A HREF="tags_5HEAD.html"><CODE>&lt;HEAD&gt;...&lt;/HEAD&gt;</CODE></A>.
+Mientras lee el bloque <CODE>HEAD</CODE> de una secuencia de instalaci¢n,
+WarpIN almacena internamente las secciones de c¢digo REXX con el nombre de
+funci¢n dado en el atributo <CODE>NAME</CODE>.
+
+<P>Tras esto, el c¢digo REXX almacenado se puede <B>invocar</B> como parte de
+otras muchas etiquetas en los atributos o en la secci¢n del bloque, o incluso
+ambas, usando la siguiente sintaxis:
+
+<BR><BR><CODE>=("MiC¢digoREXX par metro1 par metro2")</CODE>
+
+<BR><BR>donde ®MiC¢digoREXX¯ es el nombre con el que se declar¢ el c¢digo. El
+(los) par metro(s) se pasa(n) al c¢digo REXX al llamarlo.
+
+<P>Despu‚s se <B>sustituye</B> el bloque <CODE>=(...)</CODE> entero con el
+valor devuelto tras la llamada. Esto significa, en otras palabras, que puede
+pensar en la secci¢n <CODE>=(...)</CODE> como una parte variable de la
+secuencia que s¢lo se rellena justo antes de empezar a interpretar el c¢digo
+de la secuencia. Por supuesto, es posible no devolver ning£n valor (o una
+cadena vac¡a), lo que simplemente da como resultado llamar al c¢digo y eliminar
+la llamada de la secuencia.
+
+</BODY>
+</HTML>

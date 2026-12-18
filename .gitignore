@@ -1,0 +1,44 @@
+# WarpIN-Quellbaum (/data): nur generierte Artefakte ausschliessen.
+# Quelldateien, .cmd-Skripte und mitgelieferte Tool-Binaries bleiben tracked.
+# Achtung: Git kennt keine Inline-Kommentare - Kommentare stehen auf eigener Zeile.
+
+# Metadaten des Ursprungs-Versionierungssystems (Netlabs SVN/CVS)
+# Gehoeren nicht in ein Git-Repository; die echten Quellen liegen daneben.
+.svn/
+CVSROOT/
+CVS/
+
+# Linux-Port: nativer wic-Packer
+/linux/wic-linux
+/bin/
+
+# OS/2-Buildoutput
+*.obj
+*.lib
+*.dll
+*.sym
+*.map
+
+# Erzeugt in */frontend.res/.
+# Die Verzeichnisse frontend.res selbst sind Quelle und duerfen nicht ignoriert werden.
+warpin.res
+
+# Fertig gepackte Archive
+*.wpi
+
+# EXEs
+# Bis auf das mitgelieferte Hilfsprogramm sind alle .exe Build-Ergebnisse
+# (inf2html.exe, wic.exe, warpin.exe, wicpm.exe, stub.exe, ...).
+*.exe
+!tools/setftime.exe
+
+# Editor- und System-Artefakte
+*~
+*.bak
+*.tmp
+*.orig
+*.rej
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db

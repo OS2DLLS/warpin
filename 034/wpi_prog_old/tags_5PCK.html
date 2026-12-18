@@ -1,0 +1,558 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;PCK&gt; ... &lt;/PCK&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+El bloque <CODE>PCK</CODE> describe un <B>paquete</B> en el archivo WarpIN
+actual o en uno externo. S¢lo puede especificarse en el bloque
+<A HREF="tags_5HEAD.html"><CODE>HEAD</CODE></A>. Debe especificarse al menos
+un paquete para hacer que WarpIN haga algo £til.
+
+<P>Consulte el panel
+<A HREF="intro_3scripts.html">®Secuencias de instalaci¢n¯</A> para una visi¢n
+general de d¢nde situar esta etiqueta. Consulte la
+<A HREF="splscr_1simple.html">®Secuencia m¡nima para un solo paquete¯</A>
+para una secuencia de ejemplo con una sola etiqueta <CODE>PCK</CODE>.
+
+<P>El bloque <CODE>&lt;PCK&gt; ... &lt;/PCK&gt;</CODE> tiene la siguiente
+sintaxis:
+
+<PRE>&lt;PCK INDEX=<I>x</I>
+
+PACKAGEID="<I>suministrador</I>\<I>aplicaci¢n</I>\<I>paquete</I>\<I>mayor</I>\<I>menor</I>[\<I>revisi¢n</I>[\<I>correcci¢n</I>]]"
+     TITLE="<I>t¡tulo</I>"
+     [EXTERNAL="[REQUIRED|]<I>archivo</I>"]
+     TARGET="<I>v¡a de acceso</I>"
+     [BASE] [NOBASE] [FIXED] [SELECT] [NODESELECT]
+     [LONGFILENAMES]
+     [REQUIRES=<I>¡ndice</I>]...
+
+[REQUIRES="<I>suministrador</I>\<I>aplicaci¢n</I>\<I>paquete</I>\<I>mayor</I>\<I>menor</I>[\<I>revisi¢n</I>]"]...
+     [CONFIGSYS="<I>directiva</I>[|<I>modificadores</I>...]"]...
+     [REGISTERCLASS="<I>nombre de la clase</I>|<I>v¡a de acceso a la dll</I>"]...
+     [REPLACECLASS="<I>clase original</I>|<I>clase nueva</I>"]...
+     [CREATEOBJECT="[REPLACE] <I>nombre de la clase</I>|<I>t¡tulo</I>|<I>ubicaci¢n</I>[|<I>configuraci¢n</I>]"]...
+     [CREATEOBJECT="[FAIL] <I>nombre de la clase</I>|<I>t¡tulo</I>|<I>ubicaci¢n</I>[|<I>configuraci¢n</I>]"]...
+     [EXECUTE="[<I>contexto</I>|]<I>ejecutable</I>[|] <I>par metros</I>"]...
+     [DEEXECUTE="<I>ejecutable</I>[|] <I>par metros</I>"]...
+     [CLEARPROFILE="<I>archivo INI</I>\<I>aplicaci¢n</I>[\<I>clave</I>]"]...
+     [WRITEPROFILE="<I>archivo INI</I>\<I>aplicaci¢n</I>\<I>clave</I>|<I>cadena</I>"]...
+     [KILLPROCESS="<I>nombre de archivo</I>"]...
+&gt;<I>Descripci¢n del paquete que se muestra al usuario</I>&lt;/PCK&gt;
+</PRE>
+Si necesita usar comillas dobles (") como parte del valor de alg£n atributo,
+debe englobar este valor en comillas simples (') y viceversa.
+
+<P>Debe especificar la descripci¢n del paquete tal como deba mostrarse al
+usuario <B>entre</B> las etiquetas <CODE>&lt;PCK&gt;</CODE> y
+<CODE>&lt;/PCK&gt;</CODE>. Se mostrar  en una etiqueta de texto emergente que
+aparecer  si el usuario coloca el puntero del rat¢n sobre un paquete visible en
+la p gina que lo contiene y lo deja all¡ durante un segundo. Esta descripci¢n
+tambi‚n se almacenar  en la base de datos para estar disponible tambi‚n durante
+la desinstalaci¢n.
+
+<P>Le etiqueta <CODE>&lt;PCK&gt;</CODE> de apertura puede tener los siguientes
+<B>atributos:</B>
+<DL>
+<BR><DT><CODE>INDEX=<I>x</I></CODE>
+<DD>Obligatorio. Especifica el ¡ndice del paquete dentro del archivo actual (es
+decir, un n£mero decimal). Como los paquetes se referencian por n£mero en el
+archivo, WarpIN no podr  encontrar un paquete si su n£mero no se ha
+especificado e interrumpir  la operaci¢n con un mensaje de error.
+
+<P>Debe ser 1 o m s; no se admite un ¡ndice 0. Especifique aqu¡ el mismo n£mero
+de paquete que en el mandato de
+<A HREF="040wicexe.html"><CODE>WIC.EXE</CODE></A> usado al crear el archivo de
+instalaci¢n.
+
+<P>Tenga en cuenta que este ¡ndice s¢lo necesita ser £nico en el archivo al que
+pertenece la secuencia de instalaci¢n. No se almacena en la base de datos
+global y s¢lo se usa mientras WarpIN mantiene abierto el archivo. Para
+identificar el paquete tras la instalaci¢n, WarpIN usar  el atributo
+<CODE>PACKAGEID</CODE> (m s abajo).
+
+<!-- V0.9.14 -->
+<P><B>Note:</B> los ¡ndices de paquete por encima de 30000 est n reservados.
+Consulte <A HREF="wic_2add.html">WIC.EXE -- Modo a¤adir</A> para m s detalles.
+
+<BR><DT><CODE>PACKAGEID="<I>suministrador</I>\<I>aplicaci¢n</I>\<I>paquete</I>\<I>mayor</I>\<I>menor</I>[\<I>revisi¢n</I>[\<I>correcci¢n</I>]]"</CODE>
+
+<DD>Obligatorio. Identifica al paquete en la
+<A HREF="intro_5database.html">base de datos global</A>. A partir de esta
+cadena identificativa, WarpIN determina si el paquete ya est  instalado en el
+sistema y, en ese caso, si el paquete instalado es m s antiguo o nuevo que el
+del archivo de instalaci¢n.
+
+<P>La cadena ID debe consistir exactamente de cinco o seis partes separadas por
+contrabarras (®\¯). Las partes son:
+
+<BR>
+<OL><LI><CODE><I>suministrador</I></CODE>: un nombre de persona o compa¤¡a. Se
+muestra al usuario.
+
+<LI><CODE><I>aplicaci¢n</I></CODE>: el nombre de la aplicaci¢n a la que
+pertenece este paquete. Puesto que en la base de datos global s¢lo se registran
+paquetes y no archivos, esto agrupa las aplicaciones. Se muestra al usuario
+s¢lo en modo base de datos.
+
+<LI><CODE><I>paquete</I></CODE>: ID del paquete. S¢lo se almacena en la base de
+datos global para identificar el paquete y s¢lo se muestra al usuario en modo
+base de datos. En modo de instalaci¢n, el usuario ve en su lugar lo
+especificado en el atributo <CODE>TITLE</CODE> (m s abajo).
+
+<LI><CODE><I>mayor</I></CODE>: el n£mero principal de versi¢n del paquete.
+
+<LI><CODE><I>menor</I></CODE>: el n£mero de versi¢n menor del paquete.
+
+<LI><CODE><I>revisi¢n</I></CODE>: el n£mero de revisi¢n de la versi¢n del
+paquete. Este tercer n£mero es opcional; si no se especifica, se supone 0.
+
+<LI><CODE><I>correcci¢n</I></CODE>: el n£mero de versi¢n de correcci¢n o
+<I>fixlevel</I> del paquete. Este cuarto n£mero tambi‚n es opcional; si no se
+especifica, se supone 0. (Necesita que se est‚ ejecutando WarpIN v0.9.20.)
+</OL>
+
+<BR><B>Ejemplo:</B>
+<BR>
+<CODE>PACKAGEID="SuperSoft\Super Procesador de textos\DicOrt\1\0"</CODE>
+
+<P><B>Notas:</B>
+<BR><OL><LI>Los ID de paquete de WarpIN distinguen may£sculas y min£sculas.
+<CODE>SUPERSOFT</CODE> no es lo mismo que <CODE>SuperSoft</CODE>.
+
+<LI>Si utiliza caracteres con un c¢digo ASCII superior a 127 (tales como
+vocales acentuadas), deber¡a establecer tambi‚n el atributo CODEPAGE de la
+<A HREF="tags_5WARPIN.html">etiqueta <CODE>WARPIN</CODE></A> para asegurarse de
+que tales cadenas funcionen en todos los sistemas con todas las p ginas de
+c¢digos. Si no, las comparaciones de cadenas de WarpIN pueden fallar m s tarde.
+<LI>Se pueden usar espacios en cada parte de la cadena ID.
+</OL>
+
+<BR><DT><CODE>TITLE="<I>t¡tulo</I>"</CODE>
+
+<DD>Obligatorio. Especifica qu‚ se mostar  en la p gina Contenedor de WarpIN.
+Puede aunque no tiene que ser lo mismo que la subcadena ®<I>paquete</I>¯ del
+atributo <CODE>PACKAGEID</CODE>.
+
+<P>Tambi‚n se almacena en la base de datos global y se vuelve a mostrar durante
+la desinstalaci¢n. Sin embargo, es puramente informativo y no se usa para
+identificar el paquete. En el <B>ejemplo</B> de m s arriba probablemente se
+especificar¡a <CODE>TITLE="Diccionario ortogr fico"</CODE>.
+
+<BR><DT><CODE>EXTERNAL="[REQUIRED|]<I>archivo</I>"</CODE>
+
+<DD>Opcional. Marca un paquete como ®externo¯, lo que significa que no est 
+contenido en el mismo archivo que la secuencia de instalaci¢n, sino en el
+especificado como <CODE><I>archivo</I></CODE> en su lugar.
+
+<P>WarpIN s¢lo busca archivos de instalaci¢n en un directorio, el que contiene
+el archivo de instalaci¢n de origen (con el se inici¢ WarpIN y cuya secuencia
+de instalaci¢n se est  usando).
+
+<P>Si no se encuentra en ese directorio el <CODE><I>archivo</I></CODE>
+especificado, el paquete se ignora en silencio (no se muestra en la p gina
+contenedora y no se instala). Esto es £til para permitir instalar diversos
+paquetes NLS (National Language Support) de soporte de idiomas para una
+aplicaci¢n sin que el usuario tenga que descargarlos todos.
+
+<P>Por contra, si tambi‚n se especifica <CODE>REQUIRED</CODE>, WarpIN no
+proceder  si no encuentra el paquete.
+
+<P>La secuencia del <CODE><I>archivo</I></CODE> externo no se procesa; WarpIN
+simplemente comprobar  si el <CODE><I>archivo</I></CODE> contiene un paquete
+con el ¡ndice especificado en <I>esta</I> etiqueta <CODE>PCK</CODE>. Se puede
+usar el mismo <CODE><I>archivo</I></CODE> externo para varios paquetes (por
+supuesto, con distintos ¡ndices).
+
+<P>En otras palabras, si utiliza paquetes externos, los ¡ndices de los paquetes
+deben ser £nicos entre todos los archivos.
+
+<BR><DT><CODE>TARGET="<I>v¡a de acceso</I>"</CODE>
+
+<DD>Obligatorio. Especifica la v¡a de acceso completa (p.e.
+®<CODE>C:\PRUEBA</CODE>¯) que WarpIN propondr  inicialmente al usuario como
+directorio de instalaci¢n para el paquete. Normalmente el usuario podr  cambiar
+esta v¡a de acceso, a no ser que tambi‚n se especifique el atributo
+<CODE>FIXED</CODE> (m s abajo).
+
+<P>Este atributo admite <A HREF="tags_5PCK3macros.html">resoluci¢n de
+macros</A>.
+
+<P><B>Nota:</B> para ahorrar al usuario tener que cambiar la v¡a de instalaci¢n
+para cada paquete que se installe, WarpIN admite dos variables de entorno
+predefinidas llamadas <CODE>WARPIN_DEFAULTAPPSPATH</CODE> y
+<CODE>WARPIN_DEFAULTTOOLSPATH</CODE>. Se recomienda encarecidamente a los
+creadores de archivos de instalaci¢n el uso de estas dos variables en el
+atributo <CODE>TARGET</CODE>. Consulte <A HREF="env_2script.html">®Variables de
+una secuencia de instalaci¢n¯</A> para m s detalles.
+
+<P><B>Ejemplo:</B>
+
+<PRE>TARGET="$(WARPIN_DEFAULTAPPSPATH)\SuperWord"
+TARGET="$(WARPIN_DEFAULTTOOLSPATH)\SuperUtilidad"
+TARGET="?:\OS2\DLL"
+TARGET="$(MMBASE)\DLL"</PRE>
+
+<BR><DT><CODE>BASE</CODE>
+
+<DD>Opcional. Especificando esta palabra clave, se considera que las v¡as de
+instalaci¢n de los otros paquetes dependen de la de este paquete. Es decir, si
+el usuario cambia la v¡a de instalaci¢n de este paquete en la p gina
+contenedora de WarpIN, ‚ste recorre las de los dem s paquetes y las actualiza
+autom ticamente si encuentra en ellas la v¡a de acceso base anterior.
+
+<P>Ejemplo:
+
+<PRE>&lt;PCK INDEX=1 ... TARGET="C:\Prueba" BASE&gt;Paquete 1&lt;/PCK&gt;
+&lt;PCK INDEX=2 ... TARGET="C:\Prueba\SUBDIRECTORIO"&gt;Paquete 2&lt;/PCK&gt;
+&lt;PCK INDEX=3 ... TARGET="D:\OTRO"&gt;Paquete 3&lt;/PCK&gt;</PRE>
+
+Si el usuario cambia la v¡a de acceso del paquete base (¡ndice 1) a
+<CODE>"D:\PRUEBA2"</CODE>, la v¡a de acceso del paquete 2 cambiar 
+autom ticamente a
+<CODE>"D:\PRUEBA2\SUBDIRECTORIO"</CODE>. Sin embargo, la del paquete 3 no
+cambiar , puesto que no contiene la cadena ®<CODE>C:\PRUEBA</CODE>¯.
+
+<BR><DT><CODE>NOBASE</CODE>
+
+<DD>Opcional. Especificando <CODE>NOBASE</CODE>, la v¡a de instalaci¢n del
+paquete es inmune a cualesquiera posibles cambios resultantes de que cualquier
+otro paquete tenga establecido <CODE>BASE</CODE>.
+
+<BR><DT><CODE>FIXED</CODE>
+
+<DD>Opcional. Especificando esta palabra clave, el usuario no podr  cambiar la
+v¡a de destino de este paquete especificada en el atributo <CODE>TARGET</CODE>.
+Resulta £til para archivos que deben situarse en los directorios de sistema de
+OS/2.
+
+<BR><DT><CODE>SELECT</CODE>
+
+<DD>Opcional. Especificando esta palabra clave, por omisi¢n se selecciona el
+paquete para instalarlo. Si no, no se seleccionar .
+
+<BR><DT><CODE>NODESELECT</CODE>
+
+<DD>Opcional. Especificando esta palabra clave, el paquete no se puede
+deseleccionar. Siempre se seleccionar  para instalarlo. étil para paquetes
+®base¯ de los que dependen otros paquetes.
+
+<P>No almacena dependencias en la base de datos. Para dependencias m s
+complicadas, se deber¡a usar el atributo <CODE>REQUIRES</CODE> (m s abajo).
+
+<BR><DT><CODE>LONGFILENAMES</CODE>
+
+<DD>Opcional. Especificando esta palabra clave, el paquete s¢lo se puede
+instalar en una unidad que admita nombres largos (p.e. HPFS o JFS). Deber¡a
+especificar este atributo si su paquete contiene archivos que contravengan la
+convenci¢n de nombres 8.3 para FAT. Esta opci¢n es nueva con la v0.9.17 y se
+ignorar  en silencio con versiones anteriores de WarpIN.
+
+<BR><DT><CODE>REQUIRES="<I>suministrador</I>\<I>aplicaci¢n</I>\<I>paquete</I>\<I>mayor</I>\<I>menor</I>[\<I>revisi¢n</I>]"</CODE>
+
+<BR><CODE>REQUIRES=<I>¡ndice</I></CODE>
+
+<DD>Opcional. Permite especificar que cierto paquete debe estar ya instalado
+para que el actual funcione.
+
+<P>Especificando una cadena entrecomillada, funciona justo como el atributo
+<CODE>PACKAGEID</CODE>.
+Es £til si un paquete de su producto complementa alg£n otro programa que
+tambi‚n se distribuya en formato WarpIN. Es necesario conocer la cadena ID de
+ese paquete.
+
+<P>Especificando s¢lo un n£mero decimal (sin comillas), se refiere al paquete
+dentro del archivo de instalaci¢n actual que tenga el ¡ndice
+<CODE><I>¡ndice</I></CODE>, que debe existir. Internamente, se almacenar  el
+<CODE>PACKAGEID</CODE> de ese paquete como requisito, de modo que esto no es
+m s que un atajo para que no haya que escribir siempre todos esos IDs de
+paquete. Por supuesto, tambi‚n es posible especificar en su lugar la cadena ID
+de otro paquete del archivo. Por oposici¢n al atributo <CODE>NODESELECT</CODE>,
+no almacena ninguna dependencia en la base de datos.
+
+<P>Note que en este contexto, la subcadena de versi¢n
+(<CODE>®<I>mayor</I>\<I>menor</I>[\<I>revisi¢n</I>]¯</CODE>) se entiende como
+la <I>m¡nima</I> versi¢n del paquete necesaria para que funcione el suyo.
+WarpIN aceptar  cualquier versi¢n superior instalada. Adem s, WarpIN tambi‚n
+aceptar  cualquier versi¢n superior instalada de ese paquete si se especific¢
+el n£mero <I>¡ndice</I>.
+
+<P>Al especificarse un ID de paquete, WarpIN consultar  la <A
+HREF="intro_5database.html">base de datos global</A> del sistema del usuario
+buscando el paquete especificado. Si ese paquete no se encuentra instalado o es
+demasiado antiguo, WarpIN mostrar  un mensaje de advertencia.
+
+<P>Se puede especificar este atributo m s de una vez por paquete.
+
+<BR><DT><CODE>CONFIGSYS="<I>directiva</I>[|<I>modificadores</I>]..."</CODE>
+
+<DD>Opcional. Le permite actualizar el archivo CONFIG.SYS, dependiendo de la
+<CODE>®<I>directiva</I>¯</CODE> y los <CODE>®<I>modificadores</I>¯</CODE>
+opcionales.
+
+<P>Si se ha especificado para cualquier paquete que se seleccione para
+instalar, WarpIN mostrar  una casilla correspondiente en la p gina
+®Configuraci¢n del sistema¯ (consulte la etiqueta
+<A HREF="tags_5PAGE.html">PAGE</A> para m s informaci¢n).
+
+<P>Admite
+<A HREF="tags_5PCK3macros.html">resoluci¢n de macros.</A>
+
+<P>Consulte <A HREF="tags_5PCK5config.html">®El atributo CONFIGSYS¯</A> para
+m s detalles sobre este (bastante complejo, pero flexible) atributo.
+
+<P>Se puede especificar este atributo m s de una vez por paquete.
+
+<BR><DT><CODE>REGISTERCLASS="<I>nombre de la
+clase</I>|<I>v¡a de acceso de la dll</I>"</CODE>
+
+<DD>Opcional. Registra en el WPS la clase SOM <CODE><I>nombre de la
+clase</I></CODE>, que debe residir en la herramienta de enlace din mico (DLL)
+designada mediante <CODE><I>v¡a de acceso de la dll</I></CODE>.
+
+<P>Puede haber varios de estos atributos por paquete, todos los cuales se
+procesan en el orden especificado en la secuencia de instalaci¢n.
+
+<P>Si se ha especificado para cualquier paquete que se seleccione para
+instalar, WarpIN mostrar  una casilla correspondiente en la p gina
+®Configuraci¢n del sistema¯ (consulte la etiqueta
+<A HREF="tags_5PAGE.html">PAGE</A> para m s informaci¢n).
+
+<P>Tenga en cuenta que en los nombres de clase del WPS se distinguen may£sculas
+y min£sculas. Adem s, utilizar esta etiqueta necesita que el WPS est‚ en
+ejecuci¢n mientras WarpIN procesa el archivo de instalaci¢n, o el registro de
+clases fallar .
+
+<P><CODE>®<I>V¡a de acceso de la dll</I>¯</CODE> debe ser el nombre de archivo
+completo de la DLL que contiene la clase. Sin embargo, si la DLL reside en la
+v¡a <CODE>LIBPATH</CODE> del sistema, la v¡a de acceso no es necesaria. No
+obstante, no se recomienda situar DLLs del WPS en la v¡a <CODE>LIBPATH</CODE>,
+ya que esto dificulta la desinstalaci¢n.
+
+<P>La subcadena <CODE>®<I>v¡a de acceso de la dll</I>¯</CODE> admite
+<A HREF="tags_5PCK3macros.html">resoluci¢n de macros</A>.
+
+<P><B>Ejemplo:</B> <CODE>&lt;PCK INDEX=2 ... REGISTERCLASS="XFolder|$(1)\bin\xfldr.dll"&gt;</CODE>
+
+<BR><DT><CODE>REPLACECLASS="<I>clase original</I>|<I>clase nueva</I>"</CODE>
+
+<DD>Opcional. Sustituye la clase del WPS <CODE>®<I>clase original</I>¯</CODE>
+por <CODE>®<I>clase nueva</I>¯</CODE>. <CODE>®<I>Clase original</I>¯</CODE>
+debe haberse registrado antes utilizando el atributo <CODE>REGISTERCLASS</CODE>
+antes de sustituirla.
+
+<P>Tenga en cuenta que en los nombres de clase del WPS se distinguen may£sculas
+y min£sculas. Adem s, utilizar esta etiqueta necesita que el WPS est‚ en
+ejecuci¢n mientras WarpIN procesa el archivo de instalaci¢n, o sustituir clases
+fallar .
+
+<P>Puede haber varios de estos atributos por paquete, todos los cuales se
+procesan en el orden especificado en la secuencia de instalaci¢n.
+WarpIN procesa todos los atributos <CODE>REGISTERCLASS</CODE> antes que los
+atributos <CODE>REPLACECLASS</CODE>.
+
+<BR><DT><CODE>CREATEOBJECT="[REPLACE] <I>nombre de la clase</I>|<I>t¡tulo</I>|<I>ubicaci¢n</I>[|<I>configuraci¢n</I>]"</CODE>
+<BR><CODE>CREATEOBJECT="[FAIL] <I>nombre de la clase</I>|<I>t¡tulo</I>|<I>ubicaci¢n</I>[|<I>configuraci¢n</I>]"</CODE>
+
+<DD>Opcional. Crea un objeto del WPS. Es similar a la funci¢n REXX
+SysCreateObject.
+Las diferentes subcadenas deben separarse mediante caracteres <CODE>®|¯</CODE>.
+
+<P>Tenga en cuenta que en los nombres de clase del WPS se distinguen may£sculas
+y min£sculas. Adem s, utilizar esta etiqueta necesita que el WPS est‚ en
+ejecuci¢n mientras WarpIN procesa el archivo de instalaci¢n, o crear objetos
+fallar .
+
+<P>Puede haber varios de estos atributos por paquete, todos los cuales se
+procesan en el orden especificado en la secuencia de instalaci¢n, as¡ que se
+deber¡a crear las carpetas antes que los objetos que contengan, por ejemplo.
+
+<P>Par metros:
+
+<DL>
+<DT><CODE>REPLACE</CODE>
+
+<DD>Opcional. Igual que el par metro ®R¯ para SysCreateObject. Note que ‚ste
+se debe especificar <I>en primer lugar</I>.
+
+<DT><CODE>FAIL</CODE>
+
+<DD>Opcional. Igual que el par metro ®F¯ para SysCreateObject. Note que ‚ste
+se debe especificar <I>en primer lugar</I>.
+
+<DT><CODE><I>nombre de la clase</I></CODE>
+
+<DD>El nombre de la clase del WPS del nuevo objeto.
+WarpIN procesa todos los atributos <CODE>REGISTERCLASS</CODE> antes que los
+atributos <CODE>CREATEOBJECT</CODE>.
+
+<DT><CODE><I>t¡tulo</I></CODE>
+
+<DD>El t¡tulo del nuevo objeto. No lo entrecomille, y no utilice comas.
+
+<DT><CODE><I>ubicaci¢n</I></CODE>
+
+<DD>D¢nde deber¡a crearse el objeto. Puede ser bien un ID de objeto (p.e.
+®&lt;WP_DESKTOP&gt;¯ o una v¡a de acceso completa.
+
+<P>La subcadena <CODE>®<I>ubicaci¢n</I>¯</CODE> admite
+<A HREF="tags_5PCK3macros.html">resoluci¢n de macros</A>.
+
+<DT><CODE><I>configuraci¢n</I></CODE>
+
+<DD>Cadenas de configuraci¢n opcionales espec¡ficas de la clase. Todo tras la
+£ltima coma se considera parte de la cadena de configuraci¢n as¡ que se pueden
+usar m s aqu¡.
+
+<P>La subcadena <CODE>®<I>configuraci¢n</I>¯</CODE> admite
+<A HREF="tags_5PCK3macros.html">resoluci¢n de macros</A>.
+
+<P><B>Nota:</B> incluso aunque la subcadena <I>configuraci¢n</I> sea opcional,
+se recomienda encarecidamente utilizar una cadena de configuraci¢n con el ID de
+objeto (como <CODE>®OBJECTID=&lt;APP_OBJECT&gt;¯</CODE>); de otro modo WarpIN
+no podr  borrar los objetos del WPS durante la desinstalaci¢n.
+
+<P>Termine siempre la cadena de configuraci¢n con punto y coma ya que algunas
+versiones antiguas de OS/2 (sin fixpaks) pueden no interpretarla correctamente
+si no. Adem s la subcadena de configuraci¢n <CODE>OBJECTID=</CODE> siempre
+deber¡a ser la £ltima por la misma raz¢n.
+</DL>
+
+<P><B>Ejemplo:</B> esto crear  una carpeta ®SuperWord¯ en el Escritorio y un
+objeto de programa para el ejecutable ®suprword.exe¯ en esa nueva carpeta,
+utilizando la v¡a de destino especificada en este paquete.
+
+<PRE>&lt;PCK INDEX=1 ...
+    CREATEOBJECT="WPFolder|Instalaci¢n de SuperWord|&lt;WP_DESKTOP&gt;|OBJECTID=&lt;SUPERWORDFOLDER&gt;;"
+    CREATEOBJECT="WPProgram|SuperWord|&lt;SUPERWORDFOLDER&gt;|EXENAME=$(1)\bin\suprword.exe;OBJECTID=&lt;SUPERWORD&gt;;"
+&gt;
+</PRE>
+
+<BR><DT><CODE>EXECUTE="[<I>contexto</I>|]<I>ejecutable</I>[|] <I>par metros</I>"</CODE>
+
+<DD>Opcional. Ejecuta un programa despu‚s de instalar el paquete. Podr¡a ser
+£til si se necesita realizar configuraci¢n adicional no cubierta por las
+funciones de WarpIN directamente.
+
+<P><CODE><I>Ejecutable</I></CODE> se iniciar  en una sesi¢n separada mediante
+<CODE>"CMD.EXE /C <I>ejecutable</I> <I>par metros</I>"</CODE> de modo que
+tambi‚n se puede iniciar un programa REXX. Este atributo se procesa despu‚s de
+desempaquetar todos los archivos, as¡ que aqu¡ se puede especificar un programa
+que sea parte del paquete. Tanto <CODE><I>ejecutable</I></CODE> como
+<CODE><I>par metros</I></CODE> admiten
+<A HREF="tags_5PCK3macros.html">resoluci¢n de macros</A>.<BR>
+Si <CODE><I>ejecutable</I></CODE> contiene alg£n espacio, <B>debe</B> separarse
+de <CODE><I>par metros</I></CODE> mediante un car cter <CODE>|</CODE> que es
+opcional si no.
+
+<P><CODE><I>Contexto</I></CODE> es un par metro opcional que especifica lo que
+hace el programa. Si se especifica, debe situarse antes de
+<CODE><I>ejecutable</I></CODE> y terminarse con un car cter <CODE>|</CODE>.
+<CODE><I>Contexto</I></CODE> puede ser uno o m s de los siguientes:
+<BR><UL>
+
+<LI><CODE>CONFIGSYS</CODE>: el programa modifica el archivo CONFIG.SYS.
+
+<LI><CODE>REGISTERCLASS</CODE>: el programa modifica la lista de clases del
+WPS (registrando y/o sustituyendo clases).
+
+<LI><CODE>CREATEOBJECT</CODE>: el programa crea objetos del WPS.
+<BR></UL>
+
+De acuerdo con los indicadores de <CODE><I>contexto</I></CODE>, se
+establecer n las casillas respectivas en la p gina ®Configurar¯. Si el usuario
+desmarca las casillas correspondientes, el programa no se llama. Si no se
+especifica <CODE><I>contexto</I></CODE>, siempre se llama al programa.
+
+<P>Se puede especificar este atributo m s de una vez por paquete.
+
+<BR><DT><CODE>DEEXECUTE="<I>ejecutable</I>[|] <I>par metros</I>"</CODE>
+
+<DD>Opcional. Ejecuta un programa despu‚s de desinstalar el paquete. Los
+detalles son los mismos que para <CODE>EXECUTE</CODE>.
+
+<BR><DT><CODE>CLEARPROFILE="<I>archivo INI</I>\<I>aplicaci¢n</I>[\<I>clave</I>]"</CODE>
+
+<DD>Opcional. Aqu¡ puede especificar el perfil de datos (archivo INI) en el que
+WarpIN deber¡a hacer limpieza al desinstalar este paquete. Note que este
+atributo es s¢lo para la desinstalaci¢n. Si desea escribir una cadena de
+datos a un archivo INI, utilice el atributo <CODE>WRITEPROFILE</CODE> (m s
+abajo).
+
+<P>Recomendamos encarecidamente especificar este atributo si su aplicaci¢n
+almacena datos adicionales en los perfiles del sistema.
+
+<P>Se puede especificar este atributo m s de una vez por paquete.
+
+<P><CODE>®<I>Archivo INI</I>¯</CODE> especifica en qu‚ archivo INI realizar
+limpieza al desinstalar. Puede ser ®<CODE>USER</CODE>¯ o ®<CODE>SYSTEM</CODE>¯
+para los perfiles de usuario o sistema (normalmente <CODE>OS2.INI</CODE> y
+<CODE>OS2SYS.INI</CODE>) o una v¡a de acceso completa a un archivo INI
+expl¡cito.
+
+<P>La subcadena <CODE><I>archivo INI</I></CODE> admite
+<A HREF="tags_5PCK3macros.html">resoluci¢n de macros</A>.
+
+<P><CODE>®<I>Aplicaci¢n</I>¯</CODE> especifica en qu‚ aplicaci¢n del perfil de
+datos realizar la limpieza.
+
+<P><CODE>®<I>Clave</I>¯</CODE> especifica la clave que eliminar de
+<CODE>®<I>aplicaci¢n</I>¯</CODE> en el <CODE>®<I>archivo INI</I>¯</CODE>. Si no
+se especifica, se elimina la aplicaci¢n al completo.
+
+<BR><DT><CODE>WRITEPROFILE="<I>archivo INI</I>\<I>aplicaci¢n</I>\<I>clave</I>|<I>cadena</I>"</CODE>
+
+<DD>Opcional. Aqu¡ puede especificar una cadena que deber¡a escribirse en el
+archivo INI especificado. <CODE>®<I>Archivo INI</I>¯</CODE>,
+<CODE>®<I>aplicaci¢n</I>¯</CODE> y <CODE>®<I>clave</I>¯</CODE> especifican la
+ubicaci¢n en la que almacenar la cadena de datos (como en el atributo
+<CODE>CLEARPROFILE</CODE> m s arriba), mientras que
+<CODE>®<I>cadena</I>¯</CODE> son los datos que se almacenar n. Al contrario que
+con <CODE>CLEARPROFILE</CODE>, aqu¡ deben especificarse todas las partes.
+
+<P>Se puede especificar este atributo m s de una vez por paquete.
+
+<P>Las subcadenas <CODE><I>archivo INI</I></CODE> y <CODE><I>cadena</I></CODE>
+admiten <A HREF="tags_5PCK3macros.html">resoluci¢n de macros</A>.
+
+<P>WarpIN s¢lo admite escribir cadenas de texto en los archivos INI. Si
+necesita datos binarios, su aplicaci¢n debe hacer esto por s¡ misma, o
+especifique un programa usando el atributo <CODE>EXECUTE</CODE>, que hace esto
+durante la instalaci¢n.
+
+<P>Los datos especificados aqu¡ se eliminar n en la desinstalaci¢n.
+
+<BR><DT><CODE>KILLPROCESS="<I>nombre de archivo</I>"</CODE>
+
+<DD>Opcional. Especifica un proceso que debe cerrarse (usando DosKillProcess)
+durante la instalaci¢n o desinstalaci¢n antes de poder sobreescribir o borrar
+archivos.
+
+<P>Se puede especificar este atributo m s de una vez por paquete.
+
+<P>Se recomienda encarecidamente usar esto para aplicaciones que tengan un
+proceso en segundo plano que bloquee archivos, especialmente si ese proceso
+instala un anclaje PM al sistema (usando WinSetHook, a la NPS WPS). Incluso
+aunque WarpIN es capaz de sustituir archivos que est n en uso actualmente
+(usando la API DosReplaceModule), este m‚todo no debe usarse con tales procesos
+y DLLs, ya que la DLL anclada se incorpora a cada uno de los procesos PM del
+sistema, y desbloquear este tipo de DLL nunca la descarga hasta que el sistema
+se reinicie, o podr¡a incluso colgarlo.
+
+<P>Tambi‚n puede usar este atributo con cualquier otra aplicaci¢n para
+asegurarse de que no est  en ejecuci¢n. Sin embargo, esto invoca DosKillProcess
+sobre el proceso, que no es la forma m s sutil de cerrar una aplicaci¢n, ya que
+‚sta no tiene oportunidad de guardar sus datos.
+
+<P>De modo que haga que el proceso que instale el anclaje se cierre usando este
+atributo. WarpIN determina autom ticamente si es necesario.
+
+<P><B>Ejemplo:</B> <CODE>KILLPROCESS="npswps.exe"</CODE> cerrar  NPS WPS (si
+se est  ejecutando) antes de sobreescribir o borrar los archivos del paquete
+actual.
+</DL>
+<BR>
+</BODY>
+</HTML>

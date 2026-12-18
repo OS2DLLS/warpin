@@ -1,0 +1,119 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Sample Script with REXX
+    </TITLE>
+</HEAD>
+<BODY>
+The following is taken from the PmAs installation script:
+
+<PRE>
+&lt;WARPIN VERSION=0.9&gt;
+&lt;HEAD&gt;
+
+&lt;!--
+  REXX macros
+  ===========
+--&gt;
+
+&lt;REXX NAME="GetPmasPath"&gt;
+  rc=rxFuncAdd('SysLoadFuncs','REXXUTIL','SysLoadFuncs')
+  rc=SysLoadFuncs()
+  pmaspath=WirexxGetEnv('PMAS_INI')
+  if ''=pmaspath then do
+    irc=SysIni('BOTH','FolderWorkareaRunningObjects','ALL:','Objects')
+    BootDrive=left(Objects.1,1)
+    return BootDrive||':\PmAs'
+  end
+  else do
+    cfgpos=lastpos('\CFG',pmaspath)
+    if 0<>cfgpos then
+      pmaspath=left(pmaspath,cfgpos-1)
+    return pmaspath
+  end
+&lt;/REXX&gt;
+
+&lt;REXX NAME=CheckFileExists&gt;
+  rc=rxFuncAdd('SysLoadFuncs','REXXUTIL','SysLoadFuncs')
+  rc=SysLoadFuncs()
+  parse arg fname .
+  archivepath=WirexxGetEnv('WI_ARCHIVE_PATH');
+  fpath=archivepath||fname
+  rc=sysfiletree(fpath,'flist','FT')
+  fmax=flist.0
+  if 0=fmax then
+    rc=WirexxShowMessage('Fehlendes Archiv',,
+         'The required archive '||fname||' could not be found!');
+  return fname
+&lt;/REXX&gt;
+
+&lt;!--
+  Main archive
+  ============
+--&gt;
+
+&lt;PCK INDEX=1
+     PACKAGEID="...."
+     TITLE="...."
+     REQUIRES=2
+     TARGET="=("GetPmasPath")"
+     BASE
+     SELECT
+&gt;...&lt;/PCK&gt;
+
+&lt;!--
+  Basic data
+  ==========
+--&gt;
+
+&lt;PCK INDEX=2
+     PACKAGEID="..."
+     EXTERNAL="=("CheckFileExists PaDat111.WPI")"
+     TITLE="..."
+     REQUIRES=1
+     TARGET="=("GetPmasPath")"
+     BASE
+     SELECT
+&gt;...&lt;/PCK&gt;
+
+>...
+</PRE>
+
+<P><B>Some remarks:</B>
+<DL>
+<DT>The REXX function <B>GetPmasPath</B>
+<DD>There are already earlier versions of PmAs which were not yet
+installed using WarpIN, so they are not yet in the WarpIN database.
+The location of such an old installation can be found using the
+environment variable PMAS_PATH, but WarpIN could not make use of
+this information without the REXX extension. GetPmasPath looks for
+any existing definition of PMAS_PATH and returns its contents. If
+such a variable is not found, it returns a \PmAs directory on the
+boot drive as the default installation location. The function is
+called just before the two PCK tags are evaluated, creating the
+correct TARGET attribute.
+<DT>The REXX function <B>CheckFileExists</B>
+<DD>The second PCK tag refers to a package in an external archive
+(EXTERNAL attribute) with the attribute REQUIRED. If the external
+archive is not found, WarpIN would issue a very cryptic error
+message which would never give the user an idea what the real
+problem is. For this reason the filename is first passed to the
+CheckFileExists function which issues a more meaningful error message.
+<DT>Calling <B>Wirexx*</B> functions
+<DD>Both REXX functions make use of REXX functions which are built into
+and exported by WarpIN. These can be recognized by the "Wirexx" prefix.
+See <A HREF="rexx_3functions.html">"Exported REXX functions"</A> for details.
+<DT>The <B>WI_ARCHIVE_PATH</B> environment variable
+<DD>The CheckFileExists REXX function makes use of the WI_ARCHIVE_PATH
+environment variable: This variable is set temporarily by WarpIN
+before any REXX code is performed and contains the path where the
+first archive file (*.WPI) was found, in order to search for any
+EXTERNAL archives in the same path. (Remark: The value of this variable
+can only be accessed using the WirexxGetEnv() function, not by other
+ways to read environment variables from REXX, because it is only stored
+temporarily within the WarpIN runtime!)
+</DL>
+
+</BODY>
+</HTML>
+

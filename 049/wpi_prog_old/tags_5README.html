@@ -1,0 +1,87 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;README&gt; ... &lt;/README&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+The <CODE>README</CODE> block specifies the additional text to be displayed
+in a special <B>text view control</B> on a page which has the <CODE>TYPE=README</CODE>
+attribute. This tag can only appear within a
+<A HREF="tags_5PAGE.html"><CODE>PAGE</CODE></A> block. If a page does not have
+the <CODE>TYPE=README</CODE> attribute, this block is ignored.
+
+<P><B>In between</B> the <CODE>&lt;README&gt;</CODE> and <CODE>&lt;/README&gt;</CODE> tags,
+you must either
+
+<UL><LI>specify the text as it should be displayed in the multi-line entry field
+if <CODE>EXTRACTFROMPCK</CODE> is not specified, or
+
+<P><LI>specify the relative path name in the package <CODE><I>i</I></CODE>, if
+<CODE>EXTRACTFROMPCK</CODE> is given.
+
+</UL>The opening <CODE>&lt;README&gt;</CODE> tag can have the following <B>attributes:</B>
+
+<DL>
+<BR><DT><CODE>EXTRACTFROMPCK="<I>i</I>"</CODE>
+<DD>Optional. If this is specified, the text to be displayed is extracted from the
+package with the index <CODE><I>i</I></CODE>, and the text between the
+<CODE>README</CODE> and <CODE>&lt;/README&gt;</CODE> tags specify the relative path name of the file in
+the package <CODE><I>i</I></CODE> which holds the text to be displayed. This better
+really be a text file. This is useful if you don't want to re-insert a readme text
+into the script with every release.
+
+<P>Example:
+
+<P><CODE>&lt;README EXTRACTFROMPCK="1"&gt;help\readme.txt&lt;/README&gt;</CODE>
+
+<P>This feature is new with WarpIN V0.9.9. If you use this feature, make sure you
+specify V0.9.9 as a minimum requirement in the
+<A HREF="tags_5WARPIN.html"><CODE>WARPIN</CODE> tag</A>.
+
+<P>If this is not specified, the contents of the <CODE>README</CODE> block specify
+the text to be displayed directly.
+
+<BR><DT><CODE>CODEPAGE=<I>Codepage</I></CODE>
+<DD>Optional. Dies gibt die Codepage an, in der die Readme-Datei geschrieben ist.
+Wenn nicht angegeben, wird angenommen, da· sie mit der des Skripts Åbereinstimmt.
+
+<BR><DT><CODE>FORMAT={PLAIN|FLOW|HTML}</CODE>
+<DD>Optional. This determines how the readme text should be formatted. The supported
+formats are:
+<UL><BR><LI><CODE>PLAIN</CODE>: the text is displayed "as is". No formatting,
+not even word-wrapping, is done. This means that your text must have proper line breaks
+every, say, 50-60 characters per line, or it will be hard to read in the
+README window. This is the default.
+
+<P><LI><CODE>FLOW</CODE>: single line breaks are removed and word-wrapping is enabled.
+Since you can never be sure where WarpIN's text view control will perform word wrapping,
+you can specify this style to have WarpIN remove all single line breaks
+so that paragraphs appear as flowing text. If there are
+double line breaks in the text (i.e. an empty line exists between two lines), WarpIN
+will consider this a paragraph and insert a line break into the MLE as well.
+
+<P><LI><CODE>HTML</CODE>: the text is considered HTML code and formatted
+accordingly. WarpIN can translate a limited subset of HTML tags, which are:
+
+<UL><LI><CODE>&lt;P&gt;</CODE> starts a new paragraph. Required for inserting line breaks.
+<LI><CODE>&lt;BR&gt;</CODE> starts a new line within the same paragraph.
+<LI><CODE>&lt;PRE&gt; ... &lt;/PRE&gt;</CODE> holds a block of pre-formatted text with
+a monospaced font,
+where line breaks are preserved.
+<LI><CODE>&lt;UL&gt; ... &lt;LI&gt; ... &lt;/UL&gt;</CODE> describes an unordered list.
+<LI><CODE>&lt;OL&gt; ... &lt;LI&gt; ... &lt;/OL&gt;</CODE> describes an ordered list.
+<LI><CODE>&lt;DL&gt; ... &lt;DD&gt; ... &lt;DT&gt; &lt;/DL&gt;</CODE>
+describes a definition list.
+<LI><CODE>&lt;B&gt; ... &lt;/B&gt;</CODE> prints <B>bold</B> text.
+<LI><CODE>&lt;I&gt; ... &lt;/I&gt;</CODE> prints text in <I>italics</I>.
+<LI><CODE>&lt;U&gt; ... &lt;/U&gt;</CODE> <U>underlines</U> text.
+<LI><CODE>&lt;CODE&gt; ... &lt;/CODE&gt;</CODE> prints text in a <CODE>monospaced</CODE>
+font.
+<LI><CODE>&lt;A&gt; ... &lt;/A&gt;</CODE> defines an anchor (link).
+</UL>
+</DL>
+<BR>
+</BODY>
+</HTML>
+

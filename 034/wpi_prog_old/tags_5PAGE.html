@@ -1,0 +1,122 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;PAGE&gt; ... &lt;/PAGE&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+Cada uno de los distintos bloques <CODE>PAGE</CODE> describe <B>una p†gina en
+la ventana principal</B> de WarpIN para el proceso de instalaci¢n. El usuario
+pasa de una p†gina a otra usando los botones de la parte inferior de la ventana
+de WarpIN. WarpIN usa °ndices decimales para identificar las distintas p†ginas
+y cambiar entre ellas.
+
+Consulte el panel Æ<A HREF="intro_3scripts.html">Secuencias de instalaci¢n</A>Ø
+para una visi¢n general de d¢nde deber°a colocarse esta etiqueta.
+
+<P>Escriba el texto que se va a mostrar con etiquetas
+<A HREF="tags_5TEXT.html"><CODE>&lt;TEXT&gt; ... &lt;/TEXT&gt;</CODE></A>
+<B>entre</B> las etiquetas <CODE>&lt;PAGE&gt;</CODE> y
+<CODE>&lt;/PAGE&gt;</CODE>.
+Note que independientemente del atributo <CODE>TYPE</CODE>, <I>todas</I>
+las p†ginas le permiten escribir texto adem†s de los controles que muestra
+WarpIN.
+
+<P>La etiqueta de apertura <CODE>&LT;PAGE&GT;</CODE> puede tener los siguientes
+<B>atributos:</B>
+
+<DL>
+<BR><DT><CODE>INDEX=<I>i</I></CODE>
+
+<DD>Obligatorio. Especifica el °ndice de la p†gina, que debe ser un n£mero
+decimal mayor o igual que 1. Usando este °ndice, WarpIN identifica las p†ginas
+que mostrar cuando se pulsa el bot¢n ÆSiguienteØ (consulte la descripci¢n de la
+etiqueta
+<A HREF="tags_5NEXTBUTTON.html"><CODE>NEXTBUTTON</CODE></A>).
+
+<BR><DT><CODE>TYPE="<I>tipo</I>"</CODE>
+
+<DD>Obligatorio. Especifica lo que har† la p†gina. <CODE><I>Tipo</I></CODE>
+debe ser uno de los siguientes:
+
+<BR><UL><LI><CODE>TEXT</CODE>: Una p†gina que s¢lo es texto. No tiene m†s
+funcionalidad que mostrar texto.
+
+<P>Las p†ginas <CODE>TEXT</CODE> son opcionales, pero muy recomendables para
+dar informaci¢n introductoria en la primera p†gina. Puede especificar tantas
+p†ginas tipo <CODE>TEXT</CODE> como quiera.
+
+<P><LI><CODE>README</CODE>: tambiÇn es una p†gina s¢lo para texto, pero al
+contrario que las tipo <CODE>TEXT</CODE>, Çsta muestra un texto introductorio
+est†tico (escrito en un bloque
+<A HREF="tags_5TEXT.html"><CODE>TEXT</CODE></A>, como es habitual) m†s un
+bloque
+<A HREF="tags_5README.html"><CODE>README</CODE></A> que muestra un texto
+adicional en un campo de entrada multil°nea (MLE). Se recomienda para mostrar
+acuerdos de licencia u otra informaci¢n tipo LêAME.
+
+<P>Puede especificar tantas p†ginas tipo <CODE>README</CODE> como quiera.
+
+<P><LI><CODE>CONTAINER</CODE>: es la p†gina ÆContenedorØ, que lista los
+paquetes contenidos en el archivador (descritos por las etiquetas
+<A HREF="tags_5PCK.html"><CODE>&lt;PCK&gt; ... &lt;/PCK&gt;</CODE></A>) en un
+contenedor de vista en †rbol y permite al usuario especificar par†metros de la
+instalaci¢n tales como quÇ paquetes deber°an instalarse y d¢nde.
+
+<P>Debe haber exactamente una p†gina <CODE>CONTAINER</CODE> en la secuencia de
+instalaci¢n. La siguiente p†gina deber°a ser la <CODE>CONFIGURE</CODE>.
+
+<P><LI><CODE>CONFIGURE</CODE>: es la p†gina ÆConfiguraci¢n del sistemaØ, que
+permite al usuario especificar quÇ cambios deber°an hacerse a la configuraci¢n
+del sistema OS/2. Esta p†gina tambiÇn tiene el bot¢n ÆCrear archivo de
+respuestas...Ø, que permite al usuario guardar la informaci¢n de paquetes y
+configuraci¢n en un archivo de respuestas de WarpIN para posteriores
+instalaciones CID (automatizadas). As°, deber°a especificar siempre una p†gina
+<CODE>CONFIGURE</CODE> incluso aunque no haya nada que configurar.
+
+<P>Incluso si la p†gina <CODE>CONFIGURE</CODE> es opcional, es la £nica forma
+que tiene WarpIN de hacer lo siguiente:
+
+<OL><LI>cambiar CONFIG.SYS;
+
+<LI>registrar y sustituir clases del WPS;
+
+<LI>crear un archivo de respuestas de WarpIN.
+</OL>
+
+<BR>Note que los verdaderos datos de configuraci¢n se especifican en las
+etiquetas
+<A HREF="tags_5PCK.html"><CODE>&lt;PCK&gt; ... &lt;/PCK&gt;</CODE></A> de
+la secuencia. All llegar a la p†gina
+<CODE>CONFIGURE</CODE>, WarpIN determina autom†ticamente a partir de los datos
+de los paquetes seleccionados si es necesario en absoluto configurar algo. En
+tal caso, se muestran casillas que permiten al usuario evitar que WarpIN
+modifique la configuraci¢n del sistema.
+
+<P>En esta p†gina, la etiqueta
+<A HREF="tags_5NEXTBUTTON.html"><CODE>NEXTBUTTON</CODE></A> deber°a tener el
+atributo <CODE>INDEX=0</CODE> de modo que despuÇs de esta p†gina comience la
+verdadera instalaci¢n.
+
+<P>Opcionalmente, tras la p†gina <CODE>CONFIGURE</CODE>, se puede volver a
+mostrar otra p†gina <CODE>TEXT</CODE>, que debe tener el atributo
+<CODE>INDEX</CODE> establecido en 0.
+
+</UL>
+<BR>El orden t°pico de las p†ginas en una secuencia de instalaci¢n podr°a ser
+(consulte <A HREF="splscr_1simple.html">Secuencia m°nima</A> para una muestra):
+
+<OL><LI>Una p†gina <CODE>TEXT</CODE> de introducci¢n diciendo hola;
+
+<LI>puede que una p†gina <CODE>README</CODE> mostrando la licencia para su
+producto;
+
+<LI>a continuaci¢n la p†gina <CODE>CONTAINER</CODE> con los paquetes
+
+<LI>y luego la p†gina <CODE>CONFIGURE</CODE>.
+
+</OL>
+</DL>
+<BR>
+</BODY>
+</HTML>

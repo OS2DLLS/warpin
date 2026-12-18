@@ -1,0 +1,32 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Syntax fr WarpIN von der Befehlszeile</title>
+	</head>
+
+	<body>
+		Die WarpIN-Befehlszeilen-Syntax lautet wie folgt:
+
+		<pre>
+    warpin [-F] [-I] [-U] [-i] [-d<i>db-Pfad</i>] [<i>Archiv</i>]
+</pre>
+		Wenn auf der Befehlszeile eine Archivdatei (<i>Archiv</i>) angegeben ist, startet WarpIN im Installationsmodus und versucht, die Pakete im angegebenen <a href="060archives.html">Archiv</a> zu installieren.
+		<p>Einfache WarpIN-Archive haben die Dateierweiterung <code>.WPI</code>. Da WarpIN sich mit *.WPI-Dateien assoziiert, k”nnen Sie diese Dateien einfach per Doppelklick starten.</p>
+		<p>Beachten Sie, dass WarpIN ab V0.9.14 auch selbstinstallierende Archive mit einer <code>.EXE</code>-Erweiterung untersttzt. Solche Archive werden am besten durch Doppelklick auf die EXE-Datei installiert, aber Sie k”nnen ein solches <i>Archiv</i> auch als Archivparameter an <code>WARPIN.EXE</code> bergeben.</p>
+		<p>Wenn keine Archivdatei angegeben ist, startet WarpIN stattdessen im <a href="070database.html">Datenbankmodus</a>.</p>
+		<p>Darber hinaus untersttzt WarpIN einige <b>Befehlszeilenoptionen</b>, mit denen Sie das standardm„áige Verhalten der automatischen Installation berschreiben k”nnen:</p>
+		<ul>
+			<li>Wenn keine Option angegeben ist, prft WarpIN immer, ob sie bereits installiert ist, bevor es etwas anderes tut. Wenn es feststellt, daá eine andere WarpIN-Installation aktiv ist, werden Sie gefragt, ob diese Installation aktualisiert oder deaktiviert werden soll.			<p></p>
+			<li>Wenn die Option <code>-F</code> angegeben ist (<b>Force-Modus</b>), deaktiviert WarpIN immer eine vorhandene Installation, falls vorhanden, und erlaubt es ihr, ihre eigenen WPS-Objekte neu zu erstellen.	<br>
+				Sie k”nnen die Option <code>-F</code> aus Ihrer bestehenden WarpIN-Installation verwenden, wenn Ihre WarpIN-WPS-Objekte aus irgendeinem Grund besch„digt wurden, z.B. wenn ein Doppelklick auf WPI-Dateien nicht mehr zu funktionieren scheint.
+			<p></p>
+			<li>Wenn die Option <code>-I</code> angegeben ist (<b>Ignorier-Modus</b>), berspringt WarpIN alle automatischen Prfungen, z.B. ob die Software aktuell installiert ist. Dies kann in bestimmten Situationen sinnvoll sein, etwa wenn die WPS nicht gerade l„uft.		<p></p>
+			<li>Wenn die Option <code>-U</code> angegeben ist (<b>Upgrade-Modus</b>), kopiert sich WarpIN immer ber eine bestehende aktive Installation, wenn diese in einem anderen Verzeichnis existiert. Wenn keine solche aktive Installation existiert, erhalten Sie eine Fehlermeldung.		<p></p>
+			<li>Wenn die Option <code>-i</code> angegeben ist (<b>quiet install mode</b>), deaktiviert WarpIN immer eine vorhandene Installation, falls vorhanden, und erstellt eigene WPS-Objekte neu. Dies ist dasselbe wie <code>-F</code> (<b>Force Mode</b>), nur daá es keine Best„tigungsaufforderungen oder Fehlermeldungen gibt.		<p></p>
+			<li>Die Option <i>-ddb-Pfad</i> erm”glicht es dem Benutzer, den von WarpIN verwendeten Datenbankpfad tempor„r zu berschreiben. Standardm„áig wird das Verzeichnis verwendet, in dem WarpIN installiert ist.</ul>
+	</body>
+
+</html>

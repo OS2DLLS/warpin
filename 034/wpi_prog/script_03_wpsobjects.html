@@ -1,0 +1,78 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Crear objetos del WPS
+    </TITLE>
+</HEAD>
+<BODY>
+Aunque la informaci¢n del <A HREF="script_02_getstart.html">panel anterior</A>
+y la <A HREF="splscr_1simple.html">secuencia de ejemplo m¡nima</A> le mostraran
+los principios b sicos para escribir secuencias de instalaci¢n, probablemente
+quiera crear objetos para su programa en el Workplace Shell.
+
+<P>Esto es bastante simple. Hay un elemento especial llamado
+<A HREF="sref_pck_CREATEOBJECT.html"><CODE>CREATEOBJECT</CODE></A>, que hace
+exactamente eso.
+
+<P>WarpIN considera crear objetos en el WPS parte de la ®<B>configuraci¢n del
+sistema</B>¯, que s¢lo es un t‚rmino arbitrario con el que denominar los
+cambios al sistema del usuario aparte de descomprimir archivos en ‚l. (Cambios
+a CONFIG.SYS, registro de clases del WPS y escritura de datos en perfiles
+tambi‚n entran en esta categor¡a.)
+
+<P>Como regla general, toda la configuraci¢n del sistema se especifica en la
+secuencia de instalaci¢n <B>paquete a paquete</B>. Como resultado, el
+elemento <CODE>CREATEOBJECT</CODE> es un subelemento del elemento
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A>. Esto tiene la
+consecuencia de que los objetos del WPS s¢lo se crean si el paquete
+correspondiente se seleccion¢ para su instalaci¢n y ‚sta termin¢ con ‚xito.
+
+<P>El elemento <CODE>CREATEOBJECT</CODE> tiene diversos atributos, que
+corresponden vagamente a los par metros de la funci¢n REXX
+<CODE>SysCreateObject</CODE>.
+
+<P>Una secuencia de creaci¢n de objetos t¡pica para una aplicaci¢n podr¡a ser
+la siguiente:
+
+<OL><LI>Crear una <B>carpeta</B> en el escritorio. Esto se hace especificando
+la clase del WPS <CODE>WPFolder</CODE> en el atributo <CODE>CLASSNAME</CODE>
+del elemento <CODE>CREATEOBJECT</CODE>. Especifique
+<CODE>&lt;WP_DESKTOP&gt;</CODE> en el atributo <CODE>LOCATION</CODE> para que
+la carpeta se cree en el mismo Escritorio del WPS.
+
+<P>La cadena de configuraci¢n (especificada en el atributo <CODE>SETUP</CODE>)
+debe especificar un ID de objeto para la nueva carpeta. Esto es necesario
+porque primero, necesitaremos su ID de objeto en el paso 2 para crear un objeto
+de programa en ella. Segundo, WarpIN lo necesita para poder borrar los objetos
+en una posible desinstalaci¢n posterior.
+
+<P>La cadena de configuraci¢n para un ID de objeto tiene el aspecto
+<CODE>OBJECTID=&lt;CADENA&gt;</CODE>. Note que todos los IDs de objeto del
+WPS deben estar entre corchetes angulares. Consulte la documentaci¢n para
+el <A HREF="sref_pck_CREATEOBJECT.html">elemento <CODE>CREATEOBJECT</CODE></A>
+para m s detalles.
+
+<P><LI>Para crear un <B>objeto de programa</B> en la nueva carpeta, use un
+segundo elemento <CODE>CREATEOBJECT</CODE> y especifique la clase del
+WPS <CODE>WPProgram</CODE>. En <CODE>LOCATION</CODE>, especifique el ID
+de objeto de la carpeta, tal como se especific¢ m s arriba.
+
+<P>Para especificar el ejecutable, use la cadena de configuraci¢n
+<CODE>EXENAME</CODE>. Probablemente ‚sta sea la primera vez que encuentre la
+<A HREF="sref_0_macros.html">resoluci¢n de macros</A> de WarpIN, que le permite
+hacer que se inserte din micamente el directorio de destino de un paquete
+(especificado por el usuario antes de la instalaci¢n). Esto se puede hacer
+especificando:
+
+<PRE>SETUP="EXENAME=$(1)\bin\suprword.exe;OBJECTID=&lt;SUPERWORD&gt;;"</PRE>
+
+Donde <CODE>$(1)</CODE> quiere decir ®directorio destino del paquete con
+¡ndice 1¯. Consulte <A HREF="sref_0_macros.html">Resoluci¢n de macros</A> para
+m s detalles.
+
+<P>De nuevo, note que se asigna un ID al objeto de programa para que WarpIN
+pueda borrarlo m s tarde durante la desinstalaci¢n.
+
+</OL>
+</BODY>
+</HTML>

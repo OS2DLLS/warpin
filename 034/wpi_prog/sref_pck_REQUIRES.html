@@ -1,0 +1,66 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;REQUIRES&gt; ... &lt;/REQUIRES&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+Un elemento <CODE>REQUIRES</CODE> establece una <B>dependencia entre paquetes</B>.
+
+<P>S¢lo puede especificarse en un bloque
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> y establece que el
+paquete en el que aparece el elemento <CODE>REQUIRES</CODE> depende de que otro
+paquete est‚ instalado.
+
+<P>Este elemento es opcional, pero puede aparecer m s de una vez por bloque
+<CODE>PCK</CODE>. <B>No tiene atributos.</B>
+
+<P>Entre otras, una dependencia tiene las siguientes consecuencias:
+
+<UL><LI>Durante la instalaci¢n, WarpIN consultar  la
+<A HREF="intro_5database.html">base de datos global</A> del usuario buscando
+el paquete especificado. Si el paquete no est  instalado o es demasiado
+antiguo, WarpIN mostrar  al usuario un mensaje de advertencia.
+
+<P><LI>WarpIN rehusar  desinstalar un paquete del que dependan otros.
+
+</UL>
+
+El elemento <CODE>REQUIRES</CODE> puede ser de dos tipos:
+
+<UL><LI><CODE>&lt;REQUIRES&gt;<I>autor</I>\<I>aplicaci¢n</I>\<I>paquete</I>\<I>mayor</I>\<I>menor</I>[\<I>revisi¢n</I>]&lt;/REQUIRES&gt;</CODE>
+
+<P>Si se especifica una cadena no decimal, funciona justo como el atributo
+<CODE>PACKAGEID</CODE> (consulte <A HREF="sref_0_pckids.html">IDs de
+paquete</A>). Es £til si un paquete de su producto es un a¤adido para alg£n
+otro programa que tambi‚n se distribuya en formato WarpIN. Por supuesto, para
+ello es preciso que conozca la cadena ID de ese paquete.
+
+<P>Note que en este contexto, la subcadena de versi¢n
+(®<CODE><I>mayor</I>\<I>menor</I>[\<I>revisi¢n</I>]</CODE>¯) se entiende como
+la versi¢n <I>m¡nima</I> del paquete que se necesita para que funcione el
+paquete que se instala. WarpIN aceptar  cualquier versi¢n superior. (Si no
+necesita una versi¢n espec¡fica, escriba ®<CODE>0\0\0</CODE>¯, puesto que
+cualquier n£mero de versi¢n instalada ser  mayor.)
+
+<P><LI><CODE>&lt;REQUIRES&gt;<I>¡ndice</I>&lt;/REQUIRES&gt;</CODE>
+
+<P>Si s¢lo se especifica un n£mero decimal, se entiende que hace referencia al
+paquete con el ¡ndice <CODE><I>¡ndice</I></CODE>, que debe existir dentro
+del archivador actual.
+
+<P>Internamente, esto almacenar  el atributo <CODE>PACKAGEID</CODE> de ese
+paquete como requisito, por lo que esto funciona como atajo para no tener que
+volver a escribir continuamente todos esos IDs de paquete. Tambi‚n puede, por
+supuesto, especificar directamente la cadena ID de otro paquete del archivador.
+
+</UL>
+
+Al contrario que el atributo <CODE>SELECT=NODESELECT</CODE> del elemento
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A>, el elemento
+<CODE>REQUIRES</CODE> s¡ almacena una dependencia en la base de datos,
+as¡ que utilice esto siempre para especificar dependencias.
+<BR>
+</BODY>
+</HTML>
+

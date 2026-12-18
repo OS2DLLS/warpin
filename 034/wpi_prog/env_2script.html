@@ -1,0 +1,52 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Lista de variables de la secuencia
+    </TITLE>
+</HEAD>
+<BODY>
+Esta p gina lista variables de entorno que WarpIN establece internamente cuando
+se inicia, antes de procesar la secuencia de instalaci¢n.
+
+<P>Estas variables se denominan ®variables de la secuencia¯ porque WarpIN les
+asignar  ciertos valores predefinidos si no tienen ninguno al iniciarse WarpIN.
+Como resultado, estas variables de entorno <I>siempre</I> tienen un valor y es
+seguro referenciarlas desde los elementos de la secuencia que admiten <A
+HREF="sref_0_macros.html">resoluci¢n de macros</A>.
+
+<DL><DT><CODE>SET WARPIN_DEFAULTAPPSPATH=<I>&lt;path&gt;</I></CODE>
+<DD>Esto determina el directorio destino por omisi¢n para las aplicaciones.
+
+<P>Los creadores de archivos de instalaci¢n deber¡an utilizar esta variable en
+el atributo <CODE>TARGET</CODE> del elemento
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> para permitir al usuario
+instalar todas las aplicaciones en el mismo directorio sin tener que cambiar la
+v¡a de acceso de destino al instalar cada programa. Si considera que su
+programa es una ®aplicaci¢n¯, use esta variable de entorno.
+
+<P>Ejemplo (para un paquete de procesador de textos):
+<PRE>&lt;PCK ... TARGET="$(WARPIN_DEFAULTAPPSPATH)\SuperWord" ... &gt;</PRE>
+
+<P>El usuario puede establecer esta variable de entorno antes de iniciar WarpIN
+y tambi‚n desde el cuadro de di logo ®Directorios por omisi¢n¯. Si el usuario
+no la especifica, WarpIN la establece en el directorio ®<CODE>\APPS</CODE>¯ de
+la unidad de arranque del sistema antes de procesar la secuencia de
+instalaci¢n.
+
+<BR><DT><CODE>SET WARPIN_DEFAULTTOOLSPATH=<I>&lt;path&gt;</I></CODE>
+<DD>Parecida a <CODE>WARPIN_DEFAULTAPPSPATH</CODE>, determina el directorio de
+destino por omisi¢n para programas de utilidad (herramientas). Si considera su
+programa una ®utilidad¯, use en su lugar esta variable para el atributo
+<CODE>TARGET</CODE> del elemento
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A>.
+
+<P>El usuario puede establecer esta variable de entorno antes de iniciar WarpIN
+y tambi‚n desde el cuadro de di logo ®Directorios por omisi¢n¯. Si el usuario
+no la especifica, WarpIN la establece en el directorio ®<CODE>\TOOLS</CODE>¯ de
+la unidad de arranque del sistema antes de procesar la secuencia de
+instalaci¢n.
+
+</DL>
+<BR>
+</BODY>
+</HTML>

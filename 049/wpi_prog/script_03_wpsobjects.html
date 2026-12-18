@@ -1,0 +1,30 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>WPS-Objekte anlegen</title>
+	</head>
+
+	<body>
+		Auch wenn Ihnen die Informationen auf der <a href="script_02_getstart.html">vorherigen Seite</a> und das <a href="splscr_1simple.html">minimale Beispielskript</a> gezeigt haben, wie die Grundprinzipien der Erstellung von WarpIN-Skripten aussehen, werden Sie wahrscheinlich Workplace Shell-Objekte fÅr Ihr Programm erstellen lassen wollen.
+		<p>Das ist ziemlich einfach. Es gibt ein spezielles Element namens <code><a href="sref_pck_CREATEOBJECT.html">CREATEOBJECT</a></code>, das genau dies tut.</p>
+		<p>WarpIN erwÑgt, WPS-Objekte als Teil der &quot;<b>Systemkonfiguration</b>&quot; zu erstellen, was nur ein beliebiger Begriff fÅr énderungen am System des Benutzers ist, die nicht das Entpacken von Dateien sind. (CONFIG.SYS-énderungen, WPS-Klassenregistrierung und Profildaten fallen ebenfalls in diese Kategorie.)</p>
+		<p>In der Regel wird die gesamte Systemkonfiguration <b>paketweise</b> im Skript angegeben. Damit ist das <code>CREATEOBJECT</code>-Element ein Unterelement des <code><a href="sref_main_PCK.html">PCK</a></code>-Elements. Dies hat zur Folge, da· WPS-Objekte nur dann angelegt werden, wenn das entsprechende Paket fÅr die Installation ausgewÑhlt und erfolgreich installiert wurde.</p>
+		<p>Das <code>CREATEOBJECT</code>-Element hat eine Reihe von Attributen, die vage den Parametern der Funktion REXX <code>SysCreateObject</code> entsprechen.</p>
+		<p>Eine typische Erstellungsobjekt-Sequenz fÅr eine Anwendung lautet wie folgt:</p>
+		<ol>
+			<li>Erstellen eines <b>Verzeichnis</b> auf dem Desktop. Dies geschieht durch die Angabe der <code>WPFolder-WPS</code>-Klasse mit dem Attribut <code>CLASSNAME</code> des Elements <code>CREATEOBJECT</code>. Geben Sie <code>&lt;WP_DESKTOP&gt;</code> mit dem Attribut <code>LOCATION</code> an, um das Verzeichnis auf dem WPS-Desktop erstellen zu lassen.
+			<p>Der Setup-String (angegeben mit dem Attribut <code>SETUP</code>) mu· dann eine Objekt-ID fÅr das neue Verzeichnis angeben. Dies ist notwendig, da wir zum einen die Objekt-ID in Schritt 2 benîtigen, um ein Programmobjekt im Ordner anzulegen. Zweitens benîtigt WarpIN die Objekt-ID, um die WPS-Objekte bei der spÑteren Deinstallation wieder lîschen zu kînnen.</p>
+			<p>Der Setup-String fÅr eine Objekt-ID sieht wie <code>OBJECTID=&lt;STRING&gt;</code> aus. Beachten Sie, da· alle WPS-Objekt-IDs in spitzen Klammern eingeschlossen sein mÅssen. WeiterfÅhrende Informationen kînnen Sie der Dokumentation des Elements <code><a href="sref_pck_CREATEOBJECT.html">CREATEOBJECT</a></code> entnehmen.</p>
+			<p></p>
+			<li>Um ein <b>Programmobjekt</b> im neuen Verzeichnis anzulegen, verwenden Sie ein zweites <code>CREATEOBJECT</code>-Element und geben Sie die Klasse WPProgram WPS an. Geben Sie fÅr <code>LOCATION</code> die Objekt-ID des Verzeichnisses an, wie oben beschrieben.
+			<p>Um die ausfÅhrbare Datei anzugeben, verwenden Sie die <code>EXENAME</code>-Setup-Zeichenkette. Dies ist wahrscheinlich das erste Mal, da· Sie auf die WarpIN-<a href="sref_0_macros.html">Makroauflîsung</a> sto·en, mit der Sie das Zielverzeichnis eines Pakets (das vom Benutzer vor der Installation angegeben wurde) dynamisch einfÅgen kînnen. Dies kann erfolgen durch Angabe von:</p>
+			<pre>SETUP=&quot;EXENAME=$(1)\bin\suprword.exe;OBJECTID=&lt;SUPERWORD&gt;;&quot;</pre>
+			Die <code>$(1)</code> steht fÅr &quot; Zielverzeichnis des Pakets mit dem Index 1 &quot;. Siehe <a href="sref_0_macros.html">Makroauflîsung</a> fÅr Details.
+			<p>Beachten Sie wiederum die dem Programmobjekt zugeordnete Objekt-ID, damit WarpIN das Objekt bei der Deinstallation spÑter lîschen kann.</p>
+		</ol>
+	</body>
+
+</html>

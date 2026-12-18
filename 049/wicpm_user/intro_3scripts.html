@@ -1,0 +1,57 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Installationsskripte</title>
+	</head>
+
+	<body>
+		Jedes Archiv sollte genau ein Installationsskript enthalten. Wenn dies nicht der Fall ist, wird WarpIN eine Fehlermeldung ausgeben, sobald es mit diesem Archiv als Parameter gestartet wird.
+		<p>Ein Installationsskript ist eine reine Textdatei in einer HTML-Ñhnlichen Syntax, die das Archiv (und die darin enthaltenen Pakete) beschreibt. Wenn WarpIN mit einem Archiv als Parameter gestartet wird, liest es zunÑchst das Skript aus dem Archiv, um mehr Åber das Archiv zu erfahren. Was in den WarpIN-Dialogen angezeigt wird, hÑngt von diesem Skript ab.</p>
+		<p>Das Skript ermîglicht es die folgenden Dinge vorab zu regeln:</p>
+		<ul>
+			<li>die Pakettitel
+			<li>AbhÑngigkeiten zwischen den Paketen
+			<li>Pakete, die installiert werden mÅssen
+			<li>Versionsinformationen
+			<li>Deinstallationsinformationen
+			<li>CONFIG.SYS-énderungen
+			<li>zu registrierende WPS-Klassen, etc
+		</ul>
+		<p>Installationsskripte verwenden eine <b>HTML-Ñhnliche Syntax</b>. Beachten Sie, da· dies nur fÅr die Syntax gilt, nicht fÅr die Semantik. WarpIN verwendet nicht viele &quot;echte&quot; HTML-Tags, sondern nur den allgemeinen Stil mit den spitzen Klammern, um Tags anzuzeigen.</p>
+		<p>Das gesamte Skript muss in <code>&lt;WARPIN&gt; ... &lt;/WARPIN&gt;</code> -Tags eingeschlossen sein.</p>
+		<p>Innerhalb dieser Tags gibt es einen <code>&lt;HEAD&gt; ... &lt;/HEAD&gt;</code> -Block, der die im Archiv enthaltenen Pakete deklariert, und einen <code>&lt;BODY&gt; ... &lt;/BODY&gt;</code> -Block, die die Seiten beschreibt, die dem Benutzer angezeigt werden sollen.</p>
+		<p>Hier ist eine öbersicht mit Links zu den Referenzinformationen der Tags:</p>
+		<pre>
+&lt;WARPIN VERSION=&quot;1.0&quot;&gt;
+  &lt;HEAD&gt;
+    &lt;PCK INDEX=... TARGET=... &gt;Pakettitel 1&lt;/PCK&gt;
+    ...
+  &lt;/HEAD&gt;
+
+  &lt;BODY&gt;
+
+	&lt;!-- hier kommt Seite 1 --&gt;<br>
+
+</pre>
+		<pre>    &lt;PAGE INDEX=1 TYPE=... &gt;
+      &lt;NEXTBUTTON TARGET=2&gt;~Weiter&lt;/NEXTBUTTON&gt;
+      &lt;TEXT&gt;
+        Text der ersten Seite
+      &lt;/TEXT&gt;
+
+    &lt;/PAGE&gt;
+
+	&lt;!-- hier kommt Seite 2 --&gt;<br>
+
+    &lt;PAGE INDEX=2 TYPE=... BACK=1 NEXT=3&gt;
+        .....
+
+  &lt;/BODY&gt;
+&lt;/WARPIN&gt;
+</pre>
+	</body>
+
+</html>

@@ -1,0 +1,22 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        "Query Package" Mode
+    </TITLE>
+</HEAD>
+<BODY>
+"Query Package" mode is enabled by using the <CODE>-p</CODE> option.
+This was added with V1.0.16.
+
+<P><CODE>wic -p <I>pkgID</I></CODE> will test whether the specified
+<B>package ID</B> is already installed, and if it is, report the installed
+version number.<BR>
+The Errorlevel returned will be 0 if the package is installed and 0xFFFF
+if it is not. Any other value is a CID error code.
+
+<P>"Query Package" mode cannot be combined with the other modes.
+
+<BR>
+</BODY>
+</HTML>
+

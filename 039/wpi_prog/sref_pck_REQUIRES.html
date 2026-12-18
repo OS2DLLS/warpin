@@ -1,0 +1,62 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;REQUIRES&gt; ... &lt;/REQUIRES&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+A <CODE>REQUIRES</CODE> element specifies a <B>package dependency</B>.
+
+<P>This can only be specified in a
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> block and defines that the
+package in which the <CODE>REQUIRES</CODE> element appears depends on
+another package to be installed.
+
+<P>This element is optional, but can appear more than once per <CODE>PCK</CODE> block.
+This element has <B>no attributes.</B>
+
+<P>Among others, a dependency has the following consequences:
+
+<UL><LI>During installation, WarpIN will query the user's
+<A HREF="intro_5database.html">global database</A> for the specified package.
+If that package is not installed or too old, WarpIN will give the user a
+warning message.
+
+<P><LI>WarpIN will refuse to de-install a package on which other packages depend.
+
+</UL>The <CODE>REQUIRES</CODE> element comes in two flavors:
+
+<UL><LI><CODE>&lt;REQUIRES&gt;<I>vendor</I>\<I>application</I>\<I>package</I>\<I>major</I>\<I>minor</I>[\<I>revision</I>]&lt;/REQUIRES&gt;</CODE>
+
+<P>If a non-decimal string is specified, this works just as in the <CODE>PACKAGEID</CODE>
+attribute (see <A HREF="sref_0_pckids.html">Package IDs</A>).
+This is useful if a package in your product is an add-on to some other software which is
+distributed in WarpIN archive format also. Of course, this requires that you know the
+ID string of that package.
+
+<P>Note that in this context, the version substring
+(<CODE>"<I>major</I>\<I>minor</I>[\<I>revision</I>]"</CODE>) is understood as
+the <I>minimum</I> version of that package which is required for your package to
+work. Any installed higher version will be accepted by WarpIN. (If you do not
+require a specific version, specify <CODE>"0\0\0"</CODE>, since any installed version
+number will be higher than that.)
+
+<P><LI><CODE>&lt;REQUIRES&gt;<I>index</I>&lt;/REQUIRES&gt;</CODE>
+
+<P>If a decimal number only is specified, this references the package
+in the current archive with the index <CODE><I>index</I></CODE>, which must exist.
+
+<P>Internally, this will then store the <CODE>PACKAGEID</CODE> of that package as a
+requirement, so this is just a shortcut so you don't have to retype those package IDs
+all the time. You can, of course, also specify the package ID string of another package
+in the archive instead.
+
+</UL>As opposed to the <CODE>SELECT=NODESELECT</CODE> attribute to the
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> element, the <CODE>REQUIRES</CODE>
+element does store a dependency in the database, so always use this for
+specifiying dependencies.
+
+<BR>
+</BODY>
+</HTML>
+

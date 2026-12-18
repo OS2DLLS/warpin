@@ -1,0 +1,100 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Cambios respecto al lenguaje anterior
+    </TITLE>
+</HEAD>
+<BODY>
+El lenguaje de instalaci¢n de WarpIN ha cambiado con la v0.9.6. La motivaci¢n
+principal de este cambio era hacer a WarpIN cumplir con el est†ndar XML, puesto
+que el lenguaje anterior (utilizado antes de la v0.9.6) no lo hac°a por
+diversos motivos.
+
+<P>Tras un corto debate, decidimos redise§ar ligeramente el lenguaje de
+instalaci¢n. El languaje nuevo en s° <I>no</I> es compatible con el antiguo,
+aunque es muy similar.
+
+<P>WarpIN a£n da soporte a las secuencias de instalaci¢n en el lenguaje
+anterior de dos formas:
+
+<OL><LI>Cuando a WarpIN se le pasa un archivo con secuencia de instalaci¢n en
+el lenguaje anterior, cambia a Æmodo de compatibilidadØ e interpreta la
+secuencia seg£n las viejas reglas de sintaxis. Como resultado, todos los
+archivos de instalaci¢n creados para versiones de WarpIN anteriores a la 0.9.6
+a£n deber°an funcionar.
+
+<P>Sin embargo, el lenguaje de instalaci¢n anterior ya no est† documentado en
+esta referencia para incentivar a los desarrolladores a migrar al nuevo
+lenguaje.
+
+<P><LI>WarpIN contiene una peque§a herramienta que convierte autom†ticamente al
+nuevo lenguaje una secuencia de instalaci¢n (un archivo de texto
+<CODE>.WIS</CODE>) en el lenguaje anterior.
+
+</OL>
+
+El nuevo lenguaje no es tan diferente del antiguo. Sin embargo, hubo que hacer
+algunos cambios para cumplir el est†ndar XML. Estos cambios son principalmente
+los siguientes:
+
+<OL><LI>Se ha a§adido una <A HREF="sref_0_xmlheader.html">cabecera XML</A>.
+êste es tambiÇn el £nico elemento por el que WarpIN juzga si cambiar a Æmodo
+de compatibilidadØ. Si se encuentra la nueva cabecera XML, WarpIN forzar†
+estrictamente la nueva sintaxis XML e informar† de errores si la sigue una
+secuencia de instalaci¢n a la antigua usanza. Inversamente, si olvida a§adir la
+cabecera XML a una secuencia en el nuevo lenguaje, encontrarlo har† fallar el
+antiguo analizador.
+
+<P><LI>XML distingue may£sculas y min£sculas. Como resultado, ahora es
+obligatorio usar las etiquetas y atributos de WarpIN en may£sculas, como se
+especifica en esta documentaci¢n. El antiguo analizador admit°a mezclarlas.
+
+<P><LI>Ya no existen las etiquetas <CODE>HEAD</CODE> y <CODE>BODY</CODE>. Todos
+los elementos descendientes de estas etiquetas ahora son directamente
+subelementos del elemento <A HREF="sref_1_WARPIN.html"><CODE>WARPIN</CODE></A>.
+
+<P><LI>XML obliga a todos los atributos a tener valores. Como resultado, hubo
+que redefinir ciertos atributos, tal como los antiguos <CODE>SELECT</CODE>,
+<CODE>NODESELECT</CODE>, <CODE>BASE</CODE> y <CODE>NOBASE</CODE> de los
+elementos <CODE>PCK</CODE>. Consulte la documentaci¢n del elemento
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> para leer las nuevas
+definiciones.
+
+<P><LI>XML obliga a entrecomillar todos los valores de atributo. Como
+resultado, ya no es v†lido escribir cosas como <CODE>INDEX=1</CODE>. Debe ser
+<CODE>INDEX="1"</CODE>.
+
+<P><LI>XML obliga a que cada atributo aparezca una vez por elemento. Por tanto,
+tuvimos que convertir los diversos atributos de <CODE>PCK</CODE> para la
+configuraci¢n del sistema en subelementos del elemento <CODE>PCK</CODE>, que
+pueden aparecer m†s de una vez. Consulte la documentaci¢n de los nuevos
+elementos
+<A HREF="sref_pck_CLEARPROFILE.html"><CODE>CLEARPROFILE</CODE></A>,
+<A HREF="sref_pck_CONFIGSYS.html"><CODE>CONFIGSYS</CODE></A>,
+<A HREF="sref_pck_CREATEOBJECT.html"><CODE>CREATEOBJECT</CODE></A>,
+<A HREF="sref_pck_DEEXECUTE.html"><CODE>DEEXECUTE</CODE></A>,
+<A HREF="sref_pck_EXECUTE.html"><CODE>EXECUTE</CODE></A>,
+<A HREF="sref_pck_KILLPROCESS.html"><CODE>KILLPROCESS</CODE></A>,
+<A HREF="sref_pck_REGISTERCLASS.html"><CODE>REGISTERCLASS</CODE></A>,
+<A HREF="sref_pck_REPLACECLASS.html"><CODE>REPLACECLASS</CODE></A>,
+<A HREF="sref_pck_REQUIRES.html"><CODE>REQUIRES</CODE></A> y
+<A HREF="sref_pck_WRITEPROFILE.html"><CODE>WRITEPROFILE</CODE></A> para m†s
+detalles.
+
+<P><LI>Ya que est†bamos, simplificamos mucho la sintaxis de estos antiguos
+atributos, que se hab°an vuelto bastante complejos y dif°ciles de escribir
+correctamente. Puesto que estos antiguos atributos son ahora elementos,
+definimos nuevos atributos para los diversos par†metros y los simplificamos a
+la vez.
+
+<P><LI>El c¢digo REXX del elemento <A
+HREF="sref_main_REXX.html"><CODE>REXX</CODE></A> necesita estar
+contenido en un bloque XML <CODE>&lt;![CDATA[ ... ]]&gt;</CODE> extra porque
+puede contener corchetes angulares. Esto tambiÇn resuelve el problema que ten°a
+el antiguo analizador con las comparaciones Æmenor queØ y Æmayor queØ en el
+c¢digo REXX. Ahora simplemente se ignora el c¢digo REXX.
+
+</OL>
+</BODY>
+</HTML>
+

@@ -1,0 +1,42 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Archivadores
+    </TITLE>
+</HEAD>
+<BODY>
+Un archivador WarpIN es un archivo comprimido que WarpIN abrir  para instalar
+una aplicaci¢n. A no ser que se trate de un
+<A HREF="intro_2selfarchives.html">ejecutable autoinstalable</A>, un archivador
+WarpIN tendr  la extensi¢n de archivo <CODE>.WPI</CODE>.
+
+<P>Un archivador WarpIN es bastante parecido a otros formatos de archivado
+(tal como los archivos <CODE>.ZIP</CODE>). Utiliza internamente el m¢dulo de
+compresi¢n bzlib, que tambi‚n utilizan los compresores <CODE>bzip2</CODE>, pero
+no es binariamente compatible con ninguno de los formatos de archivo existentes
+porque ten¡amos que a¤adir funciones necesarias para configurar el sistema y el
+mantenimiento de paquetes.
+
+<P>Cada archivador contiene:
+
+<OL><LI>Uno o m s <A HREF="intro_3packages.html">paquetes</A>.
+
+<P><LI>Una <A HREF="intro_3scripts.html">secuencia de instalaci¢n</A>.
+
+</OL>
+
+Cuando WarpIN se instala inicialmente en el sistema del usuario, se asocia a s¡
+mismo con los archivadores WarpIN (archivos <CODE>.WPI</CODE>). Por
+consiguiente puede abrir uno de ‚stos simplemente pulsando dos veces sobre ‚l
+con el rat¢n para que WarpIN lo instale.
+
+<P>WarpIN debe instalarse <B>por separado</B> de estos archivadores. Reside en
+un directorio propio en el disco duro para poder seguir la pista de los
+paquetes que ya estaban instalados y saber si se cumplen los prerrequisitos de
+instalaci¢n de cualquier otro paquete que se vaya a instalar, p.e. si un
+paquete nuevo necesita que alg£n otro est‚ instalado previamente. Por
+eso WarpIN tambi‚n puede eliminar (desinstalar) los paquetes instalados y hacer
+comprobaciones de versi¢n de los paquetes.
+<BR>
+</BODY>
+</HTML>

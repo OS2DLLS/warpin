@@ -1,0 +1,40 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Codepage Support
+    </TITLE>
+</HEAD>
+<BODY>
+WarpIN is capable of supporting application data in multiple codepages,
+although we recommend not to alter WarpIN's default codepage of 850.
+<P>WarpIN's codepage support is separated into three layers:
+
+<OL><LI>The backend (i.e. the compression engine) will always operate with the
+default codepage that the WarpIN process was started with. This is normally the
+first codepage specified with the <CODE>CODEPAGE</CODE> setting in CONFIG.SYS, which
+is 850 on most systems. This ensures that all file names etc. will always be
+processed with the user's default codepage.
+
+<P><I>However,</I> to make sure that WarpIN's file operations will keep working
+even if the user chooses to change his default code page (between package installation
+and de-installation), you should <I>never</I> use special characters
+(above ASCII 127) in your package's file names. Otherwise file verification and
+de-installation of WarpIN might fail.
+
+<P><LI>In "Install" mode, WarpIN's frontend can switch to a different codepage
+if the archive's script has specified this with the
+<A HREF="sref_1_WARPIN.html"><CODE>WARPIN</CODE> element.</A> That is, the whole PM
+windowing stuff will be displayed with that codepage (installation pages,
+package descriptions, etc.).
+<P>If this is not specified, this will default to 850. Even if your system default
+codepage is not 850, in "Install" mode, WarpIN will switch to codepage 850 then.
+In "Install" mode, WarpIN stores the data to the database together with the codepage
+number which this data needs to be displayed in.
+
+<P><LI>In "Database" mode, WarpIN's frontend will always operate with the default
+codepage (from CONFIG.SYS) and translate characters from the database if a package
+with a different codepage has been stored there.
+
+</OL>
+</BODY>
+</HTML>

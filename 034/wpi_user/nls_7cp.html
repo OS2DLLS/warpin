@@ -1,0 +1,48 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Soporte de Unicode
+    </TITLE>
+</HEAD>
+<BODY>
+Desde la v0.9.18, WarpIN gestiona internamente todos los caracteres como
+Unicode. Si no sabe de qu‚ trata Unicode,
+<A HREF="http://www.unicode.org/">www.unicode.org</A> le dar  toda la
+informaci¢n que pueda necesitar alguna vez y m s.
+
+<P>Sin embargo, el soporte de Unicode de WarpIN es totalmente transparente para
+el usuario:
+
+<OL><LI>Puesto que la API del sistema de archivos de OS/2 no soporta Unicode,
+el <b>c¢digo de compresi¢n y gesti¢n de archivos</b> de WarpIN siempre opera en
+la p gina de c¢digos por omisi¢n del proceso en el que se iniciara WarpIN.
+Normalmente ‚sta es la primera p gina de c¢digos especificada en la directiva
+<CODE>CODEPAGE</CODE> del archivo CONFIG.SYS, que es 850 en la mayor¡a de
+sistemas. Esto asegura que todos los nombres de archivo, etc. se procesen
+siempre con la p gina de c¢digos por omisi¢n del usuario.
+
+<P><I>Sin embargo</I>, para asegurar que las operaciones de archivo de WarpIN
+contin£en funcionando incluso si el usuario cambia la p gina de c¢digos del
+sistema, se recomienda <I>encarecidamente</I> que los creadores de paquetes
+nunca utilicen caracteres no ASCII (por encima de ASCII 127) en los nombres de
+archivo de los paquetes. De lo contrario, la verificaci¢n de archivos y
+desinstalaci¢n de WarpIN podr¡an fallar si el usuario altera la p gina de
+c¢digos del sistema en alg£n punto. (Pero ‚ste es un problema general de OS/2
+que WarpIN no puede solucionar f cilmente.)
+
+<P><LI>La <B>base de datos de WarpIN</B> ahora almacena todos los datos en
+Unicode (en codificaci¢n UTF-8). Por compatibilidad con los paquetes que fueran
+almacenados con versiones antiguas, WarpIN traduce de forma transparente los
+datos antiguos de la p gina de c¢digos que se utilizara a Unicode.
+
+<P><LI>La <B>interfaz</B> (es decir, la parte que vd. ve en modo ®instalaci¢n¯
+o ®base de datos¯) siempre utiliza la p gina de c¢digos del sistema. Todos los
+datos en Unicode de las secuencias de instalaci¢n y la base de datos se
+convierten para mostrarse adecuadamente. Sin embargo, esto podr¡a tener como
+resultado que algunos datos no se vean correctamente si algunas posiciones de
+c¢digo de Unicode no se pueden mostrar en el sistema, p.e. si intenta instalar
+un paquete creado en ruso o alg£n idioma asi tico.
+
+</OL>
+</BODY>
+</HTML>

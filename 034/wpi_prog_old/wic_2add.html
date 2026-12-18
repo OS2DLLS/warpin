@@ -1,0 +1,120 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Modo Æa§adirØ
+    </TITLE>
+</HEAD>
+<BODY>
+El modo Æa§adirØ se habilita utilizando la opci¢n <CODE>-a</CODE>.
+
+<P>La sintaxis es como sigue:
+
+<P><CODE>wic <I>archivo</I> -a {<I>nßpaquete</I> [-r] [-c<I>dir</I>] <I>filtro</I>...}... [-u[<I>exe</I>] | -U[+]] [-v]</CODE>
+
+<P>Esto es un poco complejo, pero flexible. Los par†metros son:
+
+<DL><DT><CODE><I>archivo</I></CODE>
+<DD>El nombre del archivador que se crear† o actualizar† (la extensi¢n por
+omisi¢n es <CODE>.WPI</CODE>, a no ser que tambiÇn se usen <CODE>-u</CODE> o
+<CODE>-U</CODE>; ver m†s abajo).
+
+<BR><DT><CODE><I>nßpaquete</I></CODE>
+
+<DD>El n£mero de paquete que crear o actualizar dentro del archivador. Esto
+inicia un nuevo <B>bloque de paquete</B> (lo que corresponde a las llaves
+<CODE>{...}</CODE> de la sintaxis anterior). êste debe especificarse como
+n£mero decimal y coincidir con la etiqueta <CODE>INDEX</CODE> del elemento
+<A HREF="tags_5PCK.html"><CODE>PCK</CODE></A> respectivo en la secuencia.
+
+<P>Siempre que WIC encuentra un n£mero decimal aislado en la lista de
+par†metros, supone que los par†metros siguientes afectan al paquete con ese
+n£mero (iniciar un nuevo bloque de paquete). Debe haber al menos un bloque de
+paquete en la lista de par†metros, pero puede especificar varios para crear
+varios paquetes a la vez.
+
+<BR><DT><CODE>-r</CODE>
+
+<DD>Habilita la recursi¢n de directorios para el bloque de paquete actual (y el
+<CODE><I>filtro</I></CODE> siguiente).
+
+<P>S¢lo puede aparecer despuÇs de que se haya especificado
+<CODE><I>nßpaquete</I></CODE> y s¢lo afectar† a ese bloque de paquete, es
+decir, la recursi¢n volver† a estar inhabilitada para el siguiente
+<CODE><I>nßpaquete</I></CODE>.
+
+<BR><DT><CODE>-c<I>dir</I></CODE>
+
+<DD>Cambia al directorio <CODE><I>dir</I></CODE> para el bloque de paquete
+actual antes de leer los archivos cubiertos por <CODE><I>filtro</I></CODE>.
+Este directorio puede ser un subdirectorio o una v°a de acceso absoluta
+(cualquiera que fuera v†lida con el mandato <CODE>CD</CODE>). Es £til para
+crear archivadores con varios paquetes a partir de varios subdirectorios.
+
+<P>S¢lo puede aparecer despuÇs de que se haya especificado
+<CODE><I>nßpaquete</I></CODE> y s¢lo afectar† a ese bloque de paquete. Para
+cada bloque de paquete, WIC volver† a empezar desde el directorio actual (desde
+donde se inici¢ WIC). As°, para cada paquete <I>dir</I> se considera relativo
+al directorio actual.
+
+<P>Consulte <A HREF="wic_9examples.html">Ejemplos</A> para m†s informaci¢n.
+
+<BR><DT><CODE><I>filtro</I></CODE>
+
+<DD>Obligatorio. El filtro seg£n el cual se recogen archivos para el bloque
+de paquete actual. Admite los comodines <CODE>?</CODE> y <CODE>*</CODE> y
+funciona justo como el mandato <CODE>DIR</CODE>.
+
+<P>S¢lo puede aparecer despuÇs de que se haya especificado
+<CODE><I>nßpaquete</I></CODE>. Debe haber al menos un
+<CODE><I>filtro</I></CODE> por bloque de paquete, pero puede especificar
+varios por paquete, p.e. <CODE>*.exe *.dll</CODE>.
+
+<BR><DT><CODE>-u[<I>exe</I>]</CODE>
+<DT><CODE>-U[+]</CODE>
+<DD>Opcional. Crea un
+<A HREF="intro_2selfarchives.html">archivo autoinstalable</A> en vez de un
+archivo WPI normal.
+
+<UL><LI>Si no se especifican <CODE>-u</CODE> ni <CODE>-U</CODE>, se crea un
+archivo WPI normal.
+
+<P><LI>Si se especifica <CODE>-u[<I>exe</I>]</CODE>, WIC usar†
+<CODE><I>exe</I></CODE> como cabecera ejecutable para el archivo de
+instalaci¢n, creando un archivo autoinstalable. A no ser que sepa c¢mo escribir
+correctamente su propia cabecera ejecutable para archivos autoinstalables,
+normalmente deber°a omitir especificar <I>exe</I>, en cuyo caso se usar†
+autom†ticamente <CODE>STUB.EXE</CODE> del directorio donde se encuentre
+instalado WarpIN.
+
+<P>Esto produc el primer tipo de archivo autoinstalable descrito en el panel
+<A HREF="intro_2selfarchives.html">ÆArchivos autoinstalablesØ</A>.
+
+<P><LI>Alternativamente se puede usar el par†metro <CODE>-U</CODE> como atajo.
+En este caso WIC autom†ticamente usar† <CODE>STUB.EXE</CODE> del directorio
+donde se encuentre instalado WarpIN y a§adir† un conjunto m°nimo de los
+archivos del propio WarpIN al paquete especial con °ndice 30000 para permitir
+la instalaci¢n del archivo incluso en sistemas donde no estÇ instalado WarpIN.
+Sin embargo, esto <I>no</I> incluir† una instalaci¢n completa de WarpIN.
+
+<P>Esto produce el tipo ÆWarpIN m°nimoØ descrito en el panel
+<A HREF="intro_2selfarchives.html">ÆArchivos autoinstalablesØ</A>.
+
+<P><LI>Si se especifica <CODE>-U+</CODE> en su lugar, adem†s del paquete 30000
+descrito antes, se a§adir† el resto de archivos de WarpIN al paquete especial
+con °ndice 30001.
+
+<P>Esto produce el tipo ÆInstalaci¢n completa de WarpINØ descrito en el panel
+<A HREF="intro_2selfarchives.html">ÆArchivos autoinstalablesØ</A>.
+
+<P>Note que para que una instalaci¢n completa de WarpIn realmente se instale a
+s° misma, necesitar† a§adir las correspondientes
+<A HREF="tags_5PCK.html">etiquetas <CODE>PCK</CODE></A> a la secuencia de
+instalaci¢n del archivo.
+</UL>
+
+<BR><DT><CODE><I>-v</I></CODE>
+<DD>Cambia a modo verboso con m†s mensajes de salida para hacer pruebas.
+
+</DL>
+</BODY>
+</HTML>

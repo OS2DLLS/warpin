@@ -1,0 +1,56 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;KILLPROCESS /&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+A <CODE>KILLPROCESS</CODE> element specifies that a certain process must
+be killed before files can be unpacked for a package.
+
+<P>This can only be specified in a
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> block and defines that if
+the package in which the <CODE>KILLPROCESS</CODE> element appears is selected
+for installation, the specified process is killed. This is useful if a process
+locks a file that needs to be overwritten and cannot be unlocked automatically
+by WarpIN. Most importantly, this applies to PM hooks, which usually lock a DLL
+which becomes part of every PM process on the system and should therefore not be
+unlocked.
+
+<P>This element is optional, but can appear more than once per <CODE>PCK</CODE> block.
+If several <CODE>KILLPROCESS</CODE> elements appear, they are processed in the
+order in which they are specified.
+
+<P><B>Syntax:</B>
+
+<PRE>&lt;KILLPROCESS
+     EXECFILE="<I>execfile</I>"
+/&gt;
+</PRE>
+
+This is an empty element and must therefore be terminated with a <CODE>"/"</CODE>
+character.
+
+<P><B>Attributes:</B>
+
+<DL>
+<DT><CODE>EXECFILE="<I>execfile</I>"</CODE>
+<DD>Required. The name of the exectuable to be killed. Specify the file name only,
+without a path (e.g. <CODE>"NPSWPS.EXE"</CODE>).
+
+<P>WarpIN will search the process list for an executable with this name.
+If found, the executable will be killed using <CODE>DosKillProcess</CODE>.
+If not found, nothing happens.
+</DL>
+
+<P><B>Example:</B>
+<PRE>
+&lt;PCK INDEX="2" ...&gt;
+&lt;KILLPROCESS
+    EXECFILE="NPSWPS.EXE" /&gt;
+...
+&lt;/PCK&gt;
+</PRE>
+</BODY>
+</HTML>
+

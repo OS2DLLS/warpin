@@ -1,0 +1,55 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Makroauflîsung</title>
+	</head>
+
+	<body>
+		Eine Reihe von Attributen, die sich auf das <code><a href="sref_main_PCK.html">PCK</a></code>-Element beziehen, akzeptiert sogenannte Makros.
+		<p>Makros sind WarpIN-spezifisch und nicht durch XML definiert, verletzen aber keine XML-Spezifikationen. Im Gegensatz zu internen XML-EntitÑten werden Makros erst dann aufgelîst, wenn das gesamte Skript erfolgreich analysiert wurde. Mit ihnen kînnen variable Daten eingefÅgt werden, die bis zur Installationszeit auf dem Rechner eines Benutzers unbekannt sind.</p>
+		<p>Die folgende Liste zeigt die Makros, die derzeit definiert sind. Beachten Sie, da· Makros nur dann aufgelîst werden, wenn in dieser Dokumentation ausdrÅcklich darauf hingewiesen wird, da· fÅr ein Element die Makroauflîsung unterstÅtzt wird.</p>
+		<p>WarpIN lîst Makros in der Reihenfolge dieser Liste auf. Beachten Sie, da· die AnfÅhrungszeichen nicht Teil der Makrodefinition sind.</p>
+		<ol>
+			<li><code>&quot;?:\&quot;</code>: Wenn dies gefunden wird, wird das Zeichen &quot;?&quot; durch den Buchstaben des <b>OS/2-Boot-Laufwerks</b> ersetzt. Das ist nÅtzlich, wenn Sie Dateien in die OS/2-Systemverzeichnisse ablegen mÅssen.
+			<p><b>Beispiel:</b></p>
+			<p><code>&lt;PCK ... TARGET=&quot;?:\OS2\DLL&quot; FIXEDPATH=&quot;YES&quot;&gt;</code> Hiermit wird das Verzeichnis \OS2\DLL als Zielpfad fÅr ein Paket angegeben, das nicht geÑndert werden kann.</p>
+			<p></p>
+			<li><code>&quot;$(<i>i</i>)&quot;</code><br>
+				<code>&quot;$(/<i>i</i>)&quot;</code><br>
+				(wobei <i>i</i> ein <b>Paketindex</b> ist): Dieser wird durch den Zielpfad des Pakets ersetzt, das den Index <i>i</i> hat.
+			<p>Wenn das erste Zeichen ein SchrÑgstrich (&quot;/&quot;) ist, wird der resultierende Pfad in die UNIX-Konvention umgewandelt, d.h. alle Backslashes werden in VorwÑrtsschrÑgstriche umgewandelt. Dies ist nÅtzlich, wenn Sie Pfade im UNIX-Stil benîtigen, z.B. fÅr Umgebungsvariablen und EMX-Ports (V0.9.6).</p>
+			<p><b>Beispiel:</b></p>
+			<pre>&lt;PCK ... &gt;
+    &lt;CREATEOBJECT
+        CLASSNAME=&quot;WPProgram&quot;
+        TITLE=&quot;SuperWord&quot;
+        LOCATION=&quot;&lt;WP_DESKTOP&gt;&quot;
+        SETUP=&quot;EXENAME=$(1)\bin\suprword.exe;OBJECTID=&lt;SUPERWORD&gt;&quot;
+    /&gt;
+&lt;/PCK&gt;
+</pre>
+			Erstellt ein Programmobjekt auf dem Desktop fÅr die ausfÅhrbare Datei, die sich im Unterverzeichnis bin des Installationspfades von Paket 1 befindet.
+			<p></p>
+			<li><code>&quot;$(<i>vendor</i>\<i>application</i>\<i>package</i>)&quot;</code><br>
+				<code>&quot;$(/<i>vendor</i>\<i>application</i>\<i>package</i>)&quot;</code><br>
+				Dieser wird durch den Zielpfad des installierten Pakets ersetzt, das dieser Paket-ID entspricht. Damit dies ordnungsgemÑ· funktioniert, sollten Sie auch ein <code><a href="sref_pck_REQUIRES.html">REQUIRES</a></code>-Element zum <code><a href="sref_main_PCK.html">PCK</a></code>-Element hinzufÅgen, damit eine korrekte Fehlermeldung angezeigt werden kann, wenn dieses Paket nicht installiert ist.
+			<p>Wenn das erste Zeichen ein SchrÑgstrich (&quot;/&quot;) ist, wird der resultierende Pfad in die UNIX-Konvention umgewandelt, d.h. alle Backslashes werden in VorwÑrtsschrÑgstriche umgewandelt. Dies ist nÅtzlich, wenn Sie Pfade im UNIX-Stil benîtigen, z.B. fÅr Umgebungsvariablen und EMX-Ports (V0.9.6).</p>
+			<p>Dies kann nur zum Verweisen auf zuvor installierte Pakete verwendet werden, nicht zum Verweisen auf Pakete im selben Archiv. Verwenden Sie stattdessen den Dezimalindex, wie oben beschrieben.</p>
+			<p></p>
+			<li><code>$(<i>env</i>)</code> (wobei <i>env</i> eine <b>Umgebungsvariable</b> ist): Diese wird durch den Wert der Umgebungsvariablen <i>env</i> ersetzt.
+			<p>Beachten Sie, da· immer dann, wenn WarpIN auf eine Zeichenkette &quot;$(xxx)&quot; an einer Stelle stî·t, an der die Makroauflîsung erlaubt ist, und wenn &quot;xxx&quot; nicht dezimal ist (wie oben) und keinen Backslash (\) enthÑlt, angenommen wird, da· es sich um eine Umgebungsvariable handelt.</p>
+			<p>Wenn die Umgebungsvariable nicht aufgelîst werden kann, fordert WarpIN den Benutzer zur Eingabe eines Wertes auf. Es wird empfohlen, solche Umgebungsvariablen mit dem Element <code><a href="sref_main_VARPROMPT.html">VARPROMPT</a></code> zu deklarieren.</p>
+			<p>WarpIN definiert eine Reihe von Umgebungsvariablen, die sicher aus Installationsskripten verwendet werden kînnen. Siehe &quot;<a href="env_2script.html">Skriptvariablen</a>&quot; fÅr Details.</p>
+			<p><b>Beispiel:</b></p>
+			<pre>&lt;PCK ... TARGET=&quot;$(MMBASE)\DLL&quot; FIXEDPATH=&quot;YES&quot;&gt;
+...
+&lt;/PCK&gt;
+</pre>
+			Gibt das <code>DLL</code>-Unterverzeichnis des MMPM/2-Systemverzeichnisses als Zielpfad fÅr ein Paket an. Diese Variable wird normalerweise in der <code>CONFIG.SYS</code> angegeben, wenn MMPM/2 installiert ist.
+		</ol>
+	</body>
+
+</html>

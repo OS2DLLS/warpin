@@ -1,0 +1,46 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>&lt;VARPROMPT&gt; ... &lt;/VARPROMPT&gt;</title>
+	</head>
+
+	<body>
+		Der <code>&lt;VARPROMPT&gt; ... &lt;/VARPROMPT&gt;-</code>A1-Block definiert die Benutzermeldung, die angezeigt wird, wenn keine Umgebungsvariable definiert ist.
+		<p>Dies kann nur auf der Root-Ebene im Skript, d.h. im <a href="sref_1_WARPIN.html"><code>WARPIN</code></a>-Block, angegeben werden. Auf der Seite &quot;<a href="intro_3scripts.html">Installationsskripte</a>&quot; finden Sie eine öbersicht, wo dieses Element platziert werden sollte.</p>
+		<p>Wenn Sie Umgebungsvariablen mit <a href="sref_0_macros.html">Makroauflîsung</a> angeben, mÅssen Sie sicherstellen, da· die Umgebungsvariable auf dem System des Benutzers definiert ist.</p>
+		<p>Wenn die Umgebungsvariable definiert ist, ersetzt WarpIN einfach das <code>$(var)</code>-Material in dem Skriptteil durch den Wert der Umgebungsvariablen. Dies ist bei vielen der in der CONFIG.SYS eingestellten vordefinierten Systemvariablen und den von WarpIN definierten vordefinierten <a href="env_2script.html">Skriptvariablen</a> ausreichend.</p>
+		<p>Es kann jedoch Situationen geben, in denen Sie nicht sicher sein kînnen, ob eine Umgebungsvariable existiert. So wird beispielsweise die Variable MMBASE nur gesetzt, wenn das OS/2-Multimedia-Subsystem (MMPM/2) auf dem System des Benutzers installiert ist. In diesen FÑllen muss die Installation entweder mit einer sinnvollen Fehlermeldung fehlschlagen oder der Benutzer sollte die Mîglichkeit erhalten, einen Wert fÅr diese Variable einzugeben.</p>
+		<p>Dasselbe gilt, wenn Sie fÅr Ihre Anwendung eigene Umgebungsvariablen definieren, die wahrscheinlich nicht auf dem System des Benutzers definiert sind. Sie kînnen daher jederzeit erzwingen, da· WarpIN wÑhrend des Installationsprozesses nach einem Wert fragt.</p>
+		<p>DafÅr wurde der <code>VARPROMPT</code>-Block entwickelt:</p>
+		<p><b>Syntax:</b></p>
+		<pre>&lt;VARPROMPT
+    NAME=&quot;<i>Name</i>&quot;
+    TYPE=&quot;{NUM(<i>min</i>,<i>max</i>)|ALPHA|PATH|FAIL}&quot;
+&gt;<i>Nachricht</i>&lt;/VARPROMPT&gt;
+</pre>
+		Geben Sie <b>zwischen</b> den Tags <tt>&lt;VARPROMPT&gt;</tt> und <tt>&lt;/VARPROMPT&gt;</tt> die Nachricht an, die dem Benutzer angezeigt werden soll.
+		<p><b>Attribute:</b></p>
+		<dl>
+			<br>
+			<dt><code>NAME=&quot;<i>Name</i>&quot;</code>
+			<dd>Erforderlich. Hiermit wird der Name der Umgebungsvariablen angegeben, nach der gefragt wird.
+			<p><b>Beispiel:</b></p>
+			<pre>&lt;VARPROMPT NAME=&quot;MMBASE&quot; TYPE=&quot;PATH&quot;
+&gt;Bitte geben Sie das MPMM/2-Hauptverzeichnis an (z.B. F:\MMOS2):
+&lt;VARPROMPT&gt;
+</pre>
+			<dt><code>TYPE=&quot;{NUM(<i>min</i>,<i>max</i>)|ALPHA|PATH|FAIL}&quot;</code>
+			<dd>Erforderlich. Hiermit wird festgelegt, was die Eingabeaufforderung tun soll. Dies mu· einer der folgenden Punkte sein:<br>
+			<ul>
+				<li><code>NUM(<i>min</i>, <i>max</i>)</code>: die angegebene Meldung und Aufforderung zur Eingabe einer Zahl anzeigen, die &gt;= min und &lt;= max sein mu·. Es erscheint eine SchaltflÑche &quot;OK&quot; und eine SchaltflÑche &quot;Abbrechen&quot; mit der Eingabeaufforderung.
+				<li><code>ALPHA</code>: die angegebene Meldung anzeigen und nach einer alphanumerischen Eingabe fragen. Ebenso wird eine SchaltflÑche &quot;OK&quot; und &quot;Abbrechen&quot; mit der Eingabeaufforderung angezeigt.
+				<li><code>PATH</code>: Aufforderung zur Eingabe einer vollstÑndigen Pfadangabe, die WarpIN auf eine gÅltige Syntax ÅberprÅfen sollt. Dadurch wird auch eine SchaltflÑche &quot;OK&quot; und &quot;Abbrechen&quot; mit der Eingabeaufforderung angezeigt.
+				<li><code>FAIL</code>: nicht zur Eingabe auffordern, sondern die angegebene Meldung als Fehlermeldung mit nur einer SchaltflÑche &quot;Abbrechen&quot; anzeigen. WarpIN wird danach beendet.
+			</ul>
+		</dl>
+	</body>
+
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>énderungen gegenÅber der alten Skriptsprache</title>
+	</head>
+
+	<body>
+		Die Skriptsprache von WarpIN hat sich mit V0.9.6 geÑndert. Die ursprÅngliche Motivation fÅr diese énderung war, WarpIN XML-konform zu machen, da die alte Skriptsprache (die vor V0.9.6 verwendet wurde) aus verschiedenen GrÅnden nicht mehr gÑngig genug war.
+		<p>Nach einer kurzen Debatte haben wir uns entschieden, die Skriptsprache leicht umzugestalten. Die neue Skriptsprache selbst ist nicht rÅckwÑrtskompatibel mit der alten Sprache, auch wenn sie sehr Ñhnlich ist.</p>
+		<p>WarpIN unterstÅtzt die alte Skriptsprache weiterhin auf zwei Arten:</p>
+		<ol>
+			<li>Wenn WarpIN ein Archiv mit einem alten Skript erhÑlt, wechselt es in den &quot;KompatibilitÑtsmodus&quot; und interpretiert das Skript nach den alten Syntaxregeln. Daher sollten alle Archive, die fÅr WarpIN-Versionen vor 0.9.6 erstellt wurden, noch funktionieren.<br>
+				Die alte Skriptsprache ist in dieser Referenz jedoch nicht mehr dokumentiert, um Entwickler davon zu Åberzeugen, auf die neue Sprache umzusteigen.
+			<p></p>
+			<li>WarpIN enthÑlt ein kleines Dienstprogramm, das ein altes Skript (eine.WIS-Textdatei) automatisch in den neuen Stil konvertiert.
+		</ol>
+		Die neue Sprache unterscheidet sich nicht so sehr von der alten Sprache. Allerdings mu·ten einige énderungen vorgenommen werden, um die XML-KompatibilitÑt zu erreichen. Die énderungen sind im Wesentlichen die folgenden:
+		<ol>
+			<li>Ein <a href="sref_0_xmlheader.html">XML-Header</a> wurde hinzugefÅgt. Dies ist auch das einzige Element, auf dem WarpIN entscheidet, ob in den &quot;KompatibilitÑtsmodus&quot; gewechselt werden soll. Wenn der XML-Header gefunden wird, erzwingt WarpIN die strenge neue XML-Syntax und meldet Fehler, wenn ein Skript im alten Stil folgt. Umgekehrt, wenn Sie vergessen, den XML-Header zu einem Skript im neuen Stil hinzuzufÅgen, wird der alte Parser am Skript erstickt.
+			<p></p>
+			<li>Bei XML wird zwischen Gro·- und Kleinschreibung unterschieden. Daher mÅssen Sie nun die WarpIN-Tags und -Attribute in Gro·buchstaben verwenden, wie in dieser Dokumentation beschrieben. Der alte Parser erlaubte es noch, gemischte Schreibweise zu verwenden.
+			<p></p>
+			<li>Die <code>HEAD</code>- und <code>BODY</code>-Tags sind nicht mehr vorhanden. Alle Elemente, die frÅher Unterelemente dieser beiden Tags waren, sind nun direkte Unterelemente des <code><a href="sref_1_WARPIN.html">WARPIN</a></code>-Elements.
+			<p></p>
+			<li>XML verlangt, da· alle Attribute Werte haben. Infolgedessen mu·ten eine Reihe von Attributen neu definiert werden, wie z.B. die alten Attribute <code>SELECT</code>, <code>NODESELECT</code>, <code>BASE</code> und <code>NOBASE</code> zum <code><a href="sref_main_PCK.html">PCK</a></code>-Element. Die neuen Definitionen finden Sie in der Dokumentation des <code><a href="sref_main_PCK.html">PCK</a></code>-Elements.
+			<p></p>
+			<li>XML verlangt, dass alle Attributwerte in AnfÅhrungszeichen stehen. Infolgedessen ist die Angabe von Dingen wie <code>INDEX=1</code> jetzt ungÅltig. Es mu· ab sofort <code>INDEX=&quot;1&quot;</code> sein.
+			<p></p>
+			<li>XML verlangt, da· ein Attribut einmal pro Element erscheint. Daher mu·ten wir die verschiedenen PCK-Attribute fÅr die Systemkonfiguration in Unterelemente des <code>PCK</code>-Elements konvertieren, die mehrfach vorkommen kînnen. Weitere Informationen finden Sie in der Dokumentation der neuen Elemente <a href="sref_pck_CLEARPROFILE.html"><code>CLEARPROFILE</code></a>, <a href="sref_pck_CONFIGSYS.html"><code>CONFIGSYS</code></a>, <a href="sref_pck_CREATEOBJECT.html"><code>CREATEOBJECT</code></a>, <a href="sref_pck_DEEXECUTE.html"><code>DEEXECUTE</code></a>, <a href="sref_pck_EXECUTE.html"><code>EXECUTE</code></a>, <a href="sref_pck_KILLPROCESS.html"><code>KILLPROCESS</code></a>, <a href="sref_pck_REGISTERCLASS.html"><code>REGISTERCLASS</code></a>, <a href="sref_pck_REPLACECLASS.html"><code>REPLACECLASS</code></a>, <a href="sref_pck_REQUIRES.html"><code>REQUIRES</code></a>, und <a href="sref_pck_WRITEPROFILE.html"><code>WRITEPROFILE</code></a>.
+			<p></p>
+			<li>WÑhrend wir dabei waren, haben wir die Syntax dieser frÅheren Attribute, die recht komplex und schwer zu beschreiben waren, stark bereinigt. Da diese Attribute nun Elemente sind, haben wir fÅr die verschiedenen Parameter neue Attribute definiert und diese gleichzeitig aufgerÑumt.
+			<p></p>
+			<li>Der REXX-Code im <code><a href="sref_main_REXX.html">REXX</a></code>-Element mu· in einem zusÑtzlichen XML <code>&lt;![CDATA[ .... ]]&gt;</code>;-Block enthalten sein, da er spitze Klammern enthalten kann. Dies lîst auch die Probleme, die der alte Parser mit &quot;weniger als&quot; und &quot;mehr als&quot; Vergleichen im REXX-Code hatte. Diese werden nun einfach Åbersprungen.
+		</ol>
+	</body>
+
+</html>

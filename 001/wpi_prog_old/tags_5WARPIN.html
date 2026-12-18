@@ -1,0 +1,64 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;WARPIN&gt; ... &lt;/WARPIN&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+The whole install script must be enclosed in <CODE>&lt;WARPIN&gt;</CODE> and
+<CODE>&lt;/WARPIN&gt;</CODE> tags
+(similar to the <CODE>&lt;HTML&gt; ... &lt;/HTML&gt;</CODE> tags with "real" HTML files).
+See the <A HREF="intro_3scripts.html">"Installation Scripts"</A>
+page for an overview where this tag should be placed.
+<P>The opening <CODE>WARPIN</CODE> tag knows the following attributes:
+<DL>
+
+<BR><DT><CODE>VERSION="<I>major.minor[.revision]</I>"</CODE>
+<DD>Optional. This specifies the minimum version of WarpIN which must be
+installed.
+This is useful if the install script uses tags that require a certain
+WarpIN version.
+<P><CODE>"<I>major.minor</I>"</CODE> must have the major and minor
+version codes for WarpIN
+(e.g. "0.9"). Optionally, you can specify the revision level (the third
+part of the WarpIN version number). If the third part is missing, "0" is
+assumed.
+<P>If the <CODE>VERSION</CODE> attribute is missing, "0.9.0" is assumed.
+<P><B>Note:</B> Do not use release-level version numbers here (those with even
+minor numbers), because this will cause your script to fail with developer's releases.
+So instead of "1.0", use "0.9". Instead of "1.2", use "1.1".
+
+<BR><DT><CODE>OS="<I>operating_system</I>"</CODE>
+<DD>Optional. This specifies the target operating system on which this archive
+can be installed. <CODE>"<I>operating_system</I>"</CODE> can be one of the following:
+<UL><LI>"OS2_2x" for OS/2 Version 2.x or higher. This is the default.
+<LI>"OS2_3x" for OS/2 Warp Version 3.x or higher.
+<LI>"OS2_4x" for OS/2 Warp Version 4.x or higher.
+<LI>"OS2_45x" for OS/2 Warp Version 4.5x or higher (WarpIN V0.9.16 and above only).
+</UL>This is useful to make sure that your product will not be installed on
+operating systems on which it will not run.
+If the specified requirements are not met on the user's system, installation is
+aborted.
+<P>Newer versions of OS/2 and eComStation report the following version strings:
+<UL><LI>OS/2 Warp 4 with FP13 and above: 4.50
+<LI>OS/2 Warp Server for e-Business: 4.50
+<LI>Merlin/Aurora Convenience Pak 1: 4.51
+<LI>Merlin/Aurora Convenience Pak 2: 4.52
+</UL>
+
+<BR><DT><CODE>CODEPAGE=<I>codepage</I></CODE>
+<DD>Optional. This specifies the codepage that the script is written in. This is
+useful for languages which need special characters to be displayed, such as
+Russian or Asian languages.
+<P>If this is not specified, codepage 850 is assumed for the script, which is the
+one holding most international characters.
+<P>The effect of this attribute has slightly changed with V0.9.18. However, the
+change is backward-compatible. Since WarpIN now processes all character data
+internally as Unicode, the entire script is converted to Unicode anyway. As a result,
+this now simply specifies the source codepage for the Unicode translation. This
+finally allows scripts to be created that will run on any system.
+
+</DL>
+</BODY>
+</HTML>
+

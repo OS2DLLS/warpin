@@ -1,0 +1,408 @@
+#ifndef OS2_INCLUDED
+   #include <os2.h>
+#endif
+DLGINCLUDE 1 "D:\cvs\warpin\001\frontend.res\dlgids.h"
+
+DLGTEMPLATE ID_WID_DRIVEINFO LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Информация о накопителях", ID_WID_DRIVEINFO, 315, -66, 148, 108,
+            FS_ICON | FS_ACCELTABLE, FCF_TITLEBAR
+    BEGIN
+        CONTAINER       ID_WIDI_DRIVECNR, 5, 3, 140, 99, CCS_MULTIPLESEL |
+                        CCS_READONLY | WS_GROUP
+                        PRESPARAMS PP_BACKGROUNDCOLOR, 0x00FFFFFFL
+    END
+END
+
+DLGTEMPLATE ID_WID_PRODUCTINFO LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WarpIN", ID_WID_PRODUCTINFO, 22, 6, 270, 152, FS_SCREENALIGN,
+            FCF_SYSMENU | FCF_TITLEBAR
+            PRESPARAMS PP_BACKGROUNDCOLOR, 0x00FFFFFFL
+    BEGIN
+        CONTROL         IDB_WARPINLOGO, -1, 5, 124, 23, 16, WC_STATIC,
+                        SS_BITMAP | WS_GROUP | WS_VISIBLE
+        CONTROL         "", ID_WIDI_INFOTEXT, 5, 24, 257, 96, WC_MLE,
+                        MLS_READONLY | MLS_WORDWRAP | MLS_VSCROLL | WS_GROUP |
+                        WS_TABSTOP | WS_VISIBLE
+                        PRESPARAMS PP_BACKGROUNDCOLOR, 0x00FFFFFFL
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        DEFPUSHBUTTON   "~ОК", DID_OK, 5, 6, 75, 12
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        PUSHBUTTON      "О~тменить", DID_CANCEL, 86, 6, 75, 12
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+    END
+END
+
+DLGTEMPLATE ID_WID_INSTALLING_STATUS LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WarpIN: Инсталляция...", ID_WID_INSTALLING_STATUS, 95, 24, 220,
+            129, , FCF_SYSMENU | FCF_TITLEBAR | FCF_NOBYTEALIGN
+    BEGIN
+        LTEXT           "Идёт установка...", ID_WIDI_INFOTEXT, 10, 115, 200,
+                        8, DT_WORDBREAK
+        LTEXT           "Текущий пакет:", ID_WIDI_CURPCKTXT, 10, 101, 65,
+                        8
+        LTEXT           "Подождите...", ID_WIDI_CURPCKTITLE, 80, 101, 120, 8
+        LTEXT           "Подождите...", ID_WIDI_CURPCKCOUNT, 80, 93, 120, 8
+        LTEXT           "Текущий файл:", ID_WIDI_CURFILETXT, 10, 81, 65, 8
+        LTEXT           "Подождите...", ID_WIDI_CURFILENAME, 80, 81, 120, 8
+        LTEXT           "Подождите...", ID_WIDI_CURFILECOUNT, 80, 73, 120, 8
+        LTEXT           "Каталог установки:", ID_WIDI_TARGETPATHTXT, 10, 61,
+                        65, 8
+        LTEXT           "Подождите...", ID_WIDI_TARGETPATHDIR, 80, 61, 120, 8
+        LTEXT           "Подождите...", ID_WIDI_TARGETPATHFREE, 80, 53, 120, 8
+        LTEXT           "Время:", ID_WIDI_TIMETXT, 10, 43, 65, 8
+        LTEXT           "00:00:00", ID_WIDI_TIMEELAPSED, 80, 43, 120, 8
+        LTEXT           " ", ID_WIDI_TIMELEFT, 80, 35, 120, 8
+        CONTROL         "", ID_WIDI_PROGRESSBAR, 10, 20, 200, 12, WC_STATIC,
+                        SS_FGNDFRAME | WS_GROUP | WS_VISIBLE
+                        PRESPARAMS PP_FOREGROUNDCOLOR, 0x00FF0000L
+        PUSHBUTTON      "Прервать установку...", DID_CANCEL, 105, 4, 105, 12
+    END
+END
+
+DLGTEMPLATE ID_WID_DATABASETHREAD LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Состояние базы данных", ID_WID_DATABASETHREAD, 12, -16, 243, 150, ,
+            FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        LTEXT           "Приложение:", -1, 5, 138, 75, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        LTEXT           "Ошибка", ID_WIDI_DBT_APPLICATION, 90, 138, 150, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        LTEXT           "Текущий пакет:", -1, 5, 129, 75, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        LTEXT           "Ошибка", ID_WIDI_DBT_PACKAGE, 90, 129, 150, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        LTEXT           "Текущий файл:", -1, 5, 120, 75, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        LTEXT           "Ошибка", ID_WIDI_DBT_FILE, 90, 120, 150, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        CONTROL         "", ID_WIDI_DBT_PROGRESSBAR, 5, 105, 230, 12,
+                        WC_STATIC, SS_FGNDFRAME | WS_GROUP | WS_VISIBLE
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        LTEXT           "Отчёт:", -1, 5, 93, 105, 8, NOT WS_GROUP
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        CONTROL         "", ID_WIDI_DBT_REPORTMLE, 5, 27, 230, 66, WC_MLE,
+                        MLS_READONLY | MLS_WORDWRAP | MLS_HSCROLL |
+                        MLS_VSCROLL | WS_TABSTOP | WS_VISIBLE
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        DEFPUSHBUTTON   "О~тменить", DID_CANCEL, 5, 6, 75, 12
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        PUSHBUTTON      "Сохранить отчёт ~как...", ID_WIDI_DBT_SAVEREPORTAS, 90,
+                        6, 75, 12
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+    END
+END
+
+DLGTEMPLATE ID_WID_CONFIRMDEINSTALL LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WarpIN: Деинсталляция пакетов", ID_WID_CONFIRMDEINSTALL, 25, 3,
+            260, 198, , FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        LTEXT           "Это приведёт к деинсталляции следующих пакетов:", -1,
+                        5, 183, 205, 8
+        LISTBOX         ID_WIDI_CFD_PACKAGESLIST, 5, 156, 250, 28
+        AUTOCHECKBOX    "Удалить файлы:", ID_WIDI_CFD_DELETEFILES, 5, 146,
+                        200, 8
+        LISTBOX         ID_WIDI_CFD_FILESLIST, 15, 118, 239, 27,
+                        LS_NOADJUSTPOS
+        AUTOCHECKBOX    "Откатить ~конфигурацию:", ID_WIDI_CFD_UNDOCONFIG, 5,
+                        106, 180, 9
+        CONTAINER       ID_WIDI_CFD_CONFIGCNR, 16, 24, 238, 82,
+                        CCS_MULTIPLESEL | WS_GROUP
+        DEFPUSHBUTTON   "~ОК", DID_OK, 6, 6, 65, 12
+        PUSHBUTTON      "О~тменить", DID_CANCEL, 80, 6, 65, 12
+    END
+END
+
+DLGTEMPLATE ID_WID_ENTERVARIABLE LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WarpIN: Ввод переменной", ID_WID_ENTERVARIABLE, 12, 6, 190, 84, ,
+            FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        LTEXT           "В сценарии установки обнаружена ссылка на переменну"
+                        "ю среды, но эта переменная не определена. Пожалуйст"
+                        "а, введите значение для этой переменной.",
+                        ID_WIDI_EV_INFOTEXT, 5, 48, 181, 32,
+                        DT_WORDBREAK
+        LTEXT           "заменяется", ID_WIDI_EV_SETTEXT, 5, 39, 179, 8
+        ENTRYFIELD      "", ID_WIDI_EV_ENTRYFIELD, 22, 26, 160, 8, ES_MARGIN
+        DEFPUSHBUTTON   "~ОК", DID_OK, 5, 6, 50, 12
+        PUSHBUTTON      "О~тменить установку", DID_CANCEL, 58, 6, 85, 12
+    END
+END
+
+DLGTEMPLATE ID_WID_FILELOCKED PRELOAD MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WarpIN: Файл заблокирован", ID_WID_FILELOCKED, 10, 12, 273, 124,
+            FS_NOMOVEWITHOWNER, FCF_SYSMENU | FCF_TITLEBAR | FCF_NOBYTEALIGN
+    BEGIN
+        LTEXT           "Файл ""%1"" используется другим процессом и не може"
+                        "т быть перезаписан.", ID_WIDI_EXISTS_TXT1, 5, 100,
+                        235, 18, DT_WORDBREAK
+        LTEXT           "Существующий файл:", -1, 5, 90, 105, 8
+        LTEXT           "0/0/1998", ID_WIDI_EXISTS_DATEOLD, 115, 90, 40, 8
+        LTEXT           "00:00:00", ID_WIDI_EXISTS_TIMEOLD, 160, 90, 45, 8
+        RTEXT           "0", ID_WIDI_EXISTS_SIZEOLD, 210, 90, 30, 8
+        LTEXT           "байт", -1, 245, 90, 25, 8
+        LTEXT           "Устанавливаемый файл:", -1, 5, 82, 105, 8
+        LTEXT           "0/0/1998", ID_WIDI_EXISTS_DATENEW, 115, 82, 40, 8
+        LTEXT           "00:00:00", ID_WIDI_EXISTS_TIMENEW, 160, 82, 45, 8
+        RTEXT           "0", ID_WIDI_EXISTS_SIZENEW, 210, 82, 30, 8
+        LTEXT           "байт", -1, 245, 82, 25, 8
+        LTEXT           "заменяется", ID_WIDI_EXISTS_INFOTEXT, 5, 72,
+                        260, 8
+                        PRESPARAMS PP_FOREGROUNDCOLOR, 0x00FF0000L
+        GROUPBOX        "Действие", -1, 6, 22, 258, 46
+        AUTORADIOBUTTON "~Пропустить этот файл", ID_WIDI_EXISTS_SKIP, 10, 52, 180,
+                        8, WS_TABSTOP
+        AUTORADIOBUTTON "П~овторить (разблокировать файл самостоятельно)",
+                        ID_WIDI_LOCKED_RETRY, 10, 44, 235, 8, WS_TABSTOP
+        AUTORADIOBUTTON "~Разблокировать (DosReplaceModule)", ID_WIDI_LOCKED_UNLOCK,
+                        10, 36, 235, 8, WS_TABSTOP
+        AUTORADIOBUTTON "Разблокировать ~всё (DosReplaceModule)",
+                        ID_WIDI_LOCKED_UNLOCKALL, 10, 28, 235, 8, WS_TABSTOP
+        DEFPUSHBUTTON   "~ОК", DID_OK, 5, 6, 65, 12
+        PUSHBUTTON      "О~тменить установку", DID_CANCEL, 84, 6, 105, 12
+    END
+END
+
+DLGTEMPLATE ID_WID_UPGRADE LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WarpIN", ID_WID_UPGRADE, 22, 6, 270, 152, FS_SCREENALIGN,
+            FCF_SYSMENU | FCF_TITLEBAR
+            PRESPARAMS PP_BACKGROUNDCOLOR, 0x00FFFFFFL
+    BEGIN
+        CONTROL         IDB_WARPINLOGO, -1, 5, 124, 23, 16, WC_STATIC,
+                        SS_BITMAP | WS_GROUP | WS_VISIBLE
+        CONTROL         "", ID_WIDI_INFOTEXT, 5, 24, 257, 96, WC_MLE,
+                        MLS_READONLY | MLS_WORDWRAP | MLS_VSCROLL | WS_GROUP |
+                        WS_TABSTOP | WS_VISIBLE
+                        PRESPARAMS PP_BACKGROUNDCOLOR, 0x00FFFFFFL
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        DEFPUSHBUTTON   "~Модернизировать существующие", ID_WIDI_NEXTBUTTON, 5, 6, 75,
+                        12
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        PUSHBUTTON      "~Исключить существующие", ID_WIDI_CANCELBUTTON, 86, 6, 75,
+                        12
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        PUSHBUTTON      "О~тменить", DID_CANCEL, 168, 6, 75, 12
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+    END
+END
+
+DLGTEMPLATE ID_WID_FILEEXISTS PRELOAD MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WarpIN: Файл существует!", ID_WID_FILEEXISTS, 10, 6, 273, 132,
+            FS_NOMOVEWITHOWNER, FCF_SYSMENU | FCF_TITLEBAR | FCF_NOBYTEALIGN
+    BEGIN
+        LTEXT           "Файл ""%1"" уже существует в каталоге ""%2"".",
+                        ID_WIDI_EXISTS_TXT1, 5, 111, 235, 18,
+                        DT_WORDBREAK
+        LTEXT           "Существующий файл:", -1, 5, 99, 105, 8
+        LTEXT           "0/0/1998", ID_WIDI_EXISTS_DATEOLD, 115, 99, 40, 8
+        LTEXT           "00:00:00", ID_WIDI_EXISTS_TIMEOLD, 160, 99, 45, 8
+        RTEXT           "0", ID_WIDI_EXISTS_SIZEOLD, 210, 99, 30, 8
+        LTEXT           "байт", -1, 245, 99, 25, 8
+        LTEXT           "Устанавливаемый файл:", -1, 5, 90, 105, 8
+        LTEXT           "0/0/1998", ID_WIDI_EXISTS_DATENEW, 115, 90, 40, 8
+        LTEXT           "00:00:00", ID_WIDI_EXISTS_TIMENEW, 160, 90, 45, 8
+        RTEXT           "0", ID_WIDI_EXISTS_SIZENEW, 210, 90, 30, 8
+        LTEXT           "байт", -1, 245, 90, 25, 8
+        LTEXT           "заменяется", ID_WIDI_EXISTS_INFOTEXT, 5, 78,
+                        260, 8
+                        PRESPARAMS PP_FOREGROUNDCOLOR, 0x00FF0000L
+        GROUPBOX        "Действие", -1, 5, 45, 260, 30
+        AUTORADIOBUTTON "~Пропустить этот файл", ID_WIDI_EXISTS_SKIP, 10, 57, 180,
+                        10, WS_TABSTOP
+        AUTORADIOBUTTON "~Заменить существующий файл файлом из архива",
+                        ID_WIDI_EXISTS_RENAME, 10, 48, 235, 10, WS_TABSTOP
+        PUSHBUTTON      "~Настройки...", ID_WIMI_PREFERENCES, 5, 24, 115,
+                        12
+        DEFPUSHBUTTON   "~ОК", DID_OK, 5, 6, 65, 12
+        PUSHBUTTON      "О~тменить установку", DID_CANCEL, 80, 6, 105, 12
+    END
+END
+
+DLGTEMPLATE ID_WID_CONFIGURINGSTATUS LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Заголовок диалога", ID_WID_CONFIGURINGSTATUS, 75, 68, 239, 25,
+            WS_SYNCPAINT, FCF_NOBYTEALIGN
+    BEGIN
+        ICON            ID_ICON, -1, 5, 7, 20, 16, WS_GROUP
+        CTEXT           "WarpIN", ID_WIDI_INFOTEXT, 32, 2, 206, 22,
+                        DT_VCENTER
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans Bold"
+    END
+END
+
+DLGTEMPLATE ID_WID_DEPENDENCIES LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Нарушение зависимостей", ID_WID_DEPENDENCIES, 22, 22, 316, 164,
+            NOT WS_SAVEBITS, FCF_SYSMENU | FCF_TITLEBAR | FCF_NOBYTEALIGN
+    BEGIN
+        LTEXT           "Пакеты, которые Вы выбрали для деинсталляции, требу"
+                        "ются другим пакетам в базе данных. Были обнаружены"
+                        " следующие зависимости:", -1, 6, 142,
+                        298, 18, DT_WORDBREAK
+        LTEXT           "Выбранный пакет...", -1, 8, 132, 110, 8
+        RTEXT           "... требуется ...", -1, 200, 132, 110, 8
+        CONTAINER       ID_WIDI_PACKAGESCNR, 8, 38, 301, 90, CCS_EXTENDSEL
+                        PRESPARAMS PP_BACKGROUNDCOLOR, 0x00FFFFFFL
+        PUSHBUTTON      "~Игнорировать...", DID_OK, 6, 20, 80, 12
+        LTEXT           "Игнорировать эти зависимости, всё равно удалить", -1,
+                        92, 20, 218, 12, DT_VCENTER
+        DEFPUSHBUTTON   "О~тменить", DID_CANCEL, 6, 6, 80, 12
+        LTEXT           "Не удалять (рекомендуется)", -1, 92, 6, 218,
+                        12, DT_VCENTER
+    END
+END
+
+DLGTEMPLATE ID_WID_DB_LEFT_PACKAGES LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "База данных WarpIN", ID_WID_DB_LEFT_PACKAGES, 100, 2, 212, 200,
+            NOT FS_DLGBORDER | NOT WS_SAVEBITS, FCF_NOBYTEALIGN
+    BEGIN
+        LTEXT           "Пакеты", ID_WIDI_HEADING, 9, 188, 199, 8,
+                        DT_VCENTER | DT_MNEMONIC
+        CONTAINER       ID_WIDI_PACKAGESCNR, 9, 48, 199, 138, CCS_EXTENDSEL
+                        PRESPARAMS PP_BACKGROUNDCOLOR, 0x00FFFFFFL
+        LTEXT           "Автор:", ID_WIDI_DB_AUTHOR_TXT, 8, 34, 75, 8
+        LTEXT           "Text", ID_WIDI_DB_AUTHOR, 94, 34, 115, 8
+        LTEXT           "Номер версии:", ID_WIDI_DB_VERSION_TXT, 8, 26, 75,
+                        8
+        LTEXT           "Текст", ID_WIDI_DB_VERSION, 94, 26, 115, 8
+        LTEXT           "Дата установки:", ID_WIDI_DB_INSTALLDATE_TXT, 8,
+                        18, 75, 8
+        LTEXT           "Текст", ID_WIDI_DB_INSTALLDATE, 94, 18, 115, 8
+        LTEXT           "Каталог установки:", ID_WIDI_DB_TARGETDIR_TXT, 8, 10,
+                        75, 8
+        LTEXT           "Текст", ID_WIDI_DB_TARGETDIR, 94, 10, 115, 8
+        LTEXT           "Файлов:", ID_WIDI_DB_FILES_TXT, 8, 2, 75, 8
+        LTEXT           "Текст", ID_WIDI_DB_FILES, 94, 2, 115, 8
+    END
+END
+
+DLGTEMPLATE ID_WID_DB_RIGHT_LIST LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Список файлов", ID_WID_DB_RIGHT_LIST, 100, 2, 212, 200, NOT
+            FS_DLGBORDER | NOT WS_SAVEBITS, FCF_NOBYTEALIGN
+    BEGIN
+        LTEXT           "Выбранный пакет", ID_WIDI_HEADING, 6, 188, 200, 8,
+                        DT_VCENTER
+        LTEXT           "Каталог установки:", ID_WIDI_TARGETPATHTXT, 6, 176,
+                        120, 8, NOT WS_GROUP
+        LTEXT           "", ID_WIDI_TARGETPATHDIR, 6, 168, 200, 8,
+                        DT_WORDBREAK | NOT WS_GROUP
+        CONTAINER       ID_WIDI_PACKAGESCNR, 6, 6, 200, 158, CCS_EXTENDSEL
+                        PRESPARAMS PP_BACKGROUNDCOLOR, 0x00FFFFFFL
+    END
+END
+
+DLGTEMPLATE ID_WID_PREFERENCES PRELOAD MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WarpIN: Настройки", ID_WID_PREFERENCES, 32, 54, 274, 152,
+            FS_NOMOVEWITHOWNER, FCF_SYSMENU | FCF_TITLEBAR | FCF_NOBYTEALIGN
+    BEGIN
+        GROUPBOX        "Если файл существует...", -1, 6, 67, 262, 82
+        GROUPBOX        "и ~старее чем в архиве", -1, 12, 107, 122,
+                        34, DT_MNEMONIC
+        AUTORADIOBUTTON "Показать диалог подтверждения", ID_WID_EXISTOLDER_PROMPT,
+                        18, 125, 110, 8, WS_TABSTOP
+        AUTORADIOBUTTON "Всегда перезаписывать файл", ID_WID_EXISTOLDER_OVERWRITE,
+                        18, 117, 110, 8, WS_TABSTOP
+        AUTORADIOBUTTON "Всегда пропускать файл", ID_WID_EXISTOLDER_SKIP, 18, 109,
+                        110, 8, WS_TABSTOP
+        GROUPBOX        "и имеет ту же ~дату, что и в архиве", -1, 140, 107,
+                        122, 34, DT_MNEMONIC
+        AUTORADIOBUTTON "Показать диалог подтверждения", ID_WID_EXISTSAME_PROMPT,
+                        146, 125, 110, 8, WS_TABSTOP
+        AUTORADIOBUTTON "Всегда перезаписывать файл", ID_WID_EXISTSAME_OVERWRITE,
+                        146, 117, 110, 8, WS_TABSTOP
+        AUTORADIOBUTTON "Всегда пропускать файл", ID_WID_EXISTSAME_SKIP, 146, 109,
+                        110, 8, WS_TABSTOP
+        GROUPBOX        "и ~новее, чем в архиве", -1, 12, 71, 122, 34,
+                        DT_MNEMONIC
+        AUTORADIOBUTTON "Показать диалог подтверждения", ID_WID_EXISTNEWER_PROMPT,
+                        18, 89, 110, 8, WS_TABSTOP
+        AUTORADIOBUTTON "Всегда перезаписывать файл", ID_WID_EXISTNEWER_OVERWRITE,
+                        18, 81, 110, 8, WS_TABSTOP
+        AUTORADIOBUTTON "Всегда пропускать файл", ID_WID_EXISTNEWER_SKIP, 18, 73,
+                        111, 8, WS_TABSTOP
+        GROUPBOX        "и он ~заблокирован", -1, 140, 71, 122, 34, DT_MNEMONIC
+        AUTORADIOBUTTON "Показать диалог подтверждения", ID_WID_LOCKED_PROMPT,
+                        146, 89, 110, 8, WS_TABSTOP
+        AUTORADIOBUTTON "Всегда разблокировать файл", ID_WID_LOCKED_UNLOCK, 146, 81,
+                        110, 8, WS_TABSTOP
+        AUTORADIOBUTTON "Всегда пропускать файл", ID_WID_LOCKED_SKIP, 146, 73, 110,
+                        8, WS_TABSTOP
+        LTEXT           "~Кодовая страница:", -1, 6, 52, 52, 12, DT_VCENTER |
+                        DT_MNEMONIC
+        CONTROL         "", ID_WID_CODEPAGE_DROPLIST, 66, 20, 202, 43,
+                        WC_COMBOBOX, CBS_DROPDOWNLIST | WS_GROUP |
+                        WS_TABSTOP | WS_VISIBLE
+        LTEXT           "Примечание: после изменения кодовой страницы потре"
+                        "буется перезапуск WarpIN.", -1, 66, 44, 202, 8
+        LTEXT           "~Журнал установки:", -1, 6, 32, 52, 12,
+                        DT_VCENTER | DT_MNEMONIC
+        ENTRYFIELD      "", ID_WID_LOGFILE_ENTRY, 68, 34, 198, 8, ES_MARGIN
+        AUTOCHECKBOX    "Показывать предупреждение, если в сценариях есть активный код RE~XX",
+                        ID_WID_SHOWREXXCONFIRM, 6, 20, 210, 10
+        DEFPUSHBUTTON   "~ОК", DID_OK, 6, 6, 65, 12
+        PUSHBUTTON      "О~тменить", DID_CANCEL, 80, 6, 65, 12
+    END
+END
+
+DLGTEMPLATE ID_WID_GLOBALSTATUS LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Текущее состояние установки", ID_WID_GLOBALSTATUS, 12, 22, 148, 76,
+            WS_VISIBLE, FCF_TITLEBAR
+    BEGIN
+        LTEXT           "Загрузка архива", ID_WIDI_LOADINGARCHIVE, 28, 62,
+                        116, 8
+        LTEXT           "Обобщение информации", ID_WIDI_COLLECTING, 28, 54,
+                        116, 8
+        LTEXT           "Удаление пакетов", ID_WIDI_REMOVING, 28, 46, 116,
+                        8
+        LTEXT           "Распаковка файлов", ID_WIDI_UNPACKING, 28, 38, 116, 8
+        LTEXT           "Обновление CONFIG.SYS", ID_WIDI_CONFIGSYS, 28, 30,
+                        116, 8
+        LTEXT           "Регистрация классов Workplace Shell",
+                        ID_WIDI_REGISTERING, 28, 22, 116, 8
+        LTEXT           "Создание объектов Workplace Shell",
+                        ID_WIDI_CREATINGOBJECTS, 28, 14, 116, 8
+        LTEXT           "Обновление базы данных", ID_WIDI_UPDATINGDATABASE, 28, 6,
+                        116, 8
+        CTEXT           "", ID_WIDI_ARROW, 18, 62, 10, 8
+    END
+END
+
+DLGTEMPLATE ID_WID_DELETE_FILENEWER PRELOAD MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WarpIN: Файл перезаписан!", ID_WID_DELETE_FILENEWER, 10, 6, 273,
+            132, FS_NOMOVEWITHOWNER, FCF_SYSMENU | FCF_TITLEBAR |
+            FCF_NOBYTEALIGN
+    BEGIN
+        LTEXT           "Файл ""%1"" перезаписан более новым файлом.",
+                        ID_WIDI_EXISTS_TXT1, 5, 111, 235, 18,
+                        DT_WORDBREAK
+        LTEXT           "Существующий файл:", -1, 5, 99, 105, 8
+        LTEXT           "0/0/1998", ID_WIDI_EXISTS_DATEOLD, 115, 99, 40, 8
+        LTEXT           "00:00:00", ID_WIDI_EXISTS_TIMEOLD, 160, 99, 45, 8
+        RTEXT           "0", ID_WIDI_EXISTS_SIZEOLD, 210, 99, 30, 8
+        LTEXT           "байт", -1, 245, 99, 25, 8
+        LTEXT           "Файл в базе данных:", -1, 5, 90, 105, 8
+        LTEXT           "0/0/1998", ID_WIDI_EXISTS_DATENEW, 115, 90, 40, 8
+        LTEXT           "00:00:00", ID_WIDI_EXISTS_TIMENEW, 160, 90, 45, 8
+        RTEXT           "0", ID_WIDI_EXISTS_SIZENEW, 210, 90, 30, 8
+        LTEXT           "байт", -1, 245, 90, 25, 8
+        LTEXT           "Вы всё равно хотите удалить этот файл?", -1, 4, 70,
+                        264, 12
+        DEFPUSHBUTTON   "~Да", DID_OK, 5, 6, 50, 12
+        PUSHBUTTON      "Да для ~всех", ID_WIDI_YESTOALL, 61, 6, 65, 12
+        PUSHBUTTON      "~Нет", ID_WIDI_NOBUTTON, 132, 6, 50, 12
+        PUSHBUTTON      "О~тменить деинсталляцию", DID_CANCEL, 188, 6, 80, 12
+    END
+END

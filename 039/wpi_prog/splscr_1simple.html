@@ -1,0 +1,87 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Minimal Script for One Package
+    </TITLE>
+</HEAD>
+<BODY>
+The following script is the minimal script for an archive which has only one
+single package in it with the index 1.
+No WPS objects will be created, no WPS classes registered,
+no CONFIG.SYS changes will be made.
+
+<P>To use this script, create an archive, adding all your files to package index 1,
+and add this script.
+
+<P><PRE>
+&lt;?xml version="1.0" encoding="iso-8859-1"?&gt;
+&lt;!DOCTYPE warpin SYSTEM "warpin.dtd"&gt;
+<P>
+&lt;WARPIN VERSION="0.9.6"&gt;
+<P>
+&lt;!-- Here come the different package descriptions, which must
+     match the packages in the archive. --&gt;
+<P>
+&lt;PCK INDEX="1"
+     PACKAGEID="Sample author\Sample app\Sample package\1\0\0"
+     TARGET="$(WARPIN_DEFAULTAPPSPATH)\SAMPLE"
+     TITLE="Sample app"
+     SELECT="YES"
+&gt;
+    &lt;DESCRIPTION&gt;This package contains a sample application.&lt;/DESCRIPTION&gt;
+&lt;/PCK&gt;
+<P>
+&lt;!-- Here come the different pages. The NEXTBUTTON element
+     can be omitted, except for the last page. --&gt;
+<P>
+&lt;!-- page 1: introductory readme page, word-wrap format. --&gt;
+<P>
+&lt;PAGE INDEX="1" TYPE="README"&gt;
+&lt;TEXT&gt;
+<P>
+Please read through all the following before installing.
+Then select "Next" to continue.
+Select "Cancel" to abort installation.&lt;/TEXT&gt;
+<P>
+&lt;README FORMAT="FLOW"&gt;
+This would be your readme in a text-view control, which
+can be pretty big.
+It is word-wrapped, and line breaks are removed, unless
+an empty line is found, which separates two paragraphs.
+&lt;/README&gt;
+<P>
+&lt;/PAGE&gt;
+<P>
+&lt;!-- The TYPE=CONTAINER page will list the packages which
+     can be installed. --&gt;
+<P>
+&lt;PAGE INDEX="2" TYPE="CONTAINER"&gt;
+&lt;TEXT&gt;
+On this page, you may deselect the package if it is already installed or change the package's target path. &lt;/TEXT&gt;
+&lt;/PAGE&gt;
+<P>
+&lt;!-- The TYPE=CONFIGURE page will show the user the
+     configuration. --&gt;
+<P>
+&lt;PAGE INDEX="3" TYPE="CONFIGURE"&gt;
+&lt;TEXT&gt;
+This is what you have selected for installation.&lt;/TEXT&gt;
+&lt;/PAGE&gt;
+<P>
+&lt;!-- Display another TEXT page to inform the user
+     that installation will begin. We use the TARGET="0"
+     with the NEXTBUTTON element which starts installation. --&gt;
+<P>
+&lt;PAGE INDEX="4" TYPE="TEXT"&gt;
+&lt;NEXTBUTTON TARGET="0"&gt;I~nstall&lt;/NEXTBUTTON&gt;
+&lt;TEXT&gt;
+<P>
+Now press "Install" to begin installing this archive.&lt;/TEXT&gt;
+&lt;/PAGE&gt;
+&lt;/WARPIN&gt;
+</PRE>
+<BR>
+</BODY>
+</HTML>
+
+

@@ -1,0 +1,60 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Examples
+    </TITLE>
+</HEAD>
+<BODY>
+To view some simple examples for <CODE>WIC.EXE</CODE>'s usage,
+type <CODE>wic -ha</CODE> on the command
+line.
+
+<P>This page will show you how to use the advanced command line options of
+<CODE>WIC.EXE</CODE>, whose usage might not be obvious.
+Assume that you wish to create an archive containing two packages, one for
+the language-independent stuff (called "Program") and one for the National
+Language Support (called "NLS", containing resources and documentation).
+Further assume that your program is called <CODE>PROGRAM.EXE</CODE> and loads
+an NLS DLL at startup, which holds language-dependent PM resources.
+
+<P>The easiest way to achieve this is to create two temporary directories on your
+disk, one for each package, called, say, <CODE>PROGRAM</CODE> and <CODE>NLS</CODE>.
+Into each directory, place the files as they would later be unpacked onto the
+user's hard disk (even if the target directories for both packages will later be
+the same). Example:
+
+<PRE>
+ TEMP
+   +-- PROGRAM (language-independent package, index 1)
+   |     +-- BIN   (Files: PROGRAM.EXE)
+   |     +-- CONFIG (Files: PROGRAM.CFG, config text file)
+   |
+   +-- NLS (National Language Support package, index 2)
+         |         (Files: README.TXT)
+         +-- BIN   (Files: PROG001.DLL -- PM NLS resources)
+         +-- HELP  (Files: PROG001.INF, PROG001.HELP)
+</PRE>
+Now place your installation script (called, say, <CODE>PROGRAM.WIS</CODE>) into
+the parent <CODE>TEMP</CODE> directory. To create an archive called
+<CODE>PROGRAM.WPI</CODE>, change to the <CODE>TEMP</CODE> directory and type:
+
+<P><CODE>wic -a program.wpi 1 -cprogram -r * 2 -cnls -r * -s program.wis</CODE>
+
+<P>This will create the two packages in <CODE>PROGRAM.WPI</CODE>, changing to
+<CODE>PROGRAM</CODE> and <CODE>NLS</CODE> before packing the files, respectively,
+and recursing into the subdirectories. In the script, you should specify the
+same target directory for the two packages and set the <CODE>BASE</CODE> attribute
+with the <A HREF="sref_main_PCK.html"><CODE>PCK</CODE> element,</A> so that both packages
+will always be in the same target directory. The user will then get three subdirectories
+in the target path, called <CODE>BIN</CODE>, <CODE>CONFIG</CODE> and <CODE>HELP</CODE>,
+and the <CODE>README.TXT</CODE> file would be in the target directory itself.
+
+<P>This is basically how I create the XWorkplace archive myself, for example. To
+automate this process, I have created a few batch files which automatically create
+those temporary directories, copy the files which have been rebuilt to the proper
+locations, and call <CODE>WIC.EXE</CODE>,
+so I won't accidentally forget a file in the archive.
+<BR>
+</BODY>
+</HTML>
+

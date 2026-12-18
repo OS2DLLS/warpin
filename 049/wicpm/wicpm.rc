@@ -1,0 +1,160 @@
+/*
+ * wicpm.rc
+ *  Recourse file for wicpm.
+ *
+ *  This file contains declarations wich are platform-specific, in
+ *  this case specific to OS/2 Presentation Manager (PM).
+ *
+ *  Copyright (C) 1998-2000 Teemu Ahola.
+ *
+ */
+#include <os2.h>
+#include "wicpm\wicpmres.h"
+
+ICON IDM_MAIN wicpm.ico
+
+MENU IDM_MAIN
+BEGIN
+    SUBMENU     "~Datei",                       IDM_MAIN_FILE
+    BEGIN
+        MENUITEM    "~Oeffnen...",              IDM_MAIN_FILE_OPEN
+        MENUITEM    "~Speichern als...",        IDM_MAIN_FILE_SAVEAS
+        MENUITEM    SEPARATOR
+        MENUITEM    "Script speichern ~als...", IDM_MAIN_FILE_SAVESCRIPT
+        MENUITEM    SEPARATOR
+        MENUITEM    "B~eenden",                 IDM_MAIN_FILE_EXIT
+    END
+    SUBMENU     "B~earbeiten",                  IDM_MAIN_EDIT
+    BEGIN
+        SUBMENU     "P~aket/Datei hinzufÅgen",  IDM_MAIN_EDIT_ADD
+        BEGIN
+            MENUITEM    "~Paket...",            IDM_MAIN_EDIT_ADD_PCK
+            MENUITEM    "~Datei...",            IDM_MAIN_EDIT_ADD_FILE_FILEDLG
+        END
+        SUBMENU     "Paket/Datei Entfe~rnen",   IDM_MAIN_EDIT_REMOVE
+        BEGIN
+            MENUITEM    "~Paket",               IDM_MAIN_EDIT_REMOVE_PCK
+            MENUITEM    "~Datei",               IDM_MAIN_EDIT_REMOVE_FILE
+        END
+        MENUITEM    "~Script hinzufÅgen...",    IDM_MAIN_EDIT_EDITSCRIPT
+    END
+    SUBMENU     "~Hilfe", IDM_MAIN_HELP
+    BEGIN
+        MENUITEM    "öber das ~Programm...",    IDM_MAIN_HELP_INFO
+    END
+END
+
+/* Package container popup menu */
+MENU IDM_PCKCONTAINER_MENU
+BEGIN
+    MENUITEM        "P~aket hinzufÅgen...",     IDM_PCKCONTAINER_ADD
+    MENUITEM        "Paket entfe~rnen",         IDM_PCKCONTAINER_REMOVE
+    MENUITEM        "Paket b~earbeiten...",     IDM_PCKCONTAINER_EDIT
+END
+
+/* File container popup menu */
+MENU IDM_FILECONTAINER_MENU
+BEGIN
+    MENUITEM        "D~ateien hinzufÅgen...",   IDM_FILECONTAINER_ADD_FILEDLG
+    MENUITEM        "Datei entfe~rnen",         IDM_FILECONTAINER_REMOVE
+    MENUITEM        "Install-Pfad b~earbeiten", IDM_FILECONTAINER_EDITINSTALLPATH
+END
+
+MENU IDM_PAGE_MENU
+BEGIN
+    MENUITEM        "~Textseite hinzufÅgen...", IDM_PAGE_ADDTEXT
+    MENUITEM        "~Readme-Seite hinzufÅgen", IDM_PAGE_ADDREADME
+    MENUITEM        "~Container-Seite anfÅgen", IDM_PAGE_ADDCONTAINER
+    MENUITEM        "K~onfig-Seite hinzufÅgen", IDM_PAGE_ADDCONFIGURE
+    MENUITEM        "S~eite bearbeiten...",     IDM_PAGE_EDITPAGE
+END
+
+MENU IDM_GROUP_MENU
+BEGIN
+    MENUITEM        "GROUP-T~ag hinzufÅgen",    IDM_GROUP_ADDTAG
+    MENUITEM        "GROUP-Tag entfe~rnen",     IDM_GROUP_REMOVETAG
+END
+
+STRINGTABLE
+BEGIN
+    WPMSI_MAINWND_TITLE             "Erstellen von WarpIN-Archiven"
+    WPMSI_MAINWND_PACKAGES          "Pakete"
+    WPMSI_MAINWND_FILES             "Dateien"
+    WPMSI_TITLE_GENERAL             "Allgemeine Paketinfo (1/3)"
+    WPMSI_TAB_GENERAL               "All~gemein"
+    WPMSI_TITLE_DESCR               "Allgemeine Beschreibung (2/3)"
+    WPMSI_TAB_DESCR                 "~Beschreibung"
+    WPMSI_TITLE_KEYWORDS            "Allgemeine SchlÅsselworte (3/3)"
+    WPMSI_TAB_KEYWORDS              "~SchlÅsselworte"
+    WPMSI_TITLE_CONFIGSYS           "Config.sys-Optionen"
+    WPMSI_TAB_CONFIGSYS             "~Config.sys"
+    WPMSI_TITLE_OBJECT              "Objektverwaltung"
+    WPMSI_TAB_OBJECT                "~Objekt"
+    WPMSI_TITLE_CLASSREG            "WPS-Klasse registrieren (1/2)"
+    WPMSI_TAB_CLASSREG              "~WPS-Klasse"
+    WPMSI_TITLE_CLASSREPL           "WPS-Klasse ersetzen (2/2)"
+    WPMSI_TAB_CLASSREPL             "WPS-Klasse"
+    WPMSI_TITLE_REQUIRES            "Benîtigte Pakete"
+    WPMSI_TAB_REQUIRES              "Ve~rwendet"
+    WPMSI_TITLE_EXECUTE             "Anwendung ausfÅhren"
+    WPMSI_TAB_EXECUTE               "AusfÅhr~en"
+    WPMSI_TITLE_PRFCLEAR            "Profil leeren (1/2)"
+    WPMSI_TAB_PRFCLEAR              "~Profil"
+    WPMSI_TITLE_PRFWRITE            "Profil schreiben (2/2)"
+    WPMSI_TAB_PRWWRITE              "Profil"
+    WPMSI_TITLE_BROWSER             "Script-Browser"
+    WPMSI_TAB_BROWSER               "~Browser"
+    WPMSI_OPENFILE                  "Datei îffnen"
+    WPMSI_TITLE_WARPIN              "WARPIN-Tag"
+    WPMSI_TITLE_HEAD                "HEAD-Tag"
+    WPMSI_TITLE_GROUP               "GROUP-Tag"
+    WPMSI_TITLE_BODY                "BODY-Tag"
+    WPMSI_TITLE_PAGE                "PAGE-Tag"
+
+    WPMSI_CNR_PACKAGE               "Paket"
+    WPMSI_CNR_PACKAGEID             "Paket-ID"
+    WPMSI_CNR_APPNAME               "Anwendungsname"
+    WPMSI_CNR_AUTHOR                "Autor"
+    WPMSI_CNR_VERSION               "Version"
+    WPMSI_CNR_TARGETPATH            "Ziel-Pfad"
+    WPMSI_CNR_FILES                 "Dateien"
+    WPMSI_CNR_TOTALSIZE             "Gesamtgrî·e"
+    WPMSI_CNR_TITLE_PACKAGES        "Pakete"
+    WPMSI_CNR_FILENAME              "Dateiname"
+    WPMSI_CNR_FILEPATH              "Dateipfad"
+    WPMSI_CNR_INSTALLPATH           "Datei-Installationspfad"
+    WPMSI_CNR_FILESIZE              "Dateigrî·e"
+    WPMSI_CNR_TITLE_FILES           "Dateien"
+    WPMSI_CNR_PAGEINDEX             "Seiten-Index"
+    WPMSI_CNR_PAGETYPE              "Seiten-Typ"
+
+    WPMSI_PATH_NAME_ERROR           "Fehler im Pfadnamen."
+    WPMSI_PATH_NAME_ERROR_MSG       "Sie kînnen keine absoluten Laufwerksangaben in "
+                                    "einem Archiv speichern, da dies voraussetzen wÅrde, "
+                                    "da· der Benutzer Åber dieselben Laufwerksbuchstaben "
+                                    "verfÅgt."
+    WPMSI_WRITE_ERROR               "Schreibfehler"
+    WPMSI_WRITE_ERROR_SCRIPT        "Fehler beim Schreiben des Scripts!"
+    WPMSI_READY                     "Bereit"
+    WPMSI_COMPRESSING_FILES         "Dateien werden komprimiert"
+    WPMSI_PROCESS_PACKAGE           "Paket wird verarbeitet: %s\n\t- %u Datei(en).\n\t- %u Bytes Gesamtgrî·e.\n"
+    WPMSI_FILE_COMPRESSED           "Datei %s wurde komprimiert.\n\t-> %u%% Kompressions-Ratio.\n"
+    WPMSI_ADD_FILE                  "Datei hinzufÅgen: %s%s\n"
+    WPMSI_GENERATE_SCRIPT           "WarpIN-Script generieren und hinzufÅgen.\n\t- Script-Grî·e betrÑgt %u Bytes.\n"
+    WPMSI_SCRIPT_MESSAGE1           "Nachrichten-Wert: %u"
+    WPMSI_SCRIPT_MESSAGE2           "bei Zeile: %u"
+
+    WPMSI_TRAPMESSAGE1      "\nWicPM-Absturzmeldung -- Datum: %04d-%02d-%02d, Zeit: %02d:%02d:%02d\n"
+    WPMSI_TRAPMESSAGE2      "-------------------------------------------------------\n"
+                            "\nInterner Fehler in WicPM aufgetreten!\n"
+                            "Bitte kontaktieren Sie den Autor, damit dieser Fehler in zukÅnftigen\n"
+    WPMSI_TRAPMESSAGE3      "WarpIN-Versionen behoben werden kann. Die E-Mail-Adresse des Autors\n"
+                            "kann dem WicPM-Benutzerhandbuch entnommen werden. Bitte liefern Sie\n"
+                            "diese Datei (%s) mit Ihrer E-Mail mit und beschreiben Sie\n"
+    WPMSI_TRAPMESSAGE4      "so genau wie mîglich die Bedingungen, unter denen der Fehler\n"
+                            "aufgetreten ist.\n"
+                            "\nWicPM-Version ausgefÅhrt: %s erstellt %s\n"
+END
+
+rcinclude "..\..\049\wicpm\wicpm.dlg"
+

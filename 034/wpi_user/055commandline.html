@@ -1,0 +1,72 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Sintaxis de ejecuci¢n de WarpIN
+    </TITLE>
+</HEAD>
+<BODY>
+êsta es la sintaxis de ejecuci¢n de WarpIN:
+
+<PRE>
+    warpin [-F] [-I] [-U] [-i] [-d<I>dir-bdatos</I>] [<I>archivador</I>]
+</PRE>
+
+Si se especifica como par†metro el nombre de un archivo de instalaci¢n
+(<CODE><I>archivador</I></CODE> arriba), WarpIN se iniciar† en
+<A HREF="060archives.html">modo instalaci¢n</A> e intentar† instalar los
+paquetes que contenga el archivo especificado.
+
+<P>Los archivos de WarpIN normales tienen la extensi¢n <CODE>.WPI</CODE>.
+Puesto que WarpIN se asocia a s° mismo con los archivos <CODE>*.WPI</CODE>,
+simplemente puede pulsar con el rat¢n dos veces sobre los archivadores WPI para
+que WarpIN los instale.
+
+<P>Note que empezando en la v0.9.14, WarpIN tambiÇn soporta archivadores
+autoinstalables con una extensi¢n <CODE>.EXE</CODE>. Es mejor instalarlos
+pulsando dos veces con el rat¢n sobre el archivo EXE, aunque tambiÇn se pueden
+pasar como par†metro <CODE><I>archivador</I></CODE> al ejecutar
+<CODE>WARPIN.EXE</CODE>.
+
+<P>Si no se especifica ning£n archivo de instalaci¢n, WarpIN se iniciar† en
+<A HREF="070database.html">modo base de datos</A>.
+
+<P>Adem†s, WarpIN admite algunas otras <B>opciones de ejecuci¢n</B> que le
+permiten soslayar su comportamiento autoinstalador por omisi¢n:
+
+<UL>
+<LI>Si no se especifica ninguna opci¢n, WarpIN siempre comprobar† si ya est†
+instalado antes de hacer nada m†s. Si determina que hay otra instalaci¢n de
+WarpIN activa, le preguntar† si esa otra instalaci¢n debe ser inhabilitada o
+actualizada.
+
+<LI>Si se especifica la opci¢n <CODE>-F</CODE> (modo <B>forzar</B>), WarpIN
+siempre inhabilitar† la instalaci¢n existente, si hay una, y le permitir†
+recrear sus propios objetos del WPS.
+
+<P>Puede utilizar la opci¢n <CODE>-F</CODE> con su instalaci¢n de WarpIN
+existente si sus objetos del WPS se han da§ado de alguna forma, p.e. si ya no
+parece funcionar pulsando dos veces sobre los archivos WPI con el rat¢n.
+
+<P><LI>Si se especifica la opci¢n <CODE>-I</CODE> (modo <B>ignorar</B>), WarpIN
+obviar† comprobar autom†ticamente si ya est† instalado. Esto podr°a resultar
+£til en ciertas situaciones si el WPS no est† en ejecuci¢n.
+
+<P><LI>Si se especifica la opci¢n <CODE>-U</CODE> (modo act<b>u</b>alizar),
+WarpIN siempre se copiar† a s° mismo sobreescribiendo la instalaci¢n activa
+existente, si hay una en un directorio diferente. Si no existe ninguna, se le
+notificar† un error.
+
+<P><LI>Si se especifica la opci¢n <CODE>-i</CODE> (modo <B>instalaci¢n
+silenciosa</B>), WarpIN siempre inhabilitar† una instalaci¢n existente, si la
+hay, y recrear† sus propios objetos del WPS. Es igual que la opci¢n
+<CODE>-F</CODE> (modo <B>forzar</B>) excepto que no habr† solicitudes de
+confirmaci¢n ni mensajes de error.
+
+<P><LI>La opci¢n <CODE>-d<I>dir-bdatos</I></CODE> permite al usuario ignorar la
+v°a de acceso actual a la base de datos que utiliza WarpIN. êsta est† por
+omisi¢n en el directorio en el que estÇ instalado WarpIN.
+
+</UL>
+</BODY>
+</HTML>
+

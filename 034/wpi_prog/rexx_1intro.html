@@ -1,0 +1,63 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Introducci¢n a REXX
+    </TITLE>
+</HEAD>
+<BODY>
+En una secuencia de instalaci¢n de WarpIN, se llama todo el c¢digo REXX
+<B>antes de que se interprete la secuencia de instalaci¢n</B>. Todas las
+llamadas a REXX de la secuencia se sustituir n por el valor devuelto por cada
+funci¢n que se llame o se eliminar n de la secuencia si no se devuelve ning£n
+valor.
+
+<P>Con el soporte de REXX de WarpIN puede alterar din micamene el contenido de
+una secuencia de instalaci¢n. Si conoce un poco JavaScript: esto puede simular
+la funcionalidad del m‚todo <CODE>document.write()</CODE>, pero tambi‚n se
+puede usar para ejecutar c¢digo REXX arbitrario.
+
+<P>Para utilizar el soporte de REXX de WarpIN, necesita dos cosas en su
+secuencia de instalaci¢n:
+
+<OL><LI><B>Declarar</B> funciones REXX que opcionalmente puedan devolver una
+cadena que tenga sentido en una secuencia de instalaci¢n de WarpIN.
+
+<P>El c¢digo REXX se <B>declara</B> utilizando bloques
+<A HREF="sref_main_REXX.html"><CODE>REXX</CODE></A>.
+
+<P><LI><B>Invocar</B> (llamar) las funciones desde la posici¢n en la que se
+deber¡a insertar la cadena din mica. Esto se hace con la siguiente
+<B>sintaxis</B>:
+
+<P><CODE>=("<I>nombredelafunci¢n</I> [<I>par metros</I>]")</CODE>
+
+<P>donde <CODE><I>nombredelafunci¢n</I></CODE> debe coincidir con el nombre
+de la funci¢n de un elemento
+<A HREF="sref_main_REXX.html"><CODE>REXX</CODE></A> existente. Los
+<CODE><I>par metros</I></CODE> son opcionales y se pueden analizar en el
+c¢digo REXX con la funci¢n est ndar <CODE>parse</CODE>.
+
+</OL>
+
+Si se encuentra alg£n elemento <CODE>REXX</CODE> en la secuencia de
+instalaci¢n, WarpIN har  lo siguiente:
+
+<OL><LI>Mientras se lee la secuencia, WarpIN almacena internamente las
+secciones de c¢digo REXX con el nombre de funci¢n dado en el atributo
+<CODE>NAME</CODE> del elemento <CODE>REXX</CODE>.
+
+<P><LI>Ejecutar todas las llamadas a funciones REXX encontradas en la
+secuencia. Todas las llamadas a las funciones se sustituyen por los valores
+devueltos por cada funci¢n respectiva. Si la funci¢n REXX no devolvi¢ nada,
+simplemente se elimina la llamada a la funci¢n.
+
+<P><LI>A continuaci¢n se analiza la secuencia modificada una segunda vez.
+
+</OL>
+
+En otras palabras, puede pensar en las secciones <CODE>=(...)</CODE>
+como partes variables de la secuencia que se rellenan justo antes de
+empezar a interpretarla.
+<BR>
+</BODY>
+</HTML>

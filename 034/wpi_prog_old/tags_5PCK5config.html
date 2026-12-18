@@ -1,0 +1,202 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        El atributo CONFIGSYS
+    </TITLE>
+</HEAD>
+<BODY>
+Esta p†gina explica c¢mo cambiar el archivo CONFIG.SYS con el atributo
+<CODE>CONFIGSYS</CODE> de la etiqueta
+<A HREF="tags_5PCK.html"><CODE>PCK</CODE></A> de apertura.
+
+<P><B>En cualquier caso, note que recomendamos no cambiar el archivo
+CONFIG.SYS</B> para empezar. Con muchas aplicaciones, los cambios a CONFIG.SYS
+son el resultado de una falta de dise§o conceptual por parte del programador.
+Especialmente si piensa cambiar las v°as de acceso del sistema para apuntar a
+su directorio de instalaci¢n, vuelva a pensarlo. Esto fuerza al usuario a
+reiniciar, ralentiza el sistema, hace m†s dif°cil la desinstalaci¢n y mover de
+lugar los directorios de la aplicaci¢n se vuelve muy engorroso. El 99% de las
+aplicaciones NO necesitan que se cambien las v°as de acceso al sistema si
+simplemente usan las APIs de OS/2 para recabar informaci¢n sobre su ejecutable.
+
+<P>B†sicamente, s¢lo se me ocurren cuatro situaciones en las que cambiar el
+archivo CONFIG.SYS ser°a realmente necesario:
+
+<OL><LI>Controladores de dispositivo, por supuesto.
+
+<P><LI>Aplicaciones que sustituyen partes del sistema (tales como intÇrpretes
+de mandatos, DLLs sustitutas, y dem†s). Para registrar clases del WPS, sin
+embargo, cambiar CONFIG.SYS casi nunca es necesario puesto que la clase de
+listas del WPS admite especificar v°as de acceso completas. Para probar esta
+tesis: Xworkplace es una de las colecciones de clases sustitutas disponibles
+m†s complejas y no necesita cambios a CONFIG.SYS.
+
+<P><LI>Registrar DLLs globales de sistema en la clave SYS_DLLS en OS2.INI para
+alterar el comportamiento del Presentation manager. Esas DLLs tienen que estar
+en LIBPATH.
+
+<P><LI>Extensiones del sistema grandes que a§aden un mont¢n de funciones nuevas
+y son una base para otros programas, tal como EMX o XFree/2. êstas crean
+†rboles de directorios completos, incluyendo directorios <CODE>BIN</CODE> y
+<CODE>DLL</CODE>, en los que otros programas tambiÇn insertar†n sus propios
+archivos. Pero por otro lado, mucho del entorno que estos paquetes necesitan se
+puede crear utilizando archivos CMD, lo cual ahorra al usuario reiniciar cada
+vez que el entorno cambia.
+</OL>
+
+Vale, basta de predicar. El atributo
+<CODE>CONFIGSYS="<I>directiva</I>[|<I>modificadores</I>...]"</CODE> de la
+etiqueta <A HREF="tags_5PCK.html"><CODE>PCK</CODE></A> de apertura es un
+poco complejo, pero muy flexible.
+
+<P>Por omisi¢n (es decir, si no se especifican
+<CODE><I>modificadores</I></CODE>), el atributo <CODE>CONFIGSYS</CODE>
+simplemente a§adir† <CODE><I>directiva</I></CODE> en una nueva l°nea en el
+archivo CONFIG.SYS del usuario sin m†s comprobaciones.
+
+<P><B>Ejemplo:</B> <CODE>CONFIGSYS="SET RESTARTOBJECTS=NO"</CODE>
+a§adir°a esa l°nea al final de CONFIG.SYS (incluso si ya existiera otra
+directiva <CODE>SET RESTARTOBJECTS</CODE>).
+
+<P>However, there are many <CODE><I>modifiers</I></CODE> available which
+allow for a more flexible CONFIG.SYS manipulation, which is necessary in
+many cases. These modifiers must appear after a <CODE>"|"</CODE> character.
+
+<DL><DT><CODE>UNIQUE[(<I>directiva2</I>)]</CODE>
+
+<DD>Se asegura de que la parte <CODE><I>directiva</I></CODE> del atributo
+<CODE>CONFIGSYS</CODE> s¢lo aparezca una vez, es decir, sea £nica dentro de
+CONFIG.SYS, buscando una l°nea parecida y sustituyendo esa l°nea con la nueva.
+Si no se encuentra una l°nea parecida as°, la nueva se a§ade al final de
+CONFIG.SYS (esa posici¢n se puede cambiar con <CODE>ADDTOP</CODE>,
+<CODE>ADDBEFORE</CODE>, <CODE>ADDAFTER</CODE>).
+
+<P>Las b£squedas no distinguen may£sculas y min£sculas.
+
+<P>Se da por supuesto que <I>directiva</I> contiene un car†cter Æ=Ø, como lo
+tienen todas las directivas de CONFIG.SYS. El comportamiento exacto de
+<CODE>UNIQUE</CODE> depende de la sintaxis:
+
+<UL><BR>
+<LI>si se especifica <CODE>UNIQUE</CODE> solo (sin los corchetes ni
+<CODE><I>directiva2</I></CODE>), se busca en CONFIG.SYS una l°nea que contenga
+la parte antes del car†cter Æ<CODE>=</CODE>Ø de <I>directiva</I>.
+
+<P>Esto s¢lo es £til para directivas aisladas de CONFIG.SYS tales como
+<CODE>SET xxx=</CODE> cuya parte izquierda (antes de Æ=Ø) s¢lo aparecer† una
+vez en CONFIG.SYS.
+
+<P>Ejemplo: <CODE>CONFIGSYS="PROTECTONLY=YES | UNIQUE"</CODE> sustituir°a
+cualquier directiva <CODE>"PROTECTONLY="</CODE> con la nueva l°nea. Si no
+existe tal l°nea, se a§ade una nueva al final (esa posici¢n se puede cambiar
+con <CODE>ADDTOP</CODE>, <CODE>ADDBEFORE</CODE>, <CODE>ADDAFTER</CODE>).
+
+<P><LI>Si se especifica <CODE>UNIQUE</CODE> con la parte
+<CODE>(<I>directiva2</I>)</CODE>, se busca en CONFIG.SYS una l°nea que contenga
+la parte antes del car†cter Æ<CODE>=</CODE>Ø de <CODE><I>directiva</I></CODE>
+<I>y</I> <CODE><I>directiva2</I></CODE> como subcadena tras el car†cter
+Æ<CODE>=</CODE>Ø.
+
+<P><B>Ejemplo:</B>
+
+<P><CODE>CONFIGSYS="BASEDEV=DANIS506.ADD | UNIQUE(IBM1S506.ADD)"</CODE>
+
+<P>buscar°a una l°nea que contuviera tanto <CODE>BASEDEV=</CODE> como
+<CODE>IBM1S506.ADD</CODE> y la sustituir°a con
+<CODE>BASEDEV=DANIS506.ADD</CODE>.
+
+<P>Esta sintaxis es necesaria para a§adir controladores de dispositivo,
+porque seguro que habr† m†s de una directiva <CODE>BASEDEV</CODE> en
+CONFIG.SYS.
+
+<P>Esto tambiÇn funciona con directivas <CODE>DEVICE=</CODE> que puedan
+especificar una v°a de acceso completa como sigue:
+
+<P><CODE>CONFIGSYS="DEVICE=$(1)\bin\bloquear.drv | UNIQUE(estable.drv)"</CODE>
+
+<P>Esto sustituir°a una l°nea que contuviera tanto <CODE>DEVICE=</CODE> como
+<CODE>estable.drv</CODE> con
+<CODE>DEVICE=[<I>v°a_del_paquete_1</I>]\bin\bloquear.drv</CODE>, usando
+<A HREF="tags_5PCK3macros.html">resoluci¢n de macros</A>.
+</UL>
+
+<BR><DT><CODE>ADDRIGHT</CODE>
+
+<DD>Da por supuesto que <CODE><I>directiva</I></CODE> contiene un car†cter
+Æ<CODE>=</CODE>Ø y busca esa primera parte en CONFIG.SYS. Es £til para las
+directivas de v°as de acceso (<CODE>SET PATH</CODE> y similares).
+
+<P>Si se encuentra la primera parte de <CODE><I>directiva</I></CODE>, la parte
+tras el car†cter Æ<CODE>=</CODE>Ø se anexa a esa l°nea en CONFIG.SYS. Si no se
+encuentra una l°nea correspondiente, se a§ade una nueva l°nea al final
+de CONFIG.SYS (esa posici¢n se puede cambiar con <CODE>ADDTOP</CODE>,
+<CODE>ADDBEFORE</CODE>, <CODE>ADDAFTER</CODE>).
+
+<P>No se puede usar con <CODE>UNIQUE</CODE> ni <CODE>ADDLEFT</CODE>.
+
+<P><B>Ejemplo:</B>
+
+<PRE>CONFIGSYS="SET PATH=$(1)\BIN | ADDRIGHT"</PRE>
+anexa el subdirectorio <CODE>BIN</CODE> del directorio destino del paquete 1 a
+la directiva PATH del sistema usando
+<A HREF="tags_5PCK3macros.html">resoluci¢n de macros</A>.
+
+<BR><DT><CODE>ADDLEFT</CODE>
+
+<DD>Igual que <CODE>ADDRIGHT</CODE>, pero la parte tras el car†cter
+Æ<code>=</code>Ø se inserta al principio de la lista (p.e. para sustituir DLLs
+del sistema). Tenga mucho cuidado con Çste, ya que puede causar verdaderos
+problemas.
+
+<P>No se puede usar con <CODE>UNIQUE</CODE> ni <CODE>ADDRIGHT</CODE>.
+
+<BR><DT><CODE>ADDTOP</CODE> o <CODE>ADDAFTER(<I>xxx</I>)</CODE> o
+<CODE>ADDBEFORE(<I>xxx</I>)</CODE>
+
+<DD>Por omisi¢n, las l°neas se a§aden al final de CONFIG.SYS. Estas
+palabras clave modifican este comportamiento de modo que las l°neas se
+inserten al principio, antes o despuÇs de una l°nea que contenga el texto
+ÆxxxØ.
+
+<P><B>Ejemplos:</B>
+<PRE>CONFIGSYS="BASEDEV=BLOQUEOSIS.ADD /BLOQUEAR | UNIQUE(BLOQUEOSIS.ADD)
+ADDBEFORE(IBM1S506.ADD)"</PRE>
+
+busca en CONFIG.SYS la l°nea que contiene <CODE>IBM1S506.ADD</CODE> (el
+controlador IDE de IBM) e inserta <CODE>BASEDEV=BLOQUEOSIS.ADD /BLOQUEAR</CODE>
+justo antes de esa l°nea.
+
+<PRE>CONFIGSYS="SET INCLUDE=$(1)\INCLUDE | ADDRIGHT ADDAFTER(SET BOOKSHELF)"</PRE>
+
+busca en CONFIG.SYS una l°nea que comience por <CODE>SET INCLUDE=</CODE>. Si
+encuentra una l°nea as°, suponiendo que el directorio destino del paquete 1
+sea ÆF:\LOQUESEAØ, se anexa ÆF:\LOQUESEA\INCLUDEØ a esa l°nea. Si no se
+encuentra esa l°nea, se a§ade una nueva l°nea conteniendo
+<CODE>SET INCLUDE=F:\LOQUESEA\INCLUDE</CODE> antes de la l°nea que contiene
+<CODE>SET BOOKSHELF=</CODE>. Caray.
+
+<BR><DT><CODE>REMOVELINE</CODE>
+
+<DD>Elimina una l°nea completa de CONFIG.SYS. En este caso, se toma
+<CODE><I>directiva</I></CODE> como texto que buscar. Si se encuentra ese
+texto, se suprime la l°nea completa que lo contiene.
+
+<P><B>Ejemplo:</B>
+
+<PRE>CONFIGSYS="BASEDEV=BLOQUEAR.ADD | UNIQUE(BLOQUEAR.ADD)
+ADDBEFORE(IBM1S506.ADD)" CONFIGSYS="BASEDEV=IBM1S506.ADD | REMOVELINE"</PRE>
+sustituye IBM1S506.ADD con CRASHSYS.ADD.
+
+<BR><DT><CODE>REMOVEPART</CODE>
+
+<DD>Elimina datos de una l°nea en CONFIG.SYS.
+
+<P>Si se encuentra un car†cter Æ<CODE>=</CODE>Ø en
+<CODE><I>directiva</I></CODE>, se busca la l°nea de CONFIG.SYS que comience con
+la primera parte de <CODE><I>directiva</I></CODE>, y se elimina la segunda
+parte de <CODE><I>directiva</I></CODE>. (Ètil para <CODE>SET
+PATH=LOQUESEA</CODE> y similares.)
+</DL>
+<BR>
+</BODY>
+</HTML>

@@ -1,0 +1,551 @@
+;       warpin.tmf:
+;           Textnachrichtendatei für die nationale
+;	    Sprachunterstützung WARPIN.EXE (NLS).
+;           Diese Datei ist in UTF-8 geschrieben.
+;           Wenn WarpIN zu einer anderen Codepage wechselt,
+;	    werden die Zeichen automatisch von PM/GPI
+;	    konvertiert. Achten Sie jedoch beim Bearbeiten
+;	    dieser Datei darauf, daß Sie UTF-8 verwenden.
+;
+;      Copyright (C) 1999-2022 für diese Datei: Ulrich Möller.
+;      Dieses Programm ist freie Software; Sie können es unter
+;      den Bedingungen der GNU General Public License, wie sie
+;      von der Free Software Foundation veröffentlicht wurde,
+;      in Version 2, wie sie in der COPYING-Datei dieser
+;      Distribution enthalten ist, weitergeben und/oder ändern.
+;      Dieses Programm wird in der Hoffnung verteilt, daß es
+;      nützlich sein wird, aber OHNE JEGLICHE GEWÄHRLEISTUNG;
+;      Auch ohne die stillschweigende Gewährleistung
+;      der MARKTREIFE oder Tauglichkeit für einen bestimmten Zweck.
+;      Weitere Informationen finden Sie in der GNU General Public License.
+;
+<--WPI0100-->: WarpIN
+<--WPI0101-->: %1
+
+WarpIN ist freie Software; Sie können sie unter den Bedingungen der GNU General Public License, wie sie von der Free Software Foundation veröffentlicht wurde, in Version 2, wie sie in der COPYING-Datei dieser Distribution enthalten ist, weitergeben und/oder ändern.
+
+Dieses Programm wird in der Hoffnung verteilt, daß es nützlich sein wird, aber OHNE JEGLICHE GEWÄHRLEISTUNG; auch ohne die stillschweigende Gewährleistung der MARKTREIFE oder Tauglichkeit für einen bestimmten Zweck. Weitere Informationen finden Sie in der GNU General Public License.
+
+WarpIN ist ein Netlabs-Projekt. Der vollständige Quellcode ist auf dem Netlabs SVN-Server immer verfügbar (und wird ständig weiterentwickelt). Siehe http://svn.netlabs.org für weitere Informationen.
+<--WPI0102-->: WarpIN: Fehler
+<--WPI0103-->: WarpIN konnte kein Installationsskript im angegebenen Archiv finden.
+Ein solches Skript ist erforderlich, damit WarpIN mehr über den Inhalt des Archivs herausfinden kann.
+
+<--WPI0104-->: Das Installationsskript enthält keinen gültigen <HEAD>...</HEAD> Block.
+
+<--WPI0105-->: Das Installationsskript enthält keinen gültigen <BODY>...</BODY> Block.
+
+<--WPI0106-->: Die angegebene Datei ist kein WarpIN-Archiv.
+
+<--WPI0107-->: Im WarpIN-Hauptthread ist eine Ausnahme aufgetreten.
+Im Stammverzeichnis Ihres Bootlaufwerks wurde eine Datei namens "WPITRAP.LOG" erstellt, die weitere Informationen enthält.
+
+<--WPI0108-->: WarpIN: Warnung
+<--WPI0109-->: Sie haben sich dafür entschieden den Installationsprozeß abzubrechen.
+Dadurch wird die Anwendung, die gerade installiert wird, in einem instabilen Zustand gehalten.
+Um die Anwendung zu installieren, müssen Sie den gesamten Installationsprozeß erneut durchlaufen.
+Sind Sie sicher, daß Sie den Installationsvorgang abbrechen möchten?
+
+<--WPI0110-->: Auf den von Ihnen angegebenen Ziellaufwerken ist nicht genügend freier Speicherplatz vorhanden.
+Weitere Informationen finden Sie im Fenster "Laufwerksinformationen".
+Möchten Sie trotzdem fortfahren?
+
+<--WPI0111-->:
+Klicken Sie "Wiederholen", um den fehlerhaften Vorgang erneut zu versuchen.
+Klicken Sie "Abbruch", um WarpIN zu beenden.
+
+<--WPI0112-->:
+Klicken Sie "Abbruch", um WarpIN zu beenden.
+Klicken Sie "Wiederholen", um den fehlerhaften Vorgang erneut zu versuchen.
+Klicken Sie auf "Ignorieren", um die betreffende Datei zu überspringen. Dies kann zu einer unvollständigen Installation führen.
+
+<--WPI0113-->:
+Klicken Sie "Abbruch", um WarpIN zu beenden.
+
+<--WPI0114-->: WarpIN: Ungültige Verzeichnisse
+<--WPI0115-->: Sie haben folgende Verzeichnisse angegeben, die nicht gültig sind: %1
+Bitte korrigieren Sie zunächst diese Fehler.
+
+<--WPI0116-->: WarpIN: Verzeichnisse erstellen
+<--WPI0117-->: Sie haben folgende Verzeichnisse angegeben, die noch nicht existieren: %1
+Soll WarpIn diese Verzeichnisse erstellen?
+
+<--WPI0118-->: Beim Entpacken des aktuellen Archivs ist ein Fehler aufgetreten.
+Aktuelle Datei: "%2"
+OS/2 meldet folgenden Fehler:
+%1
+
+<--WPI0119-->: Beim Entpacken des aktuellen Archivs ist ein Fehler aufgetreten.
+Die WarpIN-Dekompression meldet den folgenden Fehler:
+%1 (Code: %2)
+
+<--WPI0120-->: Sie haben angefordert, Paket "%1" zu deinstallieren. Sind Sie sicher, daß Sie fortfahren möchten?
+<--WPI0121-->: Sie haben gewählt, daß alle Pakete der Anwendung "%1" deinstalliert werden. Sind Sie sicher, daß Sie fortfahren möchten?
+<--WPI0122-->: Sie haben sich dafür entschieden, die Informationen für "%1" aus der WarpIN-Datenbank zu entfernen. Wenn Sie fortfahren, kann WarpIN diese Anwendung nicht mehr deinstallieren oder überprüfen. Sind Sie sicher, daß Sie fortfahren möchten?
+<--WPI0123-->: WarpIN hat in seiner Datenbank festgestellt, daß Teile der Anwendung "%1" bereits installiert sind. Möchten Sie die Datenbank öffnen, bevor Sie dieses Archiv installieren?
+<--WPI0124-->: Es ist ein Fehler aufgetreten, während WarpIN versuchte, die Datei CONFIG.SYS zu ändern.
+<--WPI0125-->: Die Datei "%1" existiert bereits. Überschreiben?
+<--WPI0126-->: Sie haben keine Pakete ausgewählt, die installiert oder deinstalliert werden sollen. Für WarpIN gibt es nichts zu tun.
+<--WPI0127-->: Der Wert "%1" für die Umgebungsvariable "%2" ist ungültig.
+<--WPI0128-->: WarpIN: Warnmeldung im Archiv
+<--WPI0129-->: Beim Entpacken der Datei "%1" auf die Festplatte ist ein Schreibfehler aufgetreten.
+<--WPI0130-->: WarpIN konnte die Datei "%1" nicht schreiben.
+<--WPI0131-->: WarpIN konnte während der Verarbeitung der Datei "%1" nicht aus dem Installationsarchiv lesen.
+Dies könnte auf ein beschädigtes Archiv hindeuten.
+<--WPI0132-->: Beim Dekomprimieren der Daten im Archiv ist ein Fehler aufgetreten. Der Grund dafür ist höchstwahrscheinlich, daß das Archiv beschädigt ist oder für eine veraltete Version von WarpIN erstellt wurde. Die Installation wird abgebrochen.
+<--WPI0133-->: Beim Entpacken des Archivs ist ein unbekannter Fehler aufgetreten.
+<--WPI0134-->: Das Verzeichnis "%1" konnte nicht angelegt werden.
+<--WPI0135-->: Fehler bei der Abfrage der Klassenliste der Workplace Shell. Die Workplace Shell läuft wahrscheinlich nicht.
+<--WPI0136-->: Die Klasse "%1" ist bereits bei der DLL "%2" registriert.
+Möchten Sie die aktuell registrierte DLL durch die aus diesem Archiv ersetzen?
+<--WPI0137-->: Die Klasse "%1" konnte nicht registriert werden. Der folgende Fehler wurde gemeldet:
+"%2"
+<--WPI0138-->: WarpIN: Fehler bei der Registrierung der Klasse!
+<--WPI0139-->: WarpIN: Fehler beim Ersetzen der Klasse
+<--WPI0140-->: Beim Ersetzen der Workplace Shell-Klasse "%1" durch "%2" ist ein Fehler aufgetreten.
+<--WPI0141-->: Das Workplace Shell-Objekt mit dem Titel "%1" konnte nicht erstellt werden.
+Objektklasse: "%2"
+Ort des Objekts: "%3"
+Setup-String des Objekts: "%4"
+<--WPI0142-->: Unbekannter Fehler.
+<--WPI0143-->: Die Installation ist abgeschlossen. Alle Änderungen, die Sie an Ihrem System vorgenommen haben, wurden in der globalen WarpIN-Datenbank aufgezeichnet, um diese Anwendung später deinstallieren zu können.
+<--WPI0144-->: Workplace Shell-Objekte wurden erfolgreich angelegt.
+<--WPI0145-->: Ihre Datei CONFIG.SYS wurde geändert. Es wurde ein Backup mit dem Dateinamen "%1" erstellt. Sie müssen das System neu starten, damit die Änderungen wirksam werden.
+<--WPI0146-->: Ihre Workplace Shell-Klassenliste wurde geändert. Sie müssen entweder die Workplace Shell oder das System neu starten, damit die Änderungen wirksam werden.
+<--WPI0147-->: Sowohl Ihre Datei CONFIG.SYS als auch Ihre Klassenliste der Workplace Shell wurden geändert. Sie müssen das System neu starten, damit die Änderungen wirksam werden.
+<--WPI0148-->: Willkommen zu WarpIN V%1!
+
+Für die zukünftige Verwendung von WarpIN erstellen wir nun auf Ihrem Deskop einen Ordner mit den Objekten der WarpIN Workplace Shell.
+
+Ein WarpIN-Programmobjekt wird erstellt und mit WarpIN-Archiven verknüpft (*.WPI-Erweiterung).
+Dadurch wird es möglich, einfach per Doppelklick auf WarpIN-Archive (*.WPI-Dateien) zu klicken, um sie von WarpIN installieren zu lassen.
+
+Hinweis: Diese Installation kopiert keine Dateien irgendwo hin. Das WarpIN-Programmobjekt wird für die Datei WARPIN.EXE erstellt, die Sie gerade gestartet haben. WarpIN verwaltet alle seine Daten (einschließlich der Paketdatenbank) in einem eigenen Verzeichnis, so daß Sie das Verzeichnis später an einen beliebigen Ort verschieben können, ohne bestehende Paketinstallationen zu unterbrechen.
+
+Klicken Sie auf die Schaltfläche "OK", um fortzufahren.
+
+Klicken Sie auf die Schaltfläche "Abbrechen", um WarpIN an dieser Stelle zu beenden; Sie können WarpIN später jederzeit installieren.
+<--WPI0149-->: WarpIN-Installation
+<--WPI0150-->: WarpIN Produktinformationen
+<--WPI0151-->: WarpIN hat festgestellt, daß es zuvor an einem anderen Ort
+installiert wurde, als es jetzt gestartet wurde.
+<P>
+WarpIN wurde zuvor im Verzeichnis "%1" installiert. Diese Installation hat die
+Versionsnummer %2.
+<P>
+Die WarpIN, die gerade läuft, ist die Version %3. Es läuft von "%4".
+<P>
+WarpIN sollte nicht aus mehreren Verzeichnissen gleichzeitig verwendet werden, da es die globale
+Datenbank aller installierten Pakete in einem eigenen Verzeichnis verwaltet.
+<P>
+Wenn mehrere globale Datenbanken vorhanden sind, kann WarpIN die installierten Pakete
+nicht richtig verfolgen, so daß die Reparatur und Deinstallation von Paketen fehlschlagen kann.
+<P>
+Sie haben nun die folgenden Möglichkeiten:
+<P>
+Wenn Sie nun <B>" Vorhandenes aktualisieren"</B> drücken, kopiert WarpIN die Dateien aus dem
+aktuellen Verzeichnis in Ihre bestehende Installation in "%4". Sie können dann Ihre
+alte WarpIN-Installation, die aktualisiert wurde, weiterverwenden.
+Die Schaltfläche "Upgrade" ist deaktiviert, wenn die bestehende Installation neuer ist
+als die gerade gestartete WARPIN.EXE oder wenn diese Installation nicht gültig erscheint.
+<P>
+Drücken Sie <B>"Vorhandenes deaktivieren"</B>, um die gerade gestartete WARPIN.EXE anstelle
+Ihrer alten Installation zu verwenden. Diese Meldung wird von nun an einfach unterdrückt,
+und Ihre WarpIN-Programmobjekte werden aktualisiert, um auf diese WARPIN.EXE zu verweisen.
+Beachten Sie, daß wenn Ihre andere Installation Ihre WarpIN-Datenbankeinträge hat,
+die aktuelle WARPIN.EXE diese nicht sieht.
+
+<P>Klicken Sie auf die Schaltfläche <B>"Abbruch"</B>, um jetzt abzubrechen.
+Dies wird besonders dann empfohlen, wenn Sie Ihre alte WarpIN-Installation
+weiterhin verwenden möchten.
+</UL>
+<--WPI0152-->: Der Ordner WarpIN Workplace Shell und die Objekte wurden erfolgreich auf Ihrem Desktop erstellt.
+<--WPI0153-->: WarpIN: Installationsfehler
+<--WPI0154-->: Die Datei "%1" ist derzeit durch einen anderen Prozeß gesperrt, und kann daher nicht überschrieben werden.
+<--WPI0155-->: Eine weitere Instanz von WarpIN läuft bereits. Sie sollten nicht zwei Instanzen von WarpIN gleichzeitig starten, da dies die globale Datenbank beschädigen kann. Diese Instanz wird nun beendet.
+<--WPI0156-->: %1
+
+Willkommen bei WarpIN!
+
+WarpIN weiß nicht, was Sie vorhaben, daher wird dieses Nachrichtenfeld angezeigt.
+
+Grundsätzlich arbeitet WarpIN in zwei Modi:
+
+1) Normalerweise arbeitet WarpIN mit WarpIN-Archiven, die die Dateiendung *.WPI haben. Eine solche Datei ähnelt einer ZIP-Datei, enthält aber zusätzliche Informationen für WarpIN über den Inhalt des Archivs. WPI-Dateien sind daher nicht kompatibel mit ZIP-Dateien.
+
+Wenn WarpIN erfolgreich installiert worden ist, wurde das WarpIN-Programmobjekt mit *.WPI-Dateien verknüpft, so daß Sie einfach auf ein WPI-Archiv doppelklicken können, um es zu installieren.
+
+Alternativ können Sie WarpIN auch von der Kommandozeile aus starten, mit einer WPI-Datei als Parameter (z.B. "warpin Beispiel.wpi").
+
+2) Wenn Sie direkt auf das Programmobjekt WarpIN doppelklicken (oder "warpin" ohne Parameter eingeben), arbeitet WarpIN im "Datenbankmodus", wenn bereits Pakete installiert sind.
+
+Wenn noch keine Pakete installiert wurden, erhalten Sie stattdessen diese Meldung, da sich noch nichts in der Datenbank befindet.
+
+Detaillierte Anweisungen finden Sie im "WarpIN Benutzerhandbuch" (WPI_USER.INF).
+
+WarpIN ist freie Software; Sie können sie unter den Bedingungen der GNU General Public License, wie sie von der Free Software Foundation veröffentlicht wurde, in Version 2, wie sie in der COPYING-Datei dieser Distribution enthalten ist, weitergeben und/oder ändern.
+
+Dieses Programm wird in der Hoffnung verteilt, daß es nützlich sein wird, aber OHNE JEGLICHE GEWÄHRLEISTUNG; auch ohne die stillschweigende Gewährleistung der MARKTREIFE oder Tauglichkeit für einen bestimmten Zweck. Weitere Informationen finden Sie in der GNU General Public License.
+
+WarpIN ist ein Netlabs-Projekt. Der vollständige Quellcode ist auf dem Netlabs SVN-Server immer verfügbar (und wird ständig weiterentwickelt). Siehe http://svn.netlabs.org für weitere Informationen.
+
+<--WPI0157-->: WarpIN konnte die globale Datenbank bei "%1" nicht öffnen: Fehler %2.
+<--WPI0158-->: Ungültige Unterversion.
+<--WPI0159-->: Ungültige Hauptversion.
+<--WPI0160-->: Ungültiger Paketname.
+<--WPI0161-->: Ungültiger Anwendungsname.
+<--WPI0162-->: Ungültiger Autorenname.
+<--WPI0163-->: Die Zeichenfolge für die Paket-ID ist NULL.
+<--WPI0164-->: Die Dateiliste ist NULL.
+<--WPI0165-->: Interner Fehler
+<--WPI0166-->: Fehler in %1: %2
+<--WPI0167-->: Die Umgebungsvariable "%1" hat einen ungültigen Wert:
+%2
+<--WPI0168-->: Das Archiv "%1" wurde für eine ältere Version von WarpIN erstellt und kann mit dieser Version nicht verwendet werden.
+<--WPI0169-->: Der Archivzeiger ist NULL.
+<--WPI0170-->: Das Installationsskript enthält keinen gültigen <WARPIN>...</WARPIN>-Block.
+
+<--WPI0171-->: Dieses Archiv erfordert, daß mindestens die WarpIN-Version %1 ausgeführt wird.
+<--WPI0172-->: Sind Sie sicher, daß Sie WarpIN beenden möchten?
+<--WPI0173-->: Dadurch wird %1 Paket(e) installiert. Möchten Sie fortfahren?
+<--WPI0174-->: Dadurch wird %1 Paket(e) deinstalliert. Möchten Sie fortfahren?
+<--WPI0175-->: Dadurch werden %1 Paket(e) installiert und %2 Paket(e) deinstalliert. Möchten Sie fortfahren?
+
+<--WPI0176-->: Ungültiges Paket-ID-Format in der Datenbank.
+
+<--WPI0177-->: Fehler bei der Ausführung des externen Programms.
+Das Archiv spezifizierte das folgende Programm, das nicht gefunden wurde:
+"%1"
+OS/2 meldete den folgenden Fehler:
+"%2"
+
+<--WPI0178-->: Fehler beim Schreiben von Daten in das Profil.
+
+<--WPI0179-->: Ungültige Systemkonfigurationsdaten in der Datenbank.
+
+<--WPI0180-->: Das folgende Programm muß beendet werden, bevor die Installation fortgesetzt werden kann:
+
+%1 (Prozeß-ID: %2)
+
+Soll WarpIN diesen Prozeß automatisch beenden? Dadurch werden die Daten der Anwendung jedoch nicht gespeichert.
+
+Andernfalls schließen Sie dieses Programm jetzt selbst ordnungsgemäß und drücken Sie "Nein".
+
+Um die Installation abzubrechen, klicken Sie auf die Schaltfläche "Abbrechen".
+
+<--WPI0181-->: Es ist ein Fehler bei der Dekompression aufgetreten. Dieses Archiv scheint beschädigt zu sein. Wenn Sie es aus dem Internet heruntergeladen haben, versuchen Sie, es erneut herunterzuladen.
+
+<--WPI0182-->: Das Archiv "%1" konnte nicht geöffnet werden.
+
+<--WPI0183-->: Das Archiv "%1" hat einen ungültigen Header.
+
+<--WPI0184-->: Das Archiv "%1" konnte nicht geöffnet werden, da es aus dem Archiv "%2" referenziert wurde. Stellen Sie sicher, daß sich diese Dateien im gleichen Verzeichnis befinden.
+
+<--WPI0185-->: "%1" ist kein gültiger Wert für diese Variable.
+
+<--WPI0186-->: Dieses Archiv wurde entwickelt, um die Codepage %1 zu verwenden, die auf Ihrem System nicht verfügbar ist. WarpIN wird versuchen, fortzufahren, aber einige Anzeigen können wunderlich aussehen.
+
+<--WPI0187-->: Sie haben Pakete ausgewählt, die niedrigere Versionsnummern haben als die, die bereits auf Ihrem System installiert sind.
+Wenn Sie eine Anwendung wirklich herunterstufen möchten, ist es wahrscheinlich besser, sie zunächst zu deinstallieren und dann neu zu installieren.
+Möchten Sie dennoch fortfahren?
+
+<--WPI0188-->: Bericht kann nicht geschrieben werden. Der folgende Fehler wurde gemeldet:
+
+%1
+
+<--WPI0189-->: Das Paket "%1" wurde als Makro referenziert, ist aber nicht installiert. Breche ab.
+
+<--WPI0190-->: Die folgenden Pakete sind erforderlich, jedoch nicht auf Ihrem System installiert:
+
+%1
+Um die Installation mit dem aktuellen Archiv fortzusetzen, müssen Sie alle Pakete deaktivieren, die auf diese fehlenden Pakete verweisen.
+Möchten Sie fortfahren?
+
+<--WPI0191-->: Die datei "%1" wird gegenwärtig von einem anderen Prozeß genutzt und kann daher nicht gelöscht werden.
+
+Soll WarpIN die Datei freischalten und trotzdem löschen?
+
+<--WPI0192-->: WarpIN: WPS neu starten?
+
+<--WPI0193-->: WarpIN kann nun die Workplace Shell automatisch neu starten, damit Sie die Systemänderungen wirksam werden.
+
+Möchten Sie, daß WarpIN die Workplace Shell jetzt neu startet?
+
+<--WPI0194-->: Die Pakete, die Sie für die Deinstallation ausgewählt haben, werden von anderen Paketen in der Datenbank benötigt.
+
+<--WPI0195-->: Die WarpIN-Hilfedatei wurde nicht gefunden. Hilfe ist nicht verfügbar.
+
+<--WPI0196-->: Es trat eine Ausnahme auf, während WarpIN versuchte, den Prozeß "%1" zu beenden. Dies könnte ein Problem mit neueren Fixpaks sein. Bitte beenden Sie diesen Prozeß manuell, bevor Sie auf OK klicken.
+
+<--WPI0197-->: Kopiere "%s" nach "%s"
+
+<--WPI0198-->: Beim Kopieren der Datei "%2" ist ein Fehler aufgetreten.
+
+OS/2 meldete den Fehlercode %1. Das bedeutet:
+
+%3
+
+Bitte kopieren Sie die Dateien manuell auf Ihre bestehende Installation. WarpIN wird jetzt beendet.
+
+<--WPI0199-->: Die WarpIN-Installation im Verzeichnis "%1" wurde erfolgreich aktualisiert. Bitte verwenden Sie für die aktualisierte Installation Ihre vorhandenen WarpIN-Programmobjekte.
+
+Diese Instanz von WarpIN wird nun beendet. Sie können die Dateien in diesem Verzeichnis beruhigt löschen.
+
+<--WPI0200-->: Die WarpIN-Installation in "%1" wurde als aktive WarpIN-Installation registriert.
+
+Möchten Sie auch die WarpIN Workplace Shell-Objekte (neu) erstellen, um auf diese Installation zu verweisen?
+
+<--WPI0201-->: Es können keine Tags im Installationsskript gefunden werden.
+
+<--WPI0202-->: Interner Fehler, kann nicht auf Skriptdaten zugreifen.
+
+<--WPI0203-->: Der Paketindex %1 wurde im Skript angegeben, aber im Archiv konnte kein entsprechendes Paket gefunden werden.
+
+<--WPI0204-->: Sie haben einen ungültigen Dateinamen für die Installationsprotokolldatei angegeben. Ihr neuer Name der Protokolldatei wurde nicht gespeichert.
+
+<--WPI0205-->: Hmmm. WarpIN konnte die Prozeßliste des Systems aus einem bestimmten Grund nicht abfragen... DosQProcStat gab den Fehler %1 zurück.
+
+Sie müssen den Prozeß "%2" manuell beenden, bevor die Installation fortgesetzt werden kann.
+
+<--WPI0206-->: WarpIN hat aktiven REXX-Code in einem Installationsskript erkannt. Dies ist zwar nicht unbedingt gefährlich, aber Sie können die Installation jetzt abbrechen, wenn Sie befürchten, daß dieser Code Ihr System schädigen könnte.
+
+<--WPI0207-->: Wenn Sie nun die Schaltfläche "OK" klicken, wird dieser Code ausgeführt und die Installation fortgesetzt.
+
+Wenn Sie dies nicht wünschen, klicken Sie auf "Abbruch". Die Installation wird dann abgebrochen. In diesem Fall wird kein aktiver Code ausgeführt.
+
+<--WPI0208-->: Das Archiv "%1" wurde für eine neuere Version von WarpIN erstellt und kann mit dieser Version nicht verwendet werden.
+
+<--WPI0209-->: Sie haben auf der WarpIN-Befehlszeile mehr als einen Namen für die Archivdatei angegeben. WarpIN kann derzeit nicht mehr als ein Archiv auf einmal verarbeiten. Die Installation kann daher nicht fortgesetzt werden.
+
+<--WPI0210-->: Ungültige Option "%1", die auf der WarpIN-Befehlszeile angegeben wurde. Die Installation kann daher nicht fortgesetzt werden.
+
+<--WPI0211-->: Sie haben angegeben, daß eine vorhandene WarpIN-Kopie mit neuen Dateien aktualisiert werden soll, aber WarpIN konnte keine vorhandene Kopie von sich selbst auf Ihrem System finden. Die Installation kann nicht fortgesetzt werden.
+
+<--WPI0212-->: Sie haben angegeben, daß eine vorhandene WarpIN-Kopie mit neuen Dateien aktualisiert werden soll, aber die vorhandene Kopie und die neuen Dateien befinden sich im gleichen Verzeichnis. Die Installation kann nicht fortgesetzt werden.
+
+<--WPI0213-->: Beim Versuch das Archiv "%1" zu öffnen ist Fehler %2 aufgetreten.
+
+<--WPI0214-->: Nicht genügend Speicherplatz zum Öffnen des Archivs "%1".
+
+<--WPI0215-->: Das Installationsskript enthält keine anzuzeigenden Seiten (<PAGE> Tags).
+
+<--WPI0216-->: Es gibt mehr als ein <PAGE> Tag im Skript, das das <NEXTBUTTON INDEX=0> Tag hat.
+
+<--WPI0217-->: Page %1 specifies a NEXTBUTTON with index %2, but that page does not exist.
+
+<--WPI0218-->: Ungültiges Betriebssystemattribut im WARPIN-Tag.
+
+<--WPI0219-->: Dieses Archiv kann nicht auf Ihrem System installiert werden, da für das Host-Betriebssystem mindestens %1 erforderlich ist.
+
+<--WPI0220-->: Keine weitere Fehlerbeschreibung verfügbar.
+
+<--WPI0221-->: I/O-Fehler beim Öffnen.
+
+<--WPI0222-->: I/O-Fehler beim Lesen des Archivs "%1". Möglicherweise wurde das Archiv während des Downloads abgeschnitten.
+
+<--WPI0223-->: I/O-Fehler beim Schreiben der Datei.
+
+<--WPI0224-->: I/O-Fehler bei der Suche im Archiv "%1".
+
+<--WPI0225-->: I/O-Fehler beim Schließen der Datei.
+
+<--WPI0225-->: Fehler beim Erstellen des Verzeichnisses.
+
+<--WPI0226-->: Fehler beim Erstellen des Verzeichnisses.
+
+<--WPI0227-->: Das Archiv "%1" ist beschädigt. Versuchen Sie, es erneut herunterzuladen.
+
+<--WPI0228-->: Interner Backend-Fehler.
+
+<--WPI0229-->: Das Archiv "%1" konnte nicht erstellt werden.
+
+<--WPI0230-->: Das Archiv "%1" verwendet ein Kompressionsverfahren, das WarpIN unbekannt ist.
+
+<--WPI0231-->: Ein ungültiger Paketindex wurde im Archiv referenziert.
+
+<--WPI0232-->: Nicht unterstützte Codepage "%1".
+
+<--WPI0233-->: Fehlende %1-Attribut im %2-Tag.
+
+<--WPI0237-->: Paket-ID für das Paket \"%1\" enthält nicht vier, fünf oder sechs Backslashes!
+
+<--WPI0238-->: Syntaxfehler im Attribut EXTERNAL.
+
+<--WPI0239-->: Die ID "REQUIRES" hat eine ungültige Syntax.
+
+<--WPI0240-->: Fehler beim Parsen des CONFIGSYS-Attributs des PCK-Tags:
+%1 ("%2")
+
+<--WPI0241-->: Fehler beim Parsen des REGISTERCLASS-Attributs des PCK-Tags:
+Ungültige Klassenangabe; Sollte "classname|classdll" sein. (Ist-Wert: "%1")
+
+<--WPI0242-->: Fehler beim Parsen des REPLACECLASS-Attributs des PCK-Tags:
+Ungültige Klassenangabe; Sollte sein: "classname|classdll" (Ist-Wert: "%1")
+
+<--WPI0243-->: Fehler beim Parsen des CREATEOBJECT-Attributs des PCK-Tags:
+%1 ("%2")
+
+<--WPI0247-->: Fehler beim Parsen des %1-Attributs des PCK-Tags:
+Ungültige Syntax (%2)
+
+<--WPI0248-->: Fehlender abschließender Tag für "<%1>" Tag.
+
+<--WPI0249-->: Der REXX-Code in den Attributen <%1> ist fehlgeschlagen.
+Der Macro-Aufruf war: =("%2")
+
+<--WPI0250-->: Der REXX-Code innerhalb des <%1>...</%1>-Blocks ist fehlgeschlagen!
+Der Makroaufruf war: =("%2")
+
+<--WPI0251-->: Das VARPROMPT-Tag hat eine ungültige TYP-Syntax.
+
+<--WPI0252-->: Sie haben innerhalb des PCK-Blocks keine Informationen angegeben.
+
+<--WPI0253-->: Das PAGE-Tag enthält ein ungültiges TYPE-Attribut ("%1").
+
+<--WPI0253-->: Jede Seite darf nur genau ein "<TEXT ...>"-Tag enthalten. Seite %1 tut dies nicht.
+
+<--WPI0254-->: Das Tag NEXTBUTTON hat keinen Titel.
+
+<--WPI0255-->: Sie haben angegeben, daß die Seite %1 eine README-Seite sein soll, aber der Block <README>...</README> fehlt.
+
+<--WPI0256-->: Das README-Tag enthält ein ungültiges FORMAT-Attribut ("%1").
+
+<--WPI0257-->: Ungültiger Paketindex "%1", angegeben mit dem Attribut REQUIRES.
+
+<--WPI0258-->: Es gibt Pakete im Archiv, die erfordern, daß andere Pakete installiert werden:
+%1
+Diese Pakete wurden im Archiv nicht gefunden. WarpIN kann daher nicht fortgesetzt werden!
+
+<--WPI0259-->:     Paket "%1" benötigt "%2"
+
+<--WPI0260-->:     Datenbank-Paket "%1" benötigt "%2"
+
+<--WPI0261-->: Es gibt Pakete im Archiv, die erfordern, daß weitere Pakete installiert werden:
+%1
+Soll WarpIN diese Pakete für Sie auswählen?
+
+<--WPI0262-->: Sie haben Pakete zum Entfernen ausgewählt, die von Paketen auf der Datenbank benötigt werden:
+%1
+Sollte WarpIN die Entfernung dieser Pakete für Sie deselektieren?
+
+<--WPI0263-->: Script-Fehler in Zeile %1, Spalte %1:
+
+<--WPI0264-->: Script-Fehler in Zeile %1:
+
+<--WPI0265-->: Script-Fehler:
+
+<--WPI0266-->: Das Paket hat keinen Zielpfad gespeichert.
+
+<--WPI0267-->: Die Seite %1 im Installationsskript kann nicht gefunden werden.
+
+<--WPI0268-->: XML-Dokumentknoten können nicht erstellt werden.
+
+<--WPI0269-->: Beim Zusammenstellen des XML-Dokumentenbaums trat Fehler %1 auf.
+
+<--WPI0270-->: Fehler %1 ist beim Schreiben eines XML-Dokuments auf den Datenträger aufgetreten.
+
+<--WPI0271-->: Beim Erstellen der WarpIN-WPS-Objekte ist ein Fehler aufgetreten.
+
+<--WPI0272-->: Die Seite %1 im Installationsprofil konnte nicht gefunden werden.
+Die "<PAGE ...>"-Tags müssen immer ein INDEX-Attribut haben, und es muß mindestens eine Seite vorhanden sein.
+
+<--WPI0274-->: Sie haben die Anzeige-Codepage von WarpIN geändert. Damit diese Änderung wirksam wird, muß WarpIN neu gestartet werden.
+
+Möchten Sie WarpIN jetzt neu starten?
+
+<--WPI0275-->: Die folgenden defekten Pakete wurden in der Datenbank gefunden:
+%1
+Soll WarpIN diese Pakete löschen?
+
+<--WPI0276-->: WarpIN V%1 (kompiliert %2 mit %3)
+Mit der Codepage %4
+Gestartet von "%5"
+Mit der Datenbank "%6"
+
+Backend-Kompressionsklassen &copy; 1998-2002 Jens Bäckman, Ulrich Möller.
+Ausführbare Stub-Unterstützung &copy; 2001 Yuri Dario.
+Verwendung der libbzip-Kompressionsbibliothek %7 &copy; 1996-2000 Julian R Seward.
+Front-End-GUI, Skript-Handling, Datenbank, Systemkonfiguration &copy; 1998-2004 Ulrich Möller.
+REXX-Unterstützung &copy; 2000 Cornelis Bockemühl.
+Fehlerbehebung &copy; 2004-2022 Paul Ratcliffe.
+
+<--WPI0277-->: Ungültiger Dateiname der Archivdatei "%1" beim Skript-Parsing.
+
+<--WPI0278-->: Das Workplace Shell-Objekt mit dem Namen "%1"
+konnte nicht erstellt werden, da die Objektposition "%3" ungültig ist.
+Objektkasse: "%2"
+Objekt-Setup-Zeichenkette: "%4"
+
+<--WPI0279-->: Beim Laden des XML-Dokuments "%1" ist der Fehler %2 aufgetreten.
+
+<--WPI0280-->: XML-Fehlerparsing-Dokument "%1" (Zeile %2, Spalte %3):
+%4
+Fehlerhafter Knoten: "%5"
+
+<--WPI0281-->: XML-Fehler bei der Validierung des Dokuments "%1" (Zeile %2, Spalte %3):
+%4
+Fehlerhafter Knoten: "%5"
+
+<--WPI0282-->: Im XML-Dokument "%1" können keine "Archivelemente" gefunden werden.
+
+<--WPI0283-->: "Archivelemente" haben im XML-Dokument "%1" unvollständige Attribute.
+
+<--WPI0284-->: Im XML-Dokument "%1" stimmt das Element "job" "%2" mit keinem Paket im angegebenen Archiv überein.
+
+<--WPI0285-->: Im XML-Dokument "%1" hat das Element "job" "%2" ein ungültiges Attribut "action".
+
+<--WPI0286-->: Im XML-Dokument "%1" kann die Aktion "%3" nicht auf den "Job" "%2" angewendet werden.
+
+<--WPI0287-->: Im XML-Dokument "%1" haben "var"-Elemente unvollständige Attribute.
+
+<--WPI0288-->: Der Datenträger %1 ist voll. Die Installation kann daher nicht fortgesetzt werden!
+
+<--WPI0289-->: Der Installer ist aus einem unbekannten Grund auf einen Lesefehler gestoßen. Die Installation kann nicht fortgesetzt werden.
+
+<--WPI0290-->: Das Installationsprogramm ist auf einen nicht definierten Fehler gestoßen. Die Installation kann nicht fortgesetzt werden. Bitte kontaktieren Sie die WarpIN-Autoren für einen Fix.
+
+<--WPI0291-->: Fehler beim Zusammenstellen der Auftragsliste für die CID-Antwortdatei: Der Installationsauftrag für die Paket-ID "%1" konnte nicht gefunden werden.
+
+<--WPI0292-->: Im XML-Dokument "%1" im Archiv "%2" haben "Job"-Elemente unvollständige Attribute.
+
+<--WPI0293-->: Im XML-Dokument "%1" im Archiv "%2" können keine "job"-Elemente gefunden werden.
+
+<--WPI0294-->: Profilfehler: Die Profildatei "%1" kann nicht geöffnet werden.
+
+<--WPI0295-->: Die Deinstallation ist abgeschlossen.
+
+<--WPI0296-->: Sie haben die folgenden Verzeichnisse angegeben, die sich auf Laufwerken befinden müssen, die lange Dateinamen unterstützen: %1
+Bitte korrigieren Sie zunächst diese Fehler!
+
+<--WPI0297-->: CONFIG.SYS bearbeiten
+<--WPI0298-->: Registrieren von Workplace Shell-Klassen
+<--WPI0299-->: Anlegen von Workplace Shell-Objekten
+<--WPI0300-->: Profildaten schreiben
+<--WPI0301-->: Lösche Profildaten
+<--WPI0302-->: Installationsscripte ausführen
+<--WPI0303-->: Deinstallationsscripte ausführen
+<--WPI0304-->: Prozesse beenden
+<--WPI0305-->: Unbekannter Fehler
+<--WPI0306-->: Ungültige Sequenz
+<--WPI0307-->: Ungültiger Parameter
+<--WPI0308-->: Nicht genügend Speicher
+<--WPI0309-->: Ungültige Daten (CRC-Diskrepanz)
+<--WPI0310-->: Ungültige Daten (Magische Bytes passen nicht)
+<--WPI0311-->: I/O-Fehler
+<--WPI0312-->: Unerwartetes Dateiende
+<--WPI0313-->: Nicht genug Platz im Ausgabepuffer
+<--WPI0314-->: Konfigurationsfehler
+<--WPI0315-->: Ungültiges Datei-Header-Format im Archiv; wahrscheinlich veraltetes Archivformat
+<--WPI0316-->: Eine Ausnahme trat im WarpIN-Installations-Thread auf.
+Im Stammverzeichnis Ihres Startlaufwerks wurde eine Datei mit dem Namen "WPITRAP.LOG" erstellt,
+die weitere Informationen enthält.
+<--WPI0317-->: FEHLER beim allokieren von Speicher für REXX-Rückgabe
+<--WPI0318-->: Ersetzungsmodus doppelt angegeben
+<--WPI0319-->: Ungültige Modifikatorkombination; Vertikalmodifikator nicht erlaubt
+<--WPI0320-->: Ungültige Suchzeichenkette angegeben
+<--WPI0321-->: Schlüsselwort noch nicht implementiert
+<--WPI0322-->: Kein Ort spezifiziert
+<--WPI0323-->: Kein Titel spezifiziert
+<--WPI0324-->: Keine Klasse spezifiziert
+<--WPI0325-->: Ortsangabe ist ungültig, muß in spitzen Klammern stehen
+

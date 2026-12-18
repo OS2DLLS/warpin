@@ -1,0 +1,11 @@
+
+;-------------------------------------
+; WICPM.DEF module definition file
+;-------------------------------------
+
+NAME   WICPM WINDOWAPI
+
+Description '@#OS/2 Netlabs:1.0.26#@ WarpIN PM archive builder'
+PROTMODE
+STACKSIZE  40480
+

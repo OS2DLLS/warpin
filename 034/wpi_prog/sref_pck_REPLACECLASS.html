@@ -1,0 +1,67 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;REPLACECLASS /&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+Un elemento <CODE>REPLACECLASS</CODE> especifica una clase del Workplace Shell
+que sustituir con otra cuando se selecciona un paquete para instalarlo.
+
+<P>S¢lo se puede especificar en un bloque
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> y establece que si el paquete
+en el que aparece el elemento <CODE>REPLACECLASS</CODE> se selecciona para
+instalarlo, deber°a sustituirse la clase del WPS especificada.
+
+<P>Este elemento es opcional, pero puede aparecer m†s de una vez por bloque
+<CODE>PCK</CODE>. Si aparecen varios elementos <CODE>REPLACECLASS</CODE>, se
+procesan en el orden en que se declaran. Adem†s, todos los elementos
+<A HREF="sref_pck_REGISTERCLASS.html"><CODE>REGISTERCLASS</CODE></A> se
+procesan entes que los elementos <CODE>REPLACECLASS</CODE>. Esto le permite
+registrar y sustituir clases en el mismo paquete.
+
+<P>Si se ha seleccionado para instalar alg£n paquete con un elemento
+<CODE>REPLACECLASS</CODE>, WarpIN mostrar† una casilla correspondiente en la
+p†gina ÆConfiguraci¢n del sistemaØ (consulte el elemento
+<A HREF="sref_main_PAGE.html">PAGE</A> para m†s detalles sobre ello).
+
+<P><B>Sintaxis:</B>
+
+<PRE>&lt;REPLACECLASS
+    OLDCLASSNAME="<I>nombre de la clase anterior</I>"
+    NEWCLASSNAME="<I>nombre de la nueva clase</I>"
+/&gt;
+</PRE>
+
+<P>êste es un elemento sin contenido y por tanto debe cerrarse con un car†cter
+Æ<CODE>/</CODE>Ø.
+
+<P><B>Atributos:</B>
+
+<DL>
+<DT><CODE>OLDCLASSNAME="<I>nombre de la clase</I>"</CODE>
+<DD>El nombre de la clase del WPS que se sustituir† (la ÆsustituidaØ).
+
+<DT><CODE>NEWCLASSNAME="<I>nombre de la clase</I>"</CODE>
+<DD>El nombre de la clase del WPS que sustituye la clase especificada con
+<CODE>OLDCLASSNAME</CODE>.
+</DL>
+
+<P>Ambas clases deben estar ya registradas. Note que los nombres de clase del
+WPS distinguen may£sculas y min£sculas: <CODE>WPFOLDER</CODE> no es lo mismo
+que <CODE>WPFolder</CODE>.
+
+<P><B>Ejemplo:</B>
+<PRE>
+&lt;PCK INDEX="2" ...&gt;
+&lt;REGISTERCLASS
+    CLASSNAME="XFolder"
+    DLLNAME="$(1)\bin\xfldr.dll" /&gt;
+&lt;REPLACECLASS
+    OLDCLASSNAME="WPFolder"
+    NEWCLASSNAME="XFolder" /&gt;
+...
+&lt;/PCK&gt;
+</PRE>
+</BODY>
+</HTML>

@@ -1,0 +1,69 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        WarpIN Command Line Syntax
+    </TITLE>
+</HEAD>
+<BODY>
+The WarpIN command line syntax is the following:
+
+<PRE>
+    warpin [-F] [-I] [-U] [-i] [-d<I>db-path</I>] [<I>archive</I>]
+</PRE>
+
+If an archive file (<CODE><I>archive</I></CODE>) is specified on the command
+line, WarpIN will start in <A HREF="060archives.html">install mode</A>
+and attempt to install the packages
+in the specified archive.
+
+<P>Plain WarpIN archives have the <CODE>.WPI</CODE> file extension. Since
+WarpIN associates itself with <CODE>*.WPI</CODE> files, you can simply
+double-click on WPI files to have them installed.
+
+<P>Note that starting with V0.9.14, WarpIN also supports self-installing
+archives with an <CODE>.EXE</CODE> extension. Such archives are best
+installed by double-clicking on the EXE file, but you can also give such
+an archive as the <CODE><I>archive</I></CODE> parameter to <CODE>WARPIN.EXE</CODE>.
+
+<P>If no archive file is specified, WarpIN will start in
+<A HREF="070database.html">database mode</A> instead.
+
+<P>In addition, WarpIN supports a few <B>command line options</B> which
+allow you to override its default self-install behavior:
+
+<UL><LI>If no option is specified, WarpIN will always check if it is
+installed already before doing anything else. If it determines that another
+WarpIN installation is active, it will ask you for whether that installation
+should be updated or disabled.
+
+<P><LI>If the <CODE>-F</CODE> option is specified (<B>force mode</B>),
+WarpIN will always disable an existing installation, if present, and
+allow it to recreate its own WPS objects.
+
+<P>You can use the <CODE>-F</CODE> option from your existing WarpIN
+installation if your WarpIN WPS objects got broken somehow, e.g. if
+double-clicking on WPI files no longer appears to work.
+
+<P><LI>If the <CODE>-I</CODE> option is specified (<B>ignore mode</B>),
+WarpIN will skip all automatic checks for whether it is currently installed.
+This might be useful in certain situations if the WPS is not currently
+running.
+
+<P><LI>If the <CODE>-U</CODE> option is specified (<B>upgrade mode</B>),
+WarpIN will always copy itself over an existing active installation, if one
+exists in a different directory. If no such active installation exists,
+you get an error.
+
+<P><LI>If the <CODE>-i</CODE> option is specified (<B>quiet install mode</B>),
+WarpIN will always disable an existing installation, if present, and
+recreate its own WPS objects. This is the same as <CODE>-F</CODE> (<B>force mode</B>)
+except that there will be no confirmation prompts or error messages.
+
+<P><LI>The <CODE>-d<I>db-path</I></CODE> option allows the user to override
+the database path that WarpIN uses. This defaults to the directory that
+WarpIN is installed in.
+
+</UL>
+</BODY>
+</HTML>
+

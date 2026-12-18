@@ -1,0 +1,95 @@
+<HTML SUBLINKS="sref_main_" WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;WARPIN&gt; ... &lt;/WARPIN&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+<P>En XML, un documento s¢lo puede contener un elemento ®ra¡z¯ tras la cabecera
+del documento. Para WarpIN, este elemento se denomina <CODE>WARPIN</CODE>.
+
+<P>As¡, los dem s elementos de la secuencia de instalaci¢n (excepto la
+cabecera XML) deben situarse entre las etiquetas
+<CODE>&lt;WARPIN&gt;</CODE> y <CODE>&lt;/WARPIN&gt;</CODE> (de forma
+parecida a las etiquetas <CODE>&lt;HTML&gt; ... &lt;/HTML&gt;</CODE> en los
+archivos HTML ®de verdad¯). Consulte el panel ®<A
+HREF="intro_3scripts.html">Secuencias de instalaci¢n</A>¯ para una visi¢n
+general de d¢nde deber¡a colocarse este elemento.
+
+<P>Los £nicos subelementos v lidos de este elemento son
+<A HREF="sref_main_GROUP.html">GROUP</A>,
+<A HREF="sref_main_MSG.html">MSG</A>,
+<A HREF="sref_main_PAGE.html">PAGE</A>,
+<A HREF="sref_main_PCK.html">PCK</A>,
+<A HREF="sref_main_REXX.html">REXX</A>,
+<A HREF="sref_main_TITLE.html">TITLE</A>
+y <A HREF="sref_main_VARPROMPT.html">VARPROMPT</A>.
+
+<P><B>Atributos:</B>
+<DL>
+<BR><DT><CODE>VERSION="<I>mayor.menor[.revisi¢n]</I>"</CODE>
+
+<DD>Opcional. Especifica la versi¢n m¡nima de WarpIN que debe estar
+instalada. Es £til si la secuencia de instalaci¢n utiliza elementos que
+necesitan una versi¢n espec¡fica de WarpIN.
+
+<P><CODE>®<I>mayor.menor</I>¯</CODE> debe tener los n£meros principal y menor
+de versi¢n de WarpIN (p.e. ®0.9¯). Opcionalmente, puede especificar el nivel
+de revisi¢n (la tercera parte del n£mero de versi¢n de WarpIN). Si falta la
+tercera parte, se supone que es ®0¯.
+
+<P>Si falta el atributo <CODE>VERSION</CODE>, se supone que es la versi¢n de
+WarpIN en ejecuci¢n, es decir, que la secuencia se ejecutar  en cualquier
+versi¢n de WarpIN.
+
+<P><B>Notas:</B>
+
+<P>Puesto que el lenguaje de instalaci¢n de WarpIN cambi¢ en la versi¢n v0.9.6,
+deber¡a especificar siempre <CODE>VERSION="0.9.6"</CODE> o superior para que el
+usuario vea un mensaje de error con sentido si la secuencia se ejecuta en
+una versi¢n antigua de WarpIN. Por lo que a la etiqueta <CODE>WARPIN</CODE> se
+refiere, el antiguo analizador sint ctico podr  procesar el nuevo lenguaje.
+
+<DT><CODE>OS="<I>sistema_operativo</I>"</CODE>
+
+<DD>Opcional. Especifica el sistema operativo de destino en el que se puede
+instalar esta aplicaci¢n.
+
+<CODE>®<I>operating_system</I>¯</CODE> puede ser uno de los siguientes:
+
+<UL><LI>®OS2_2x¯ para OS/2 versi¢n 2.x o superior. Es el valor por omisi¢n.
+
+<LI>®OS2_3x¯ for OS/2 Warp versi¢n 3.x o superior.
+
+<LI>®OS2_4x¯ for OS/2 Warp versi¢n 4.x o superior.
+
+</UL>
+
+Es £til para asegurarse de que su producto no se instale en sistemas operativos
+en los que no se podr¡a ejecutar. Si el sistema del usuario no cumple los
+requisitos especificados, se aborta la instalaci¢n.
+
+<BR><DT><CODE>CODEPAGE="<I>p gina de c¢digos</I>"</CODE>
+
+<DD>Opcional. Especifica (en decimal) la p gina de c¢digos en que est 
+escrita la secuencia de instalaci¢n. Es £til para idiomas que necesitan
+caracteres especiales para mostrarse, como los asi ticos o el ruso.
+
+<P>Si se especifica, WarpIN intentar  cambiar a la p gina de c¢digos
+especificada si la p gina de c¢digos del usuario (en cuyo equipo se
+interpreta la secuencia de instalaci¢n) es diferente. Si se produce alg£n
+error, WarpIN intentar  transcribir la secuencia a la p gina de c¢digos del
+usuario. Si esto tambi‚n falla, WarpIN mostrar  un mensaje de advertencia y
+probablemente texto ilegible.
+
+<P>Si no se especifica, WarpIN act£a como si fuese <CODE>CODEPAGE="850"</CODE>,
+que es la que contiene m s caracteres internacionales. S¢lo deber¡a
+especificarla si tiene un buen motivo para hacerlo, por ejemplo si est  seguro
+de que s¢lo utilizar n su aplicaci¢n usuarios coreanos.
+
+<P>Consulte ®<A HREF="nls_7cp.html">Soporte de p ginas de c¢digos</A>¯ para m s
+detalles.
+
+</DL>
+</BODY>
+</HTML>

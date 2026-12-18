@@ -1,0 +1,103 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        "Add" Mode
+    </TITLE>
+</HEAD>
+<BODY>
+"Add" mode is enabled by using the <CODE>-a</CODE> option.
+<P>The syntax is like this:
+<P><CODE>wic <I>arc</I> -a {<I>pckno</I> [-r] [-c<I>dir</I>] <I>filemask</I>...}... [-u[<I>exe</I>] | -U[+]] [-v]</CODE>
+
+<P>This is slightly complex, but flexible. The parameters are:
+
+<DL><DT><CODE><I>arc</I></CODE>
+<DD>The archive name to create or update (default extension is <CODE>.WPI</CODE>,
+unless <CODE>-u</CODE> or <CODE>-U</CODE> are also used -- see below).
+
+<BR><DT><CODE><I>pckno</I></CODE>
+<DD>The package number to create or update in the archive. This starts a new
+<B>package block</B> (the stuff between <CODE>{...}</CODE> in the above
+syntax). This must be specified as a
+decimal number and match the <CODE>INDEX</CODE> attribute of the respective
+<A HREF="tags_5PCK.html"><CODE>PCK</CODE></A> tag in the script.
+<P>Whenever WIC encounters a standalone decimal number in the
+command line, it assumes that the following parameters affect the package
+with that number (starting a new package block). There must be at least
+one package block in the command line, but you can specify several to have
+several packages created at once.
+
+<BR><DT><CODE>-r</CODE>
+<DD>Enables directory recursion for the current package block (and the
+following <CODE><I>filemask</I></CODE>).
+<P>This can only appear after a <CODE><I>pckno</I></CODE> has been specified and will
+only affect that package block, that is, for the next <CODE><I>pckno</I></CODE>, recursion
+will be disabled again.
+
+<BR><DT><CODE>-c<I>dir</I></CODE>
+<DD>Changes to directory <CODE><I>dir</I></CODE> for the current package block
+before collecting the files according to <CODE><I>filemask</I></CODE>.
+This directory can either be a subdirectory or an absolute path
+specification (anything that would be valid with the <CODE>CD</CODE> command).
+This is useful for creating archives with several packages from several subdirectories.
+<P>This can only appear after a <CODE><I>pckno</I></CODE> has been specified and will
+only affect that package block. For each package block, WIC
+will start from the current directory (which WIC was started from) again.
+So for each package, <I>dir</I> is considered to be relative to the current directory.
+<P>See <A HREF="wic_9examples.html">Examples</A> for more.
+
+<BR><DT><CODE><I>filemask</I></CODE>
+<DD>Required. The filemask to collect files with for the current package block.
+This supports the <CODE>?</CODE> and <CODE>*</CODE> wildcards and thus works just
+like with the <CODE>DIR</CODE> command.
+<P>This can only appear after a <CODE><I>pckno</I></CODE> has been specified.
+There must be at least one <CODE><I>filemask</I></CODE> per package block, but you
+can specify several per package, e.g. <CODE>*.exe *.dll</CODE>.
+
+<BR><DT><CODE>-u[<I>exe</I>]</CODE>
+<DT><CODE>-U[+]</CODE>
+<DD>Optional. This creates a
+<A HREF="intro_2selfarchives.html">self-installing archive</A> instead
+of a plain WPI file.
+
+<UL><LI>If neither <CODE>-u</CODE> nor <CODE>-U</CODE> are specified, a plain
+WPI archive is created.
+
+<P><LI>If <CODE>-u[<I>exe</I>]</CODE> is specified, WIC will use <CODE><I>exe</I></CODE>
+as the executable stub for the archive and thus turn the WPI file into a
+self-installing executable. Unless you know how to write your own proper executable
+stub for self-installing archives, you should usually omit the <I>exe</I> specification,
+in which case the <CODE>STUB.EXE</CODE> from your WarpIN installation directory will
+automatically be used.
+
+<P>This produces the first self-installing executable type described on the
+<A HREF="intro_2selfarchives.html">"Self-installing archives" page</A>.
+
+<P><LI>The <CODE>-U</CODE> parameter can be used alternatively as a shortcut.
+WIC will then automatically use
+<CODE>STUB.EXE</CODE> from your WarpIN installation directory and automatically
+add a minimum set of WarpIN's own files to the special package index 30000
+to allow for installation of the archive even on systems where WarpIN is not
+installed. This will <I>not</I> include a full WarpIN installation though.
+
+<P>This produces the "minimal WarpIN" type described on the
+<A HREF="intro_2selfarchives.html">"Self-installing archives" page</A>.
+
+<P><LI>If <CODE>-U+</CODE> is specified instead, in addition to the
+package 30000 described above, the remaining WarpIN files will be added
+to the special package index 30001.
+
+<P>This produces the "full WarpIN installation" type described on the
+<A HREF="intro_2selfarchives.html">"Self-installing archives" page</A>.
+
+<P>Note that for a full WarpIN installation to actually install itself,
+you will need to add corresponding <A HREF="tags_5PCK.html"><CODE>PCK</CODE> tags</A>
+to the archive's install script.
+</UL>
+
+<BR><DT><CODE><I>-v</I></CODE>
+<DD>Switches to verbose mode with more output for testing.
+</DL>
+</BODY>
+</HTML>
+

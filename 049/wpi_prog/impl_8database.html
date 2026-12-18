@@ -1,0 +1,75 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Die globale Datenbank</title>
+	</head>
+
+	<body>
+		Derzeit ist die Globale Datenbank eine reine OS/2-INI-Datei, soda· Sie diese mit einem passenden OS/2-INI-Editor leicht selbst îffnen kînnen.
+		<p>Dieser Ansatz wurde gewÑhlt, falls die Datenbank jemals beschÑdigt werden sollte (was jedoch nicht wahrscheinlich ist), soda· erfahrene Benutzer versuchen kînnen, die Datenbank selbst zu reparieren.</p>
+		<p>Die Anwendungen in der INI-Datei sind die fÅnfteiligen Paket-IDs, die mit dem <code><a href="sref_main_PCK.html">PCK</a></code>-Element im <a href="intro_3scripts.html">Installationsskript</a> angegeben sind.</p>
+		<p>FÅr jede INI &quot;Anwendung&quot; (d.h. installiertes Paket) gibt es mehrere INI-SchlÅssel, von denen nicht alle vorhanden sein mÅssen (je nach Paket).</p>
+		<p>Im Folgenden sind die derzeit verwendeten INI-SchlÅssel (pro Paket) aufgefÅhrt. &quot;SZ&quot; bedeutet nullterminierte Zeichenkette.</p>
+		<ul>
+			<li><b>&quot;ClearPrfAttrs&quot;</b> (SZ): Was wurde mit dem Element <a href="sref_pck_CLEARPROFILE.html"><code>CLEARPROFILE</code></a> angegeben.
+			<p></p>
+			<li><b>&quot;Codepage&quot;</b> (SZ): Was mit dem <code>CODEPAGE</code>-Attribut des <a href="sref_1_WARPIN.html">WARPIN</a>-Tags angegeben wurde.
+			<p></p>
+			<li><b>&quot;ConfigSysAttrs&quot;</b> (SZ): Was mit dem <a href="sref_pck_CONFIGSYS.html"><code>CONFIGSYS</code></a>-Element angegeben wurde.
+			<p></p>
+			<li><b>&quot;ConfigSysDone&quot;</b> (SZ): Eine Liste der EintrÑge, die tatsÑchlich in die CONFIG.SYS geschrieben wurden. Die ersten drei Buchstaben beschreiben auf etwas umstÑndliche Weise, was genau passiert ist.
+			<p></p>
+			<li><b>&quot;DeExecuteAttrs&quot;</b> (SZ): Was mit dem <a href="sref_pck_DEEXECUTE.html"><code>DEEXECUTE</code></a>-Element angegeben wurde.
+			<p></p>
+			<li><b>&quot;DeExecuteResolved&quot;</b> (SZ): Eine Liste von EintrÑgen, die zur Deinstallationszeit ausgefÅhrt werden mÅssen, wobei alle Makros bereits aufgelîst sind.
+			<p></p>
+			<li><b>&quot;Description&quot;</b> (SZ): Die Paketbeschreibung aus dem <a href="sref_pck_DESCRIPTION.html">PCK</a>-Tag.
+			<p></p>
+			<li><b>&quot;DirsCreated&quot;</b> (SZ): Eine Liste der Verzeichnisse, die wÑhrend der Installation erstellt wurden.
+			<p></p>
+			<li><b>&quot;ExecuteAttrs&quot;</b> (SZ): Was im <a href="sref_pck_EXECUTE.html"><code>EXECUTE</code></a>-Element angegeben wurde. <!--
+<P><LI><B>"ExecuteDone"</B> (SZ): Was bei der Installation tatsÑchlich ausgefÅhrt wurde. Nicht
+die derzeit verwendet werden.
+-->
+			<p></p>
+			<li><b>&quot;Files&quot;:</b> Eine binÑre Liste aller Dateien, die installiert wurden. Jeder Dateieintrag hat das folgende Format:
+			<pre>
+CHAR[]   BYTE time_t    time_t   ULONG    BYTE
+filename  0   lastwrite creation filesize  0</pre>
+			Das hei·t, zuerst kommt der SZ-Dateiname, dann das letzte Schreibdatum der Datei, dann das Erstellungsdatum. <code>time_t</code> ist eine 4-Byte-Struktur der C-Laufzeitbibliothek (definiert in <code>time.h</code>). Dann gibt es noch die unkomprimierte Dateigrî·e (ULONG = vier Bytes), dann ein weiteres Nullbyte.
+			<p></p>
+			<li><b>&quot;InstallDateTime&quot;</b>: Das Datum und die Uhrzeit der Installation des Pakets.
+			<p></p>
+			<li><b>&quot;InstalledUsing&quot;</b> (SZ): Die Version von WarpIN, mit der das Paket installiert wurde.
+			<p></p>
+			<li><b>&quot;KillProcessAttrs&quot;</b> (SZ): Was im <a href="sref_pck_KILLPROCESS.html"><code>KILLPROCESS</code></a>-Element angegeben wurde.
+			<p></p>
+			<li><b>&quot;RegisterAttrs&quot;</b> (SZ): Was im <a href="sref_pck_REGISTERCLASS.html"><code>REGISTERCLASS</code></a>-Element angegeben wurde.
+			<p></p>
+			<li><b>&quot;RegisterDone&quot;</b> (SZ): Die Klassennamen, die tatsÑchlich registriert wurden (auch wenn die Registrierung fehlgeschlagen ist).
+			<p></p>
+			<li><b>&quot;ReplaceAttrs&quot;</b> (SZ): Was im <a href="sref_pck_REPLACECLASS.html"><code>REPLACECLASS</code></a>-Element angegeben wurde.
+			<p></p>
+			<li><b>&quot;ReplaceDone&quot;</b> (SZ): Die Klassennamen, die tatsÑchlich ersetzt wurden (auch wenn die Ersetzungen fehlgeschlagen sind).
+			<p></p>
+			<li><b>&quot;Requires&quot;</b> (SZ): Eine fÅnfteilige Paket-ID (<a href="sref_pck_REQUIRES.html"><code>REQUIRES</code></a>-Element).
+			<p></p>
+			<li><b>&quot;TargetPath&quot;</b> (SZ): Was der Benutzer als Zielpfad fÅr dieses Paket angegeben hat.
+			<p></p>
+			<li><b>&quot;WIPackHeader&quot;:</b> Eine genaue Kopie des Paketkopfs, der sich im Originalarchiv befindet. Dies ist eine binÑre Struktur; Siehe Definition von <code>WIPackHeader</code> in <code>wiarchive.h</code>.
+			<p></p>
+			<li><b>&quot;WPSObjectAttrs&quot;</b> (SZ): Was angegeben wurde, im Element <a href="sref_pck_CREATEOBJECT.html"><code>CREATEOBJECT</code></a>.
+			<p></p>
+			<li><b>&quot;WPSObjectDone&quot;</b> (SZ): Die Objekt-IDs der tatsÑchlich angelegten Objekte.
+			<p></p>
+			<li><b>&quot;WritePrfAttrs&quot;</b> (SZ): Was angegeben wurde, im Element <a href="sref_pck_WRITEPROFILE.html"><code>WRITEPROFILE</code></a>.
+			<p></p>
+			<li><b>&quot;WritePrfDone&quot;</b> (SZ): Eine Liste von EintrÑgen, die tatsÑchlich in die INI-Dateien geschrieben wurden.
+		</ul>
+		<br>
+	</body>
+
+</html>

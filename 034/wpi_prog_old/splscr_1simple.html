@@ -1,0 +1,77 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Secuencia m°nima para un solo paquete
+    </TITLE>
+</HEAD>
+<BODY>
+La siguiente secuencia de instalaci¢n es la m°nima para un archivo de
+instalaci¢n que s¢lo contiene un paquete con el °ndice 1. No se crean objetos
+ni se registran clases en el WPS, ni se hacen cambios al archivo CONFIG.SYS.
+
+<P>Para utilizar esta secuencia, cree un archivador a§adiendo al paquete 1
+los archivos que quiera y esta secuencia.
+
+<P><PRE>
+&lt;WARPIN&gt;
+&lt;HEAD&gt;
+&lt;PCK INDEX=1
+     PACKAGEID="Autor de ejemplo\Aplicaci¢n de ejemplo\Paquete de ejemplo\1\0\0"
+     TARGET="?:\EJEMPLO"
+     TITLE="Aplicaci¢n de ejemplo"
+    &gt;Este paquete contiene una aplicaci¢n de ejemplo.&lt;/PCK&gt;
+&lt;/HEAD&gt;
+
+&lt;!-- Aqu° van las diversas p†ginas. Est†n unidas por las
+     etiquetas &lt;NEXTBUTTON&gt;, que deben apuntar a otras
+     mediante al atributo TARGET=. Cada p†gina debe tener un
+     atributo TYPE=, que indica a WarpIN quÇ ser† visible en
+     ella. --&gt;
+
+&lt;BODY&gt;
+
+&lt;!-- p†gina 1: introducci¢n --&gt;
+
+&lt;PAGE INDEX=1 TYPE=TEXT&gt;
+&lt;NEXTBUTTON TARGET=2&gt;~Siguiente&lt;/NEXTBUTTON&gt;
+&lt;TEXT&gt;
+
+
+≠Bienvenidos!
+
+êste es el texto introductorio en la primera p†gina
+para su aplicaci¢n de ejemplo.
+
+Pulse ÆSiguienteØ para continuar.
+Seleccione ÆCancelarØ para abortar la instalaci¢n.&lt;/TEXT&gt;
+&lt;/PAGE&gt;
+
+&lt;!-- TYPE=CONTAINER lista los paquetes que se pueden instalar. --&gt;
+
+&lt;PAGE INDEX=2 TYPE=CONTAINER&gt;
+&lt;NEXTBUTTON TARGET=3&gt;~Siguiente&lt;/NEXTBUTTON&gt;
+&lt;TEXT&gt;
+En esta p†gina se puede deseleccionar el paquete si ya est† instalado o
+cambiar la v°a de acceso de destino. &lt;/TEXT&gt;
+&lt;/PAGE&gt;
+
+&lt;!-- Mostrar otra p†gina TEXT para informar al usuario de que
+     la instalaci¢n va a comenzar. Utilizamos TARGET=0 con la
+     etiqueta NEXTBUTTON que comienza la instalaci¢n. --&gt;
+
+&lt;PAGE INDEX=3 TYPE=TEXT&gt;
+&lt;NEXTBUTTON TARGET=0&gt;In~stalar&lt;/NEXTBUTTON&gt;
+&lt;TEXT&gt;
+
+
+
+Ahora pulse ÆInstalarØ para comenzar la instalaci¢n de este archivo.&lt;/TEXT&gt;
+&lt;/PAGE&gt;
+&lt;/BODY&gt;
+&lt;/WARPIN&gt;
+</PRE>
+<BR>
+</BODY>
+</HTML>
+
+

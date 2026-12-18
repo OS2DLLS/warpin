@@ -1,0 +1,74 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Modo Æa§adirØ
+    </TITLE>
+</HEAD>
+<BODY>
+El modo Æa§adirØ se habilita utilizando la opci¢n <CODE>-a</CODE>.
+
+<P>La sintaxis es como sigue:
+
+<P><CODE>wic <I>archivo</I> -a {<I>nßpaquete</I> [-r] [-c<I>dir</I>] <I>filtro</I>...}...</CODE>
+
+<P>Esto es un poco complejo, pero flexible. Los par†metros son:
+
+<DL><DT><CODE><I>archivo</I></CODE>
+<DD>El nombre del archivador que se crear† o actualizar† (la extensi¢n por
+omisi¢n es <CODE>.WPI</CODE>).
+
+<BR><DT><CODE><I>nßpaquete</I></CODE>
+
+<DD>El n£mero de paquete que crear o actualizar dentro del archivador. Esto
+inicia un nuevo <B>bloque de paquete</B> (lo que corresponde a las llaves
+<CODE>{...}</CODE> de la sintaxis anterior). êste debe especificarse como
+n£mero decimal y coincidir con el atributo <CODE>INDEX</CODE> del
+elemento <A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> respectivo en
+la secuencia.
+
+<P>Siempre que <CODE>WIC.EXE</CODE> encuentra un n£mero decimal aislado en la
+lista de par†metros, supone que los par†metros siguientes afectan al paquete con
+ese n£mero (iniciar un nuevo bloque de paquete). Debe haber al menos un bloque
+de paquete en la lista de par†metros, pero puede especificar varios para crear
+varios paquetes a la vez.
+
+<BR><DT><CODE>-r</CODE>
+
+<DD>Habilita la recursi¢n de directorios para el bloque de paquete actual (y el
+<CODE><I>filtro</I></CODE> siguiente).
+
+<P>S¢lo puede aparecer despuÇs de que se haya especificado
+<CODE><I>nßpaquete</I></CODE> y s¢lo afectar† a ese bloque de paquete, es
+decir, la recursi¢n volver† a estar inhabilitada para el siguiente
+<CODE><I>nßpaquete</I></CODE>.
+
+<BR><DT><CODE>-c<I>dir</I></CODE>
+
+<DD>Cambia al directorio <CODE><I>dir</I></CODE> para el bloque de paquete
+actual antes de leer los archivos cubiertos por <CODE><I>filtro</I></CODE>.
+Este directorio puede ser un subdirectorio o una v°a de acceso absoluta
+(cualquiera que fuera v†lida con el mandato <CODE>CD</CODE>). Es £til para
+crear archivadores con varios paquetes a partir de varios subdirectorios.
+
+<P>S¢lo puede aparecer despuÇs de que se haya especificado
+<CODE><I>nßpaquete</I></CODE> y s¢lo afectar† a ese bloque de paquete. Para
+cada bloque de paquete, <CODE>WIC.EXE</CODE> volver† a empezar desde el
+directorio actual (desde donde se inici¢ <CODE>WIC.EXE</CODE>). As°, para cada
+paquete <I>dir</I> se considera relativo al directorio actual.
+
+<P>Consulte <A HREF="wic_9examples.html">Ejemplos</A> para m†s informaci¢n.
+
+<BR><DT><CODE><I>filtro</I></CODE>
+
+<DD>Obligatorio. El filtro seg£n el cual se recogen archivos para el bloque
+de paquete actual. Admite los comodines <CODE>?</CODE> y <CODE>*</CODE> y
+funciona justo como el mandato <CODE>DIR</CODE>.
+
+<P>S¢lo puede aparecer despuÇs de que se haya especificado
+<CODE><I>nßpaquete</I></CODE>. Debe haber al menos un
+<CODE><I>filtro</I></CODE> por bloque de paquete, pero puede especificar
+varios por paquete, p.e. <CODE>*.exe *.dll</CODE>.
+
+</DL>
+</BODY>
+</HTML>

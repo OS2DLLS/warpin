@@ -1,0 +1,77 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;CLEARPROFILE /&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+Un elemento <CODE>CLEARPROFILE</CODE> especifica datos de los perfiles
+(archivos INI) del sistema que deber¡an eliminarse al desinstalar un archivo.
+
+<P>S¢lo se puede especificar en un bloque
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> y establece que si el paquete
+en el que aparece el elemento <CODE>CLEARPROFILE</CODE> se desinstala m s
+adelante, los datos especificados deben eliminarse del sistema.
+
+<P>Este elemento es opcional, pero puede aparecer m s de una vez por elemento
+<CODE>PCK</CODE>. Si aparecen varios elementos <CODE>CLEARPROFILE</CODE>, se
+procesan en el orden en que se declaran.
+
+<P>Note que este elemento s¢lo es para la desinstalaci¢n. Si desea escribir
+datos en los perfiles del sistema, use
+<A HREF="sref_pck_WRITEPROFILE.html"><CODE>WRITEPROFILE</CODE></A>.
+
+<P>Recomendamos encarecidamente especificar este atributo si su aplicaci¢n
+almacena datos adicionales en los perfiles del sistema (adem s de los
+a¤adidos en los elementos
+<A HREF="sref_pck_WRITEPROFILE.html"><CODE>WRITEPROFILE</CODE></A>). Por
+ejemplo, si su aplicaci¢n escribe sus opciones en el perfil de usuario
+(normalmente <CODE>OS2.INI</CODE>), deber¡an eliminarse al ser desinstalada.
+
+<P><B>Sintaxis:</B>
+
+<PRE>&lt;CLEARPROFILE
+    PROFILE="<I>archivo</I>"
+      APPLICATION="<I>aplicaci¢n</I>"
+        [KEY="<I>clave</I>"]
+/&gt;
+</PRE>
+
+Este elemento no tiene contenido y por tanto debe cerrarse con un car cter
+®<CODE>/</CODE>¯.
+
+<P><B>Atributos:</B>
+
+<DL>
+<DT><CODE>PROFILE="<I>archivo</I>"</CODE>
+
+<DD>Obligatorio. El archivo de perfil (INI) en el que operar. Puede ser
+®<CODE>USER</CODE>¯ o ®<CODE>SYSTEM</CODE>¯ para los perfiles de usuario o
+sistema (normalmente <CODE>OS2.INI</CODE> y <CODE>OS2SYS.INI</CODE>) o una
+especificaci¢n expl¡cita de v¡a de acceso completa a un archivo INI.
+
+<P>Admite <A HREF="sref_0_macros.html">resoluci¢n de macros</A>.
+
+<BR><DT><CODE>APPLICATION="<I>aplicaci¢n</I>"</CODE>
+
+<DD>Opcional. La aplicaci¢n que se eliminar  de <CODE><I>archivo</I></CODE>.
+
+<BR><DT><CODE>KEY="<I>clave</I>"</CODE>
+
+<DD>Opcional. La clave que se eliminar  de <CODE><I>aplicaci¢n</I></CODE> en
+<CODE><I>archivo</I></CODE>. Si se especifica, tambi‚n hay que especificar
+<CODE><I>aplicaci¢n</I></CODE>. Si no se especifica, se elimina la
+aplicaci¢n entera.
+</DL>
+
+<P><B>Ejemplo:</B> esto eliminar  la aplicaci¢n ®SuperWord¯ del perfil de
+usuario (normalmente <CODE>OS2.INI</CODE>) cuando ‚sta se desinstale,
+incluyendo todas las claves que pudieran estar presentes all¡.
+
+<PRE>&lt;CLEARPROFILE
+    PROFILE="USER"
+    APPLICATION="SuperWord"
+/&gt;
+</PRE>
+</BODY>
+</HTML>

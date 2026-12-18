@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>&lt;CLEARPROFILE /&gt;</title>
+	</head>
+
+	<body>
+		Das <tt>CLEARPROFILE</tt>-Element spezifiziert Profil-(INI)-Daten, die bei der Deinstallation eines Pakets gelîscht werden sollen.
+		<p>Diese kann nur in einem <a href="sref_main_PCK.html"><code>PCK</code></a>-Block angegeben werden und legt fest, da· wenn das Paket, in dem das Element <a href=""><tt>CLEARPROFILE</tt></a> erscheint, spÑter deinstalliert wird, die angegebenen Profildaten gelîscht werden sollen.</p>
+		<p>Dieses Element ist optional, kann aber mehr als einmal pro PCK-Block erscheinen. Wenn mehrere <tt>CLEARPROFILE</tt>-Elemente angegeben werden, werden sie in der Reihenfolge verarbeitet, in der sie angegeben sind.</p>
+		<p>Beachten Sie, dass dieses Element nur fÅr die Deinstallation vorgesehen ist. Wenn Sie Zeichenkettendaten in ein Profil schreiben mîchten, verwenden Sie <a href="sref_pck_WRITEPROFILE.html"><code>WRITEPROFILE</code></a>.</p>
+		<p>Wir empfehlen dringend, dieses Attribut anzugeben, wenn Ihre Anwendung zusÑtzliche Daten in den Systemprofilen speichert (au·er denen, die durch das Element <a href="sref_pck_WRITEPROFILE.html"><code>WRITEPROFILE</code></a> hinzugefÅgt wurden). Wenn Ihre Anwendung beispielsweise ihre Einstellungen in das Benutzerprofil (normalerweise <tt>OS2.INI</tt>) schreibt, sollte dies bei der Deinstallation bereinigt werden.</p>
+		<p><b>Syntax:</b></p>
+		<pre>&lt;CLEARPROFILE
+    PROFILE=&quot;<i>Profil</i>&quot;
+      APPLICATION=&quot;<i>Anwendung</i>&quot;
+        [KEY=&quot;<i>SchlÅssel</i>&quot;]
+/&gt;
+</pre>
+		Dies ist ein leeres Element und muss daher mit einem &quot;/&quot;-Zeichen abgeschlossen werden.
+		<p><b>Attribute:</b></p>
+		<dl>
+			<dt><code>PROFILE=&quot;<i>Profil</i>&quot;</code>
+			<dd>Erforderlich. Die Profil-(INI)-Datei, an der gearbeitet werden soll. Dies kann <tt>&quot;USER&quot;</tt> oder <tt>&quot;SYSTEM&quot;</tt> fÅr die Benutzer- oder Systemprofile (normalerweise <tt>OS2.INI</tt> und <tt>OS2SYS.INI</tt>) oder eine explizite vollstÑndige Pfadangabe einer INI-Datei sein. - <a href="sref_0_macros.html">Macro-Auflîsung</a> wird unterstÅtzt.<br>
+				<br>
+			<dt><code>APPLICATION=&quot;<i>Anwendung</i>&quot;</code>
+			<dd>Optional. Die zu bereinigende Anwendung im <i>Profil</i>.<br>
+				<br>
+			<dt><code>KEY=&quot;<i>SchlÅssel</i>&quot;</code>
+			<dd>Optional. Der SchlÅssel, der in der <i>Anwendung</i> des <i>Profils</i> gelîscht werden soll. Wenn dies angegeben ist, mu· auch die App angegeben werden. Wenn dies nicht angegeben ist, wird die gesamte Anwendung gelîscht.
+		</dl>
+		<p><b>Beispiel:</b> Dadurch wird bei der Deinstallation die Anwendung &quot;SuperWord&quot; im Benutzerprofil (Åblicherweise <tt>OS2.INI</tt>) gelîscht, einschlie·lich aller SchlÅssel, die dort vorhanden sein kînnten.</p>
+		<pre>&lt;CLEARPROFILE
+    PROFILE=&quot;Benutzer&quot;
+    APPLICATION=&quot;SuperWord&quot;
+/&gt;</pre>
+	</body>
+
+</html>

@@ -1,0 +1,49 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;NEXTBUTTON&gt; ... &lt;/NEXTBUTTON&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+The optional <CODE>NEXTBUTTON</CODE> block can appear in each
+<A HREF="tags_5PAGE.html"><CODE>PAGE</CODE></A> block and specifies
+the index of the page which WarpIN should turn to when the "Next" button
+is pressed as well as the text on the button itself.
+
+<P>See the <A HREF="intro_3scripts.html">"Installation Scripts"</A>
+page for an overview where this tag should be placed.
+
+<P>The opening <CODE>&lt;NEXTBUTTON&gt;</CODE> tag must have the
+<CODE>TARGET=<I>xxx</I></CODE> <B>attribute,</B> with <CODE><I>xxx</I></CODE>
+being the index of the page that WarpIN should turn to when the button
+is pressed (as specified with another <CODE>&lt;<A HREF="tags_5PAGE.html">PAGE</A>
+INDEX=<I>xxx</I> ... &gt;</CODE> tag).
+
+<P>If the <CODE>NEXTBUTTON</CODE> block is not specified, WarpIN will
+display a button called "Next", which turns to the page which has the
+index of the current page plus one. That is, if the current page is page
+3, the "Next" button will turn to page 4.
+
+<P>If the <CODE>TARGET=0</CODE> index is specified, this indicates to WarpIN
+that the current page is the last page and pressing the "Next" button
+should start the actual installation. So the last page <I>must</I> have the
+<CODE>NEXTBUTTON</CODE> tag.
+
+<P><B>In between</B> the <CODE>&lt;NEXTBUTTON&gt; ... &lt;/NEXTBUTTON&gt;</CODE>
+tags, you must specify what should be displayed on the button. Use the <CODE>"~"</CODE>
+character to have the following character underlined for keyboard shortcuts.
+For most pages, this will be something like "~Next", but you can also specify
+"I ~agree" or whatever you like.
+
+<P><B>Examples:</B>
+<PRE>&lt;PAGE INDEX=1 ...&gt;
+&lt;NEXTBUTTON TARGET=2&gt;~Next&lt;/NEXTBUTTON&gt;
+&lt;/PAGE&gt;
+
+&lt;PAGE INDEX=2 ...&gt;
+&lt;NEXTBUTTON TARGET=0&gt;~Install&lt;/NEXTBUTTON&gt;
+&lt;/PAGE&gt;
+</PRE>
+</BODY>
+</HTML>
+

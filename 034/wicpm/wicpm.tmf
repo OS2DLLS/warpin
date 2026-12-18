@@ -1,0 +1,30 @@
+; $Id: wicpm.tmf 603 2022-02-01 14:42:40Z pr $
+
+;       wicpm.tmf:
+;           text message file for WICPM.EXE national
+;           language support (NLS).
+
+;
+;      This file Copyright (C) 2000 Teemu Ahola.
+;      This program is free software; you can redistribute it and/or modify
+;      it under the terms of the GNU General Public License as published by
+;      the Free Software Foundation, in version 2 as it comes in the COPYING
+;      file of this distribution.
+;      This program is distributed in the hope that it will be useful,
+;      but WITHOUT ANY WARRANTY; without even the implied warranty of
+;      MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+;      GNU General Public License for more details.
+;
+WPM
+WPM0100I: WicPM
+WPM0101W: Error en el archivador.
+WPM0102W: Debe haber al menos un paquete en el archivador.
+WPM0103I: Archivo de secuencia seleccionado.
+WPM0104I: Ha seleccionado el archivo ®%1¯ para la secuencia de instalaci¢n.
+         Este archivo deber¡a contener relaciones de paquetes e instrucciones
+         relacionadas con el archivador en formato texto.
+WPM0105W: Error en nombre de v¡a de acceso.
+WPM0106W: No puede almacenar especificaciones de unidad absoluta en un archivador
+          porque esto exigir¡a al usuario tener las mismas letras de unidad.
+WPM0107W: Error en el archivador.
+WPM0108W: Creaci¢n del archivador cancelada por el usuario.

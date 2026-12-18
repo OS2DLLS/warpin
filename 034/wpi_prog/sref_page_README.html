@@ -1,0 +1,78 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;README&gt; ... &lt;/README&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+El bloque <CODE>README</CODE> especifica texto adicional que mostrar en una
+<B>ventana de texto</B> (campo de entrada multil¡nea, o MLE).
+
+<P>S¢lo puede especificarse en un bloque
+<A HREF="sref_main_PAGE.html"><CODE>PAGE</CODE></A> con el atributo
+<CODE>TYPE=README</CODE>. Consulte el panel ®<A
+HREF="intro_3scripts.html">Secuencias de instalaci¢n</A>¯ para una visi¢n
+general de d¢nde deber¡a colocarse este elemento.
+
+<P>Escriba el texto tal como deber¡a mostrarse en el campo de entrada
+multil¡nea <B>entre</B> las etiquetas <CODE>&lt;README&gt;</CODE> y
+<CODE>&lt;/README&gt;</CODE>. Se puede dar formato al texto de acuerdo con el
+atributo <CODE>FORMAT</CODE> (ver m s abajo).
+
+<P><B>Atributos:</B>
+
+<DL>
+<BR><DT><CODE>FORMAT="{PLAIN|FLOW|HTML}"</CODE>
+
+<DD>Opcional. Determina c¢mo se deber¡a formatear el texto. Los tipos de
+formato admitidos son:
+
+<UL><BR><LI><CODE>PLAIN</CODE>: el texto se muestra ®tal cual¯. No se formatea
+en absoluto, ni siquiera se dividen l¡neas. Esto significa que el texto debe
+tener saltos de l¡nea apropiados, p.e. a los 50-60 caracteres por l¡nea, o ser 
+dif¡cil de leer en la ventana README. Es el valor por omisi¢n.
+
+<P><LI><CODE>FLOW</CODE>: se eliminan los saltos de l¡nea aislados y se dividen
+las l¡neas. Como nunca se puede tener la seguridad de d¢nde dividir  las l¡neas
+la ventana de texto de WarpIN, puede especificar este formato para que WarpIN
+retire todos los saltos de l¡nea simples y los p rrafos fluyan en la ventana.
+Si hay saltos de l¡nea dobles en el texto (es decir, existen l¡neas en blanco),
+WarpIN los considerar  divisiones de p rrafo y tambi‚n insertar  un salto de
+l¡nea en el MLE.
+
+<P><LI><CODE>HTML</CODE>: el texto se considera HMTL y se formatea en
+consonancia.
+
+<P>WarpIN puede convertir un subconjunto limitado de etiquetas HTML. Sin
+embargo deber  asegurarse de que el texto HTML cumple con el est ndar XML, o el
+analizador sint ctico XML de WarpIN informar  de errores. M s importante, todas
+las etiquetas HTML deben aparecer abriendo y cerrando elementos XML, o marcarse
+como elementos sin contenido con espacio y barra (®<CODE> /</CODE>¯) al final.
+Consulte la siguiente lista. Adem s, debe cerrar las etiquetas HTML anidadas en
+orden inverso al de apertura (p.e.
+<CODE>&lt;B&gt;&lt;I&gt;texto&lt;/I&gt;&lt;/B&gt;</CODE>).
+
+<P>S¢lo se admiten las siguientes etiquetas HTML (sin atributos en absoluto):
+
+<UL><LI><CODE>&lt;P /&gt;</CODE> inicia un nuevo p rrafo. Necesaria para
+insertar saltos de l¡nea. Note la marca de ®elemento sin contenido¯.
+<LI><CODE>&lt;BR /&gt;</CODE> inicia una nueva l¡nea dentro del mismo p rrafo.
+Note la marca de ®elemento sin contenido¯.
+<LI><CODE>&lt;PRE&gt; ... &lt;/PRE&gt;</CODE> contiene un bloque de texto
+preformateado con fuente <CODE>monoespaciada</CODE>, en el que se respetan
+los saltos de l¡nea.
+<LI><CODE>&lt;UL&gt; ... &lt;LI /&gt; ... &lt;/UL&gt;</CODE> describe una lista
+sin ordenar. Note la marca de ®elemento sin contenido¯.
+<LI><CODE>&lt;OL&gt; ... &lt;LI /&gt; ... &lt;/OL&gt;</CODE> describe una lista
+ordenada. Note la marca de ®elemento sin contenido¯.
+<LI><CODE>&lt;DL&gt; ... &lt;DD /&gt; ... &lt;DT&gt; &lt;/DL&gt;</CODE>
+describe una lista de definiciones. Note la marca de ®elemento sin contenido¯.
+<LI><CODE>&lt;B&gt; ... &lt;/B&gt;</CODE> texto <B>en negrita</B>.
+<LI><CODE>&lt;I&gt; ... &lt;/I&gt;</CODE> texto en <I>cursiva</I>.
+<LI><CODE>&lt;U&gt; ... &lt;/U&gt;</CODE> texto <U>subrayado</U>.
+<LI><CODE>&lt;CODE&gt; ... &lt;/CODE&gt;</CODE> texto
+<CODE>monoespaciado</CODE>.
+</UL>
+</DL>
+</BODY>
+</HTML>

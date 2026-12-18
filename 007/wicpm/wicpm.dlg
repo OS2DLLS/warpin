@@ -1,0 +1,801 @@
+#ifndef OS2_INCLUDED
+   #include <os2.h>
+#endif
+DLGINCLUDE 1 "E:\PROJECTS\Netlabs\warpin\include\wicpm\wicpmres.h"
+
+DLGTEMPLATE IDD_NB_BROWSER_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Браузер сценария", IDD_NB_BROWSER_DIALOG, 34, 23, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        MLE             "", IDD_NB_BROWSER_MLE, 3, 2, 242, 94, MLS_READONLY |
+                        MLS_HSCROLL | MLS_VSCROLL | WS_GROUP
+    END
+END
+
+DLGTEMPLATE IDD_NB_GENERAL_KEYWORDS LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Общие ключевые слова", IDD_NB_GENERAL_KEYWORDS, 43, 26, 251, 101,
+            NOT FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        AUTOCHECKBOX    "~Базовые", IDD_NB_GENERAL_KW_BASE, 83, 65, 79, 10
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTOCHECKBOX    "~Фиксированные", IDD_NB_GENERAL_KW_FIXED, 83, 55, 79, 10
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTOCHECKBOX    "~Выбранные", IDD_NB_GENERAL_KW_SELECT, 83, 45, 79, 10
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTOCHECKBOX    "Без ~отмены выбора", IDD_NB_GENERAL_KW_NODESELECT, 83, 35,
+                        79, 10
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_NB_CONFIGSYS_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Параметры Config.sys", IDD_NB_CONFIGSYS_DIALOG, 51, 24, 249, 99,
+            NOT FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        ENTRYFIELD      "", IDD_NB_CONFIGSYS_STATEMENTEF, 56, 87, 122, 8,
+                        ES_MARGIN
+        RTEXT           "Оператор:", -1, 7, 87, 44, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        LISTBOX         IDD_NB_CONFIGSYS_STATEMENTLIST, 183, 2, 63, 95,
+                        LS_NOADJUSTPOS | LS_HORZSCROLL
+        PUSHBUTTON      "~Добавить", IDD_NB_CONFIGSYS_ADD, 6, 4, 40, 14
+        PUSHBUTTON      "~Убрать", IDD_NB_CONFIGSYS_REMOVE, 49, 4, 40, 14,
+                        WS_DISABLED
+        GROUPBOX        "Модификаторы", -1, 2, 19, 177, 62
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTOCHECKBOX    "У~никальные", IDD_NB_CONFIGSYS_MOD_UNIQUE, 6, 64, 47,
+                        10
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "Добавить с~права", IDD_NB_CONFIGSYS_MOD_ADDRIGHT, 6, 54,
+                        62, 10, WS_GROUP | WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "Добавить с~лева", IDD_NB_CONFIGSYS_MOD_ADDLEFT, 6, 45, 54,
+                        10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "Добавить с~верху", IDD_NB_CONFIGSYS_MOD_ADDTOP, 6, 34, 53,
+                        10, WS_GROUP | WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "Добавить п~осле", IDD_NB_CONFIGSYS_MOD_ADDAFTER, 55, 34,
+                        55, 10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "Добавить п~еред", IDD_NB_CONFIGSYS_MOD_ADDBEFORE, 113,
+                        34, 64, 10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Поиск строки:", -1, 7, 23, 61, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_CONFIGSYS_SEARCHSTRING, 71, 23, 103, 8,
+                        ES_MARGIN
+        AUTORADIOBUTTON "Убрать ~строку", IDD_NB_CONFIGSYS_MOD_REMOVELINE, 83,
+                        64, 81, 10, WS_GROUP | WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "Убрать ~раздел", IDD_NB_CONFIGSYS_MOD_REMOVEPART, 83,
+                        54, 71, 10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        PUSHBUTTON      "~Очистить", IDD_NB_CONFIGSYS_CLEAR, 104, 4, 40, 14
+    END
+END
+
+DLGTEMPLATE IDD_ASNB_PAGE_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Тег PAGE", IDD_ASNB_PAGE_DIALOG, 12, 6, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        CONTAINER       IDD_ASNB_PAGE_CONTAINER, 2, 22, 245, 75,
+                        CCS_SINGLESEL | CCS_READONLY | WS_GROUP
+        PUSHBUTTON      "~Добавить ", IDD_ASNB_PAGE_ADD, 6, 4, 40, 14
+        PUSHBUTTON      "~Убрать", IDD_ASNB_PAGE_REMOVE, 49, 4, 41, 14
+    END
+END
+
+DLGTEMPLATE IDD_ARCINFO_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Информация об архиве", IDD_ARCINFO_DIALOG, 66, 39, 220, 95,
+            WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        RTEXT           "Название приложения:", -1, 0, 75, 52, 18, DT_WORDBREAK
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Имя разработчика:", -1, 0, 57, 52, 18, DT_WORDBREAK
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Адрес в Интернете:", -1, 0, 39, 52, 18, DT_WORDBREAK
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Ревизия приложения:", -1, 0, 21, 52, 18,
+                        DT_WORDBREAK
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_ARCINFO_APPLNAME, 55, 77, 160, 8, ES_MARGIN
+        ENTRYFIELD      "", IDD_ARCINFO_DEVNAME, 55, 59, 160, 8, ES_MARGIN
+        ENTRYFIELD      "", IDD_ARCINFO_INETADDRESS, 55, 41, 160, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", -1, 56, 23, 42, 8, ES_MARGIN
+        DEFPUSHBUTTON   "~ОК", DID_OK, 6, 4, 40, 14
+/*        PUSHBUTTON      "~Справка", -1, 59, 4, 40, 14*/
+    END
+END
+
+DLGTEMPLATE IDD_ASNB_BROWSER_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Браузер сценария", IDD_ASNB_BROWSER_DIALOG, 12, 6, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        MLE             "", IDD_ASNB_BROWSER_MLE, 4, 3, 241, 94,
+                        MLS_READONLY | MLS_HSCROLL | MLS_VSCROLL | WS_GROUP
+    END
+END
+
+DLGTEMPLATE IDD_PAGE_CONFIGURE_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Тип страницы CONFIGURE", IDD_PAGE_CONFIGURE_DIALOG, 12, 10, 249,
+            95, WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        RTEXT           "Индекс:", -1, 48, 80, 43, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_CONFIGURE_INDEX, 95, 80, 32, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_PAGE_CONFIGURE_NEXTBTNTEXT, 95, 62, 75, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_PAGE_CONFIGURE_NEXTBTNINDEX, 95, 49, 32, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_PAGE_CONFIGURE_TEXT, 44, 30, 158, 8,
+                        ES_MARGIN
+        PUSHBUTTON      "~ОК", DID_OK, 6, 4, 40, 14
+        PUSHBUTTON      "О~тменить", DID_CANCEL, 49, 4, 40, 14
+/*        PUSHBUTTON      "~Справка", -1, 102, 4, 40, 14*/
+        RTEXT           "NEXTBUTTON текст:", -1, 8, 62, 84, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "NEXTBUTTON индекс:", -1, 0, 49, 92, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Текст:", -1, 0, 30, 40, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_PAGE_CONTAINER_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Тип страницы CONTAINER", IDD_PAGE_CONTAINER_DIALOG, 12, 6, 249, 99,
+            WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        RTEXT           "Индекс:", -1, 2, 86, 92, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_CONTAINER_INDEX, 97, 86, 32, 8,
+                        ES_MARGIN
+        RTEXT           "NEXTBUTTON индекс:", -1, 0, 60, 94, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_CONTAINER_NEXTBTNINDEX, 97, 60, 32, 8,
+                        ES_MARGIN
+        RTEXT           "NEXTBUTTON текст:", -1, 3, 72, 91, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_CONTAINER_NEXTBTNTEXT, 97, 72, 93, 8,
+                        ES_MARGIN
+        RTEXT           "Текст:", -1, 0, 42, 32, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_CONTAINER_TEXT, 34, 42, 206, 8,
+                        ES_MARGIN
+        PUSHBUTTON      "~ОК", DID_OK, 6, 4, 40, 14
+        PUSHBUTTON      "О~тменить", DID_CANCEL, 49, 4, 40, 14
+/*        PUSHBUTTON      "~Справка", -1, 97, 4, 40, 14*/
+    END
+END
+
+DLGTEMPLATE IDD_PAGE_TEXT_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Тип страницы TEXT", IDD_PAGE_TEXT_DIALOG, 12, 6, 250, 128,
+            WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        RTEXT           "Индекс:", -1, 62, 112, 29, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_TEXT_INDEX, 95, 112, 32, 8, ES_MARGIN
+        MLE             "", IDD_PAGE_TEXT_TEXT, 4, 23, 240, 56, MLS_HSCROLL |
+                        MLS_VSCROLL | WS_GROUP
+        RTEXT           "NEXTBUTTON текст:", -1, 4, 96, 88, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_TEXT_NEXTBTNTEXT, 95, 96, 85, 8,
+                        ES_MARGIN
+        RTEXT           "NEXTBUTTON индекс:", -1, 2, 84, 90, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_TEXT_NEXTBTNINDEX, 95, 84, 32, 8,
+                        ES_MARGIN
+        DEFPUSHBUTTON   "~ОК", DID_OK, 6, 4, 40, 14
+        PUSHBUTTON      "О~тменить", DID_CANCEL, 49, 4, 40, 14
+/*        PUSHBUTTON      "~Справка", -1, 99, 4, 40, 14*/
+        PUSHBUTTON      "~Импорт файла...", IDD_PAGE_TEXT_IMPORT, 175, 3, 71,
+                        14
+    END
+END
+
+DLGTEMPLATE IDD_ADDPCK_DIALOG PRELOAD MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Добавить пакет", IDD_ADDPCK_DIALOG, 5, -30, 319, 167, WS_VISIBLE,
+            FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        DEFPUSHBUTTON   "~ОК", DID_OK, 6, 4, 40, 14, WS_GROUP
+        PUSHBUTTON      "О~тменить", DID_CANCEL, 49, 4, 55, 14
+/*        PUSHBUTTON      "~Справка", -1, 123, 4, 46, 14*/
+        NOTEBOOK        IDD_ADDPCK_NOTEBOOK, 0, 19, 318, 145,
+                        BKS_BACKPAGESBR | BKS_TABTEXTCENTER | WS_GROUP | 0x800
+    END
+END
+
+DLGTEMPLATE IDD_NB_GENERAL_DESCRIPTION LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Общее описание пакета", IDD_NB_GENERAL_DESCRIPTION, 12, 6,
+            250, 99, NOT FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT
+            WS_SAVEBITS
+    BEGIN
+        MLE             "", IDD_NB_GENERAL_DESCR_MLE, 2, 20, 245, 77,
+                        MLS_WORDWRAP | MLS_VSCROLL | WS_GROUP
+        PUSHBUTTON      "~Импорт файла", IDD_NB_GENERAL_DESCR_IMPORT, 6, 4,
+                        55, 14
+    END
+END
+
+DLGTEMPLATE IDD_MAIN_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WarpIN Архиватор", IDD_MAIN_DIALOG, 107, 34, 266, 169,
+            NOT FS_DLGBORDER | FS_SIZEBORDER | WS_VISIBLE, FCF_SYSMENU |
+            FCF_TITLEBAR | FCF_MINBUTTON
+    BEGIN
+        CONTAINER       IDD_MAIN_CONTAINER, 6, 4, 252, 151, CCS_SINGLESEL |
+                        WS_GROUP
+                        PRESPARAMS PP_BACKGROUNDCOLOR, 0x00C8C8C8L
+    END
+END
+
+DLGTEMPLATE IDD_NB_CLASS_REGISTERCLASS_DIALOG LOADONCALL MOVEABLE
+DISCARDABLE
+BEGIN
+    DIALOG  "Обработка класса WPS", IDD_NB_CLASS_REGISTERCLASS_DIALOG, 12, 6,
+            249, 99, NOT FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT
+            WS_SAVEBITS
+    BEGIN
+        RTEXT           "Название класса:", -1, 2, 77, 58, 10
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_CLASS_REGISTERCLASS_CLASSNAME, 64, 79,
+                        104, 8, ES_MARGIN
+        PUSHBUTTON      "~Добавить", IDD_NB_CLASS_REGISTERCLASS_REGISTERADD, 6, 4,
+                        40, 14
+        LISTBOX         IDD_NB_CLASS_REGISTERCLASS_REGISTERLIST, 173, 3, 71,
+                        89, LS_NOADJUSTPOS | LS_HORZSCROLL
+        PUSHBUTTON      "~Убрать", IDD_NB_CLASS_REGISTERCLASS_REGISTERREMOVE,
+                        49, 4, 40, 14, WS_DISABLED
+        ENTRYFIELD      "", IDD_NB_CLASS_REGISTERCLASS_DLLPATH, 64, 67, 104,
+                        8, ES_MARGIN
+        RTEXT           "Путь DLL:", -1, 4, 67, 56, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_NB_CLASS_REPLACECLASS_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Замена класса WPS", IDD_NB_CLASS_REPLACECLASS_DIALOG, 12, 6, 249, 99,
+            NOT FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        RTEXT           "Старое название класса:", -1, 7, 76, 67, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_CLASS_REPLACECLASS_OLDCLASSNAME, 76, 76,
+                        94, 8, ES_MARGIN
+        LISTBOX         IDD_NB_CLASS_REPLACECLASS_REPLACELIST, 174, 4, 72,
+                        91, LS_NOADJUSTPOS | LS_HORZSCROLL
+        PUSHBUTTON      "~Добавить", IDD_NB_CLASS_REPLACECLASS_REPLACEADD, 6, 4,
+                        40, 14
+        PUSHBUTTON      "~Убрать", IDD_NB_CLASS_REPLACECLASS_REPLACEREMOVE,
+                        49, 4, 40, 14, WS_DISABLED
+        ENTRYFIELD      "", IDD_NB_CLASS_REPLACECLASS_NEWCLASSNAME, 76, 64,
+                        94, 8, ES_MARGIN
+        RTEXT           "Новое название класса:", -1, 4, 64, 70, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_NB_ADDITIONAL_EXEC_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Дополнительные атрибуты", IDD_NB_ADDITIONAL_EXEC_DIALOG, 12, 6,
+            249, 99, NOT FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT
+            WS_SAVEBITS
+    BEGIN
+        RTEXT           "Исполняемый:", -1, 10, 78, 38, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_ADDITIONAL_EXEC_EXECUTE, 52, 78, 112, 8,
+                        ES_MARGIN
+        PUSHBUTTON      "~Добавить", IDD_NB_ADDITIONAL_EXEC_EXECUTEADD, 6, 4, 40,
+                        14
+        PUSHBUTTON      "~Убрать", IDD_NB_ADDITIONAL_EXEC_EXECUTEREMOVE, 49,
+                        4, 40, 14, WS_DISABLED
+        LISTBOX         IDD_NB_ADDITIONAL_EXEC_EXECUTELIST, 169, 3, 77, 93,
+                        LS_NOADJUSTPOS | LS_HORZSCROLL
+        GROUPBOX        "Контекст *", -1, 12, 22, 153, 49
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "~Config sys",
+                        IDD_NB_ADDITIONAL_EXEC_CONTEXT_CONFIGSYS, 15, 51,
+                        137, 10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "~Регистрировать класс",
+                        IDD_NB_ADDITIONAL_EXEC_CONTEXT_REGISTERCLASS, 15, 39,
+                        145, 10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "С~оздать объект",
+                        IDD_NB_ADDITIONAL_EXEC_CONTEXT_CREATEOBJECT, 15, 27,
+                        145, 10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        LTEXT           "* Опционально", -1, 97, 7, 66, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_NB_ADDITIONAL_WRITEPROFILE_DIALOG LOADONCALL MOVEABLE
+DISCARDABLE
+BEGIN
+    DIALOG  "Дополнительный профиль записи",
+            IDD_NB_ADDITIONAL_WRITEPROFILE_DIALOG, 12, 6, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        RTEXT           "Профиль:", -1, 12, 79, 38, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_ADDITIONAL_WRITEPROFILE_PROFILESTRING, 55,
+                        79, 109, 8, ES_MARGIN
+        LISTBOX         IDD_NB_ADDITIONAL_WRITEPROFILE_PROFILELIST, 169, 2,
+                        77, 94, LS_NOADJUSTPOS | LS_HORZSCROLL
+        PUSHBUTTON      "~Добавить", IDD_NB_ADDITIONAL_WRITEPROFILE_PROFILEADD, 6,
+                        4, 40, 14
+        PUSHBUTTON      "~Убрать",
+                        IDD_NB_ADDITIONAL_WRITEPROFILE_PROFILEREMOVE, 49, 4,
+                        40, 14
+        RTEXT           "Приложение:", -1, 3, 66, 48, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_ADDITIONAL_WRITEPROFILE_PROFILEAPP, 55,
+                        66, 109, 8, ES_MARGIN
+        RTEXT           "Ключ:", -1, 10, 53, 41, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_ADDITIONAL_WRITEPROFILE_PROFILEKEY, 55,
+                        53, 109, 8, ES_MARGIN
+        RTEXT           "Строка:", -1, 8, 40, 43, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_ADDITIONAL_WRITEPROFILE_STRING, 55, 40,
+                        109, 8, ES_MARGIN
+    END
+END
+
+DLGTEMPLATE IDD_NB_ADDITIONAL_CLEARPROFILE_DIALOG LOADONCALL MOVEABLE
+DISCARDABLE
+BEGIN
+    DIALOG  "Дополнительный профиль очистки",
+            IDD_NB_ADDITIONAL_CLEARPROFILE_DIALOG, 12, 6, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        RTEXT           "Профиль:", -1, 23, 80, 38, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_ADDITIONAL_CLEARPROFILE_PROFILESTRING, 64,
+                        80, 102, 8, ES_MARGIN
+        LISTBOX         IDD_NB_ADDITIONAL_CLEARPROFILE_PROFILELIST, 170, 3,
+                        77, 94, LS_NOADJUSTPOS | LS_HORZSCROLL
+        PUSHBUTTON      "~Добавить", IDD_NB_ADDITIONAL_CLEARPROFILE_PROFILEADD, 6,
+                        4, 40, 14
+        PUSHBUTTON      "~Убрать",
+                        IDD_NB_ADDITIONAL_CLEARPROFILE_PROFILEREMOVE, 49, 4,
+                        40, 14
+        RTEXT           "Приложение *:", -1, 0, 67, 61, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_ADDITIONAL_CLEARPROFILE_PROFILEAPP, 64,
+                        67, 102, 8, ES_MARGIN
+        RTEXT           "Ключ *:", -1, 20, 54, 41, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_ADDITIONAL_CLEARPROFILE_PROFILEKEY, 64,
+                        54, 102, 8, ES_MARGIN
+        LTEXT           "* Опционально", -1, 97, 7, 66, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_NB_OBJECT_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Объект", IDD_NB_OBJECT_DIALOG, 12, 6, 249, 99, NOT FS_DLGBORDER |
+            FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        RTEXT           "Название класса:", -1, 1, 85, 53, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Заголовок:", -1, 10, 72, 44, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Размещение:", -1, 11, 59, 43, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Строка настройки*:", -1, 1, 46, 60, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_OBJECT_TITLE, 58, 72, 119, 8, ES_MARGIN
+        AUTOCHECKBOX    "~Заменить*", IDD_NB_OBJECT_REPLACE, 57, 32, 87, 10
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        LISTBOX         IDD_NB_OBJECT_LIST, 183, 4, 62, 91, LS_NOADJUSTPOS |
+                        LS_HORZSCROLL
+        PUSHBUTTON      "~Добавить", IDD_NB_OBJECT_ADD, 6, 4, 40, 14
+        PUSHBUTTON      "~Убрать", IDD_NB_OBJECT_REMOVE, 49, 4, 40, 14,
+                        WS_DISABLED
+        CONTROL         "", IDD_NB_OBJECT_LOCATION, 56, 10, 123, 59,
+                        WC_COMBOBOX, CBS_DROPDOWN | WS_GROUP | WS_TABSTOP |
+                        WS_VISIBLE
+        CONTROL         "", IDD_NB_OBJECT_CLASSNAME, 56, 38, 124, 56,
+                        WC_COMBOBOX, CBS_DROPDOWN | WS_GROUP | WS_TABSTOP |
+                        WS_VISIBLE
+        LTEXT           "* Опционально", -1, 99, 7, 66, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        CONTROL         "", IDD_NB_OBJECT_CONFIG, 62, 6, 117, 49,
+                        WC_COMBOBOX, CBS_DROPDOWN | WS_GROUP | WS_TABSTOP |
+                        WS_VISIBLE
+        PUSHBUTTON      "", IDD_NB_OBJECT_UP, 161, 27, 18, 14
+        PUSHBUTTON      "", IDD_NB_OBJECT_DOWN, 161, 13, 18, 14
+    END
+END
+
+DLGTEMPLATE IDD_QUERYFILEPATH_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Задать маску файла", IDD_QUERYFILEPATH_DIALOG, 88, 31, 228, 92,
+            WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        LTEXT           "Введите путь, по которому находятся добавляемые фай"
+                        "лы, и маску файла в поле ввода ниже.               "
+                        " Пример: C:\\AddressManager\\*.exe", -1, 3, 51,
+                        216, 37, DT_WORDBREAK
+        ENTRYFIELD      "", IDD_QUERYFILEPATH_PATH, 7, 38, 212, 8, ES_MARGIN
+        DEFPUSHBUTTON   "~ОК", DID_OK, 6, 4, 40, 14
+        PUSHBUTTON      "О~тменить", DID_CANCEL, 49, 4, 40, 14
+/*        PUSHBUTTON      "~Справка", -1, 102, 4, 40, 14*/
+        AUTOCHECKBOX    "~Включая вложенные папки", IDD_QUERYFILEPATH_RECURSIVE,
+                        5, 23, 118, 10
+    END
+END
+
+DLGTEMPLATE IDD_CONFIRMPATH_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Подтвердить путь", IDD_CONFIRMPATH_DIALOG, 88, 31, 228, 92,
+            WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        LTEXT           "Если это путь, по которому Вы хотите установить фай"
+                        "лы, нажмите OK, в противном случае укажите другой п"
+                        "уть или очистите поле, если Вы хотите, чтобы файлы "
+                        "были установлены в каталог по умолчанию или в катал"
+						"ог, определённый пользователем.", -1, 3, 47, 216,
+						41, DT_WORDBREAK
+        ENTRYFIELD      "", IDD_CONFIRMPATH_PATH, 7, 27, 212, 8, ES_MARGIN
+        DEFPUSHBUTTON   "~ОК", DID_OK, 6, 4, 40, 14
+        PUSHBUTTON      "О~тменить", DID_CANCEL, 49, 4, 40, 14
+/*        PUSHBUTTON      "~Справка", -1, 102, 4, 40, 14*/
+    END
+END
+
+DLGTEMPLATE IDD_COLLECTFILES_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Комплектация файлов", IDD_COLLECTFILES_DIALOG, 12, 12, 200, 131,
+            WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        CONTAINER       IDD_COLLECTFILES_CNTR, 8, 23, 183, 77,
+                        CCS_MULTIPLESEL | WS_GROUP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Скомплектованные файлы:", -1, 2, 118, 91, 8
+        RTEXT           "Скомплектованные каталоги:", -1, 2, 110, 91, 8,
+                        WS_DISABLED
+        RTEXT           "Общий размер:", -1, 2, 102, 91, 8
+        LTEXT           "файлов", IDD_COLLECTFILES_FILECOUNT, 98, 118, 92, 8
+        LTEXT           "каталогов", IDD_COLLECTFILES_DIRCOUNT, 98, 110,
+                        92, 8, WS_DISABLED
+        LTEXT           "всего", IDD_COLLECTFILES_TOTALSIZE, 98, 102, 92, 8
+        DEFPUSHBUTTON   "~Добавить файлы", DID_OK, 6, 4, 54, 14
+        PUSHBUTTON      "О~тменить", DID_CANCEL, 64, 4, 40, 14
+/*        PUSHBUTTON      "~Справка", -1, 155, 4, 40, 14*/
+    END
+END
+
+DLGTEMPLATE IDD_ABOUT_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Информация о продукте", IDD_ABOUT_DIALOG, 27, 31, 245, 90,
+            WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        CTEXT           "WarpIN Archive Creator PM", -1, 40, 72, 183, 16,
+                        DT_VCENTER
+                        PRESPARAMS PP_FONTNAMESIZE, "12.Helv"
+        LTEXT           "Бэкенд (WIArchive) (C) 1998-2000 Jens BДckman, Ulri"
+                        "ch Moeller.", -1, 2, 47, 242, 9, DT_WORDBREAK
+                        PRESPARAMS PP_FONTNAMESIZE, "8.Helv"
+        PUSHBUTTON      "~ОК", DID_OK, 6, 4, 40, 14
+        LTEXT           "Читайте README.TXT для получения более подробной ин"
+                        "формации о WicPM и WarpIN.", -1, 3, 19, 242, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "8.Helv"
+        LTEXT           "", IDD_ABOUT_VERSION, 103, 64, 122, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "8.Helv"
+        LTEXT           "Использование библиотеки сжатия libbzip (C) Copyrig"
+                        "ht 1996-2000 Julian R Seward.", -1, 2, 39, 241, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "8.Helv"
+        LTEXT           "WicPM фронтенд и бэкенд (C) 1999-2000 Teemu Ahola.",
+                        -1, 2, 30, 242, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "8.Helv"
+        ICON            IDM_MAIN, -1, 13, 66, 21, 16, WS_GROUP
+        RTEXT           "Версия:", -1, 59, 64, 41, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "8.Helv"
+        RTEXT           "Сборка:", -1, 61, 57, 39, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "8.Helv"
+        LTEXT           "", IDD_ABOUT_COMPILEDDATETIME, 103, 57, 135, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "8.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_ADDSCRIPT_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Добавить сценарий", IDD_ADDSCRIPT_DIALOG, 26, -10, 291, 172,
+            WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        NOTEBOOK        IDD_ADDSCRIPT_NOTEBOOK, 0, 21, 291, 148,
+                        BKS_BACKPAGESBR | BKS_TABTEXTCENTER | WS_GROUP | 0x800
+        PUSHBUTTON      "~ОК", DID_OK, 6, 4, 40, 14
+        PUSHBUTTON      "О~тменить", DID_CANCEL, 49, 4, 44, 14
+/*        PUSHBUTTON      "~Справка", -1, 103, 4, 40, 14*/
+    END
+END
+
+DLGTEMPLATE IDD_ASNB_BODY_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Тег BODY", IDD_ASNB_BODY_DIALOG, 12, 6, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        CTEXT           "Тег BODY автоматически включается в сценарий, поско"
+                        "льку он необходим для всех сценариев WarpIN. Тег BO"
+                        "DY связывает страницы, которые будет отображать War"
+                        "pIN. Тег BODY не имеет атрибутов.", 1661,
+                        34, 15, 179, 67, DT_WORDBREAK
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_ASNB_GROUP_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Тег GROUP", IDD_ASNB_GROUP_DIALOG, 12, 6, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        CONTAINER       IDD_ASNB_GROUP_CONTAINER, 5, 2, 194, 95,
+                        CCS_SINGLESEL | WS_GROUP
+        PUSHBUTTON      "~Вверх", IDD_ASNB_GROUP_MOVEUP, 204, 81, 42, 14
+        PUSHBUTTON      "В~низ", IDD_ASNB_GROUP_MOVEDOWN, 204, 63, 42, 14
+        PUSHBUTTON      "~Добавить", IDD_ASNB_GROUP_ADDGROUP, 204, 45, 42, 14
+        PUSHBUTTON      "~Убрать", IDD_ASNB_GROUP_REMOVEGROUP, 204, 27, 42,
+                        14
+    END
+END
+
+DLGTEMPLATE IDD_ASNB_HEAD_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Тег HEAD", IDD_ASNB_HEAD_DIALOG, 12, 6, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        CTEXT           "Тег HEAD автоматически добавляется в сценарий, пото"
+                        "му что он необходим для всех сценариев WarpIN. Все "
+                        "пакеты находятся между тегами <HEAD> и </HEAD>. Тег"
+                        " HEAD не имеет атрибутов.", -1, 31, 16, 186, 67,
+                        DT_WORDBREAK
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_ASNB_WARPIN_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Тег WARPIN", IDD_ASNB_WARPIN_DIALOG, 12, 6, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        ENTRYFIELD      "", IDD_ASNB_WARPIN_MAJOR, 118, 83, 18, 8, ES_MARGIN
+        RTEXT           "Мажорная:", -1, 84, 83, 32, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Минорная:", -1, 139, 83, 32, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_ASNB_WARPIN_MINOR, 173, 83, 18, 8, ES_MARGIN
+        AUTORADIOBUTTON "OS/2 версия ~2.X или старше", IDD_ASNB_WARPIN_OS22X,
+                        17, 41, 218, 10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "OS/2 версия ~3.X или старше", IDD_ASNB_WARPIN_OS23X,
+                        17, 31, 218, 10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "OS/2 версия ~4.X или старше", IDD_ASNB_WARPIN_OS24X,
+                        17, 21, 218, 10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        GROUPBOX        "Операционная система *", -1, 13, 17, 223, 43
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Кодовая страница *:", -1, 50, 69, 65, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_ASNB_WARPIN_CODEPAGE, 118, 69, 32, 8,
+                        ES_MARGIN
+        LTEXT           "Опционально *", -1, 11, 4, 74, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Версия WarpIN *", -1, 7, 83, 80, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_CREATING_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Создание архива", IDD_CREATING_DIALOG, 12, 6, 243, 150,
+            WS_VISIBLE, FCF_TITLEBAR
+    BEGIN
+        RTEXT           "Обрабатываемый файл:", -1, 1, 111, 79, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        LTEXT           "Процент выполнения:", -1, 5, 94, 95, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        LTEXT           "файл", IDD_CREATING_FILE, 90, 97, 146, 22,
+                        DT_WORDBREAK
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Оставшиеся в пакете файлы:", -1, 0, 70, 98, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        LTEXT           "оставшиеся файлы", IDD_CREATING_FILESLEFT, 105, 70, 121,
+                        8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Состояние:", -1, 6, 138, 74, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        LTEXT           "состояние", IDD_CREATING_STATUS, 90, 138, 150, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        PUSHBUTTON      "О~тменить", DID_CANCEL, 6, 4, 41, 14
+        MLE             "", IDD_CREATING_REPORT, 3, 21, 237, 38,
+                        MLS_READONLY | MLS_VSCROLL | WS_GROUP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        LTEXT           "Отчёт:", -1, 3, 60, 62, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        PUSHBUTTON      "~Сохранить отчёт", IDD_CREATING_SAVEREPORT, 50, 4, 62,
+                        14
+        RTEXT           "Пакет:", -1, 1, 128, 79, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        LTEXT           "пакет", IDD_CREATING_PACKAGE, 90, 121, 150, 15,
+                        DT_WORDBREAK
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        CONTROL         "", IDD_CREATING_COMPLETED, 3, 81, 234, 12,
+                        WC_STATIC, SS_FGNDFRAME | WS_GROUP | WS_VISIBLE
+    END
+END
+
+DLGTEMPLATE IDD_SCRIPTGENERATING_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Генерирование сценария WarpIN", IDD_SCRIPTGENERATING_DIALOG, 5, 34,
+            254, 135, WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        RTEXT           "Состояние:", -1, 8, 119, 48, 8
+        CONTROL         "", IDD_SCRIPTGENERATING_STATUS, 57, 117, 164, 12,
+                        WC_STATIC, SS_FGNDFRAME | WS_GROUP | WS_VISIBLE
+        RTEXT           "Обработка:", -1, 1, 104, 55, 8
+        LTEXT           "обработка", IDD_SCRIPTGENERATING_PROCESSING, 58,
+                        104, 165, 8
+        CONTAINER       IDD_SCRIPTGENERATING_SUMMARY, 1, 27, 122, 69,
+                        CCS_SINGLESEL | CCS_READONLY | WS_GROUP
+        MLE             "", IDD_SCRIPTGENERATING_INFORMATION, 130, 27, 122,
+                        69, MLS_READONLY | MLS_HSCROLL | MLS_VSCROLL |
+                        WS_GROUP
+        DEFPUSHBUTTON   "~Закрыть", DID_OK, 6, 4, 40, 14
+/*        PUSHBUTTON      "~Справка", DID_HELP, 49, 4, 40, 14*/
+        PUSHBUTTON      "Сохранить как...", IDD_SCRIPTGENERATING_SAVEAS, 97, 4, 51,
+                        14
+    END
+END
+
+DLGTEMPLATE IDD_PAGE_README_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Страница README", IDD_PAGE_README_DIALOG, 12, 6, 249, 143,
+            WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        RTEXT           "Индекс:", -1, 2, 132, 86, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_README_INDEX, 91, 132, 32, 8, ES_MARGIN
+        RTEXT           "NEXTBUTTON текст:", -1, 0, 108, 88, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_README_NEXTBTNTEXT, 91, 108, 74, 8,
+                        ES_MARGIN
+        RTEXT           "Введение:", -1, 4, 120, 84, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_README_TEXT, 91, 120, 74, 8, ES_MARGIN
+        RTEXT           "NEXTBUTTON индекс:", -1, 0, 96, 88, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_README_NEXTBTNINDEX, 91, 96, 32, 8,
+                        ES_MARGIN
+        MLE             "", IDD_PAGE_README_READMETEXT, 3, 23, 241, 65,
+                        MLS_WORDWRAP | MLS_HSCROLL | MLS_VSCROLL | WS_GROUP
+        DEFPUSHBUTTON   "~ОК", DID_OK, 6, 4, 40, 14
+        PUSHBUTTON      "О~тменить", DID_CANCEL, 49, 4, 40, 14
+/*        PUSHBUTTON      "~Справка", -1, 97, 4, 40, 14*/
+        PUSHBUTTON      "~Импорт файла...", IDD_PAGE_README_IMPORT, 173, 4,
+                        72, 14
+        GROUPBOX        "Формат", -1, 179, 94, 60, 45
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "~Простой", IDD_PAGE_README_FORMAT_PLAIN, 185, 120, 39,
+                        10, BS_AUTOSIZE | WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "П~отоковый", IDD_PAGE_README_FORMAT_FLOW, 185, 110, 39,
+                        10, BS_AUTOSIZE | WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "~Html", IDD_PAGE_README_FORMAT_HTML, 185, 100, 39,
+                        10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_NB_GENERAL_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Общие", IDD_NB_GENERAL_DIALOG, 69, 30, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        RTEXT           "ID пакета:", -1, 2, 73, 77, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Автор:", -1, 2, 60, 77, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Название приложения:", -1, 2, 47, 77, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Номер версии:", -1, 2, 34, 77, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Путь установки:", -1, 2, 21, 77, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Заголовок:", -1, 2, 8, 77, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_GENERAL_PCKNAME, 82, 73, 161, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_NB_GENERAL_AUTHORNAME, 82, 60, 161, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_NB_GENERAL_APPNAME, 82, 47, 161, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_NB_GENERAL_VERSIONMAJOR, 108, 34, 15, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_NB_GENERAL_VERSIONMINOR, 156, 34, 15, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_NB_GENERAL_TITLE, 82, 8, 161, 8, ES_MARGIN
+        RTEXT           "Мажорная:", -1, 80, 34, 25, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Минорная:", -1, 126, 34, 27, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Индекс:", -1, 6, 86, 73, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_GENERAL_INDEX, 82, 86, 32, 8, ES_MARGIN |
+                        ES_READONLY
+        RTEXT           "Ревизия:", -1, 175, 34, 40, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_GENERAL_VERSIONREVISION, 218, 34, 15, 8,
+                        ES_MARGIN
+        CONTROL         "", IDD_NB_GENERAL_TARGETPATH, 80, 2, 165, 29,
+                        WC_COMBOBOX, CBS_DROPDOWN | WS_GROUP | WS_TABSTOP |
+                        WS_VISIBLE
+    END
+END
+
+DLGTEMPLATE IDD_NB_REQUIRES_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Необходимые", IDD_NB_REQUIRES_DIALOG, 12, 6, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        RTEXT           "Вендор:", -1, 2, 87, 58, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Приложение:", -1, 2, 73, 58, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "ID пакета:", -1, 2, 59, 58, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Версия:", -1, 3, 45, 57, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_REQUIRES_VENDOR, 64, 87, 113, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_NB_REQUIRES_APPLICATION, 64, 73, 113, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_NB_REQUIRES_PACKAGE, 64, 59, 113, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_NB_REQUIRES_VERSIONMAJOR, 92, 45, 12, 8,
+                        ES_MARGIN
+        LISTBOX         IDD_NB_REQUIRES_LIST, 184, 3, 61, 94, LS_NOADJUSTPOS |
+                        LS_HORZSCROLL
+        PUSHBUTTON      "~Добавить", IDD_NB_REQUIRES_ADD, 6, 4, 40, 14
+        PUSHBUTTON      "~Убрать", IDD_NB_REQUIRES_REMOVE, 49, 4, 40, 14,
+                        WS_DISABLED
+        RTEXT           "Мажорная:", -1, 63, 45, 26, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Минорная:", -1, 108, 45, 26, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_REQUIRES_VERSIONMINOR, 138, 45, 12, 8,
+                        ES_MARGIN
+        RTEXT           "Ревизия *:", -1, 26, 32, 63, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_REQUIRES_VERSIONREVISION, 92, 32, 12, 8,
+                        ES_MARGIN
+        AUTOCHECKBOX    "~Использовать быстрый доступ", IDD_NB_REQUIRES_SHORTCUT, 21, 19,
+                        69, 10, BS_AUTOSIZE
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        LTEXT           "* Опционально", -1, 104, 7, 58, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Индекс:", -1, 103, 19, 32, 8, WS_DISABLED
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_REQUIRES_SHORTCUT_INDEX, 138, 19, 18, 8,
+                        ES_MARGIN | WS_DISABLED
+    END
+END

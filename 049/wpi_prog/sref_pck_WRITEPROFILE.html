@@ -1,0 +1,57 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>&lt;WRITEPROFILE /&gt;</title>
+	</head>
+
+	<body>
+		Ein <tt>WRITEPROFILE</tt>-Element spezifiziert Profil-(INI)-Daten, die einem Profil hinzugefÅgt werden sollen, wenn ein Paket installiert wird.
+		<p>Dies kann nur in einem <a href="sref_main_PCK.html"><code>PCK</code></a>-Block angegeben werden und legt fest, da· die angegebenen Daten dem Profil hinzugefÅgt werden sollen, wenn das Paket, in dem das Element <tt>WRITEPROFILE</tt> erscheint, fÅr die Installation ausgewÑhlt wird.</p>
+		<p>Dieses Element ist optional, kann aber mehr als einmal pro <tt>PCK</tt>-Block erscheinen. Wenn mehrere <tt>WRITEPROFILE</tt>-Elemente erscheinen, werden sie in der Reihenfolge ihrer Angabe verarbeitet.</p>
+		<p>Bei der Deinstallation des Profils werden die Daten automatisch wieder entfernt. Dadurch mÅssen Sie fÅr die mit <tt>WRITEPROFILE</tt> hinzugefÅgten Daten kein eigenes <a href="sref_pck_CLEARPROFILE.html"><code>CLEARPROFILE</code></a> Element angeben. Mit anderen Worten, <tt>WRITEPROFILE</tt> beinhaltet <tt>CLEARPROFILE</tt>.</p>
+		<p><b>Syntax:</b></p>
+		<pre>&lt;WRITEPROFILE
+    PROFILE=&quot;<i>Profil</i>&quot;
+    APPLICATION=&quot;<i>app</i>&quot;
+    KEY=&quot;<i>key</i>&quot;
+    DATA=&quot;<i>Zeichenkette</i>&quot;
+/&gt;
+</pre>
+		Dies ist ein leeres Element und mu· daher mit einem &quot;/&quot;-Zeichen abgeschlossen werden.
+		<p><b>Attribute:</b></p>
+		<dl>
+			<dt><code>PROFILE=&quot;<i>Profil</i>&quot;</code>
+			<dd>Erforderlich. Die Profil-(INI)-Datei, an der gearbeitet werden soll. Dies kann &quot;<tt>USER</tt>&quot; oder &quot;<tt>SYSTEM</tt>&quot; fÅr die Benutzer- oder Systemprofile (normalerweise <tt>OS2.INI</tt> und <tt>OS2SYS.INI</tt>) oder eine explizite vollstÑndige Pfadangabe einer INI-Datei sein.
+			<p>Dies unterstÅtzt die <a href="sref_0_macros.html">Makroauflîsung</a>.<br>
+			</p>
+			<dt><code>APPLICATION=&quot;<i>app</i>&quot;</code>
+			<dd>Erforderlich. Die Anwendung zum HinzufÅgen von Daten zu einem <i><tt>Profil</tt></i>.<br>
+				<br>
+			<dd>
+			<dt><code>KEY=&quot;<i>key</i>&quot;</code>
+			<dd>Erforderlich. Der UnterschlÅssel von <tt><i>app</i></tt>, um Daten im <tt><i>Profil</i></tt> hinzuzufÅgen.<br>
+				<br>
+			<dd>
+			<dt><code>DATA=&quot;<i>Zeichenkette</i>&quot;</code>
+			<dd>Erforderlich. Die Zeichenkettendaten, die in den angegebenen SchlÅssel geschrieben werden sollen. Wenn der SchlÅssel existiert, wird sein Inhalt Åberschrieben. Andernfalls wird der SchlÅssel dem Profil hinzugefÅgt.
+			<p>WarpIN unterstÅtzt nur das Schreiben von Zeichenkettendaten in Profile. Wenn Sie BinÑrdaten benîtigen, muss Ihre Anwendung dies selbst tun oder ein Programm mit dem Attribut <tt>EXECUTE</tt> angeben, das dies bei der Installation tut.</p>
+			<p>WarpIN fÅgt der Zeichenkette immer ein abschlie·endes Nullbyte hinzu.</p>
+			<p>Dies unterstÅtzt die <a href="sref_0_macros.html">Makroauflîsung</a>.<br>
+				<br>
+			</p>
+		</dl>
+		<p><b>Ein Beispiel:</b> Dadurch wird der Pfad, in den das Paket 1 geschrieben wurde, in einem Eintrag im Benutzerprofil (normalerweise <tt>OS2.INI</tt>) gespeichert.</p>
+		<pre>&lt;WRITEPROFILE
+    PROFILE=&quot;USER&quot;
+    APPLICATION=&quot;SuperWord&quot;
+    KEY=&quot;InstallPath&quot;
+    DATA=&quot;$(1)&quot;
+/&gt;
+
+</pre>
+	</body>
+
+</html>

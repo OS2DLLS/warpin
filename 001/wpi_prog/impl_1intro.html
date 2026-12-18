@@ -1,0 +1,31 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Introduction
+    </TITLE>
+</HEAD>
+<BODY>
+WarpIN basically consists of two parts:
+<OL><LI>The <B>"back end" (BE),</B> which is portable
+(i.e. not OS/2-specific) and consists of a single C++ class
+called <CODE>WIArchive</CODE>,
+making it annoyingly easy to use. For details, please refer
+to the <A HREF="impl_9rebuild.html">WarpIN source code</A>.
+
+<P><LI>The <B>"front end" (FE)</B> has everything that's operating-system specific.
+This includes all PM dialogs you see on the screen, the global database,
+system configuration (CONFIG.SYS, WPS objects and classes), script handling,
+and such.
+This is developed by me, Ulrich M”ller. There are actually
+two "front-ends" right now, which both interface with the back end:
+
+<P><OL><LI>WIC.EXE, the <A HREF="040wicexe.html">"WarpIN Archive Creator"</A>.
+This uses the back end to create archives.
+
+<P><LI>WARPIN.EXE then is the real installer. This uses the back end to
+unpack archives, read the install script and react accordingly.
+</OL>
+</OL>
+</BODY>
+</HTML>
+

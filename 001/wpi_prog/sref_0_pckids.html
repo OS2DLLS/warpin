@@ -1,0 +1,76 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Package IDs
+    </TITLE>
+</HEAD>
+<BODY>
+WarpIN uses package IDs to identify packages in the global database.
+This is different from the package indices in an archive, which are not
+stored anywhere, but only used while an archive is open.
+Package IDs are used all the time internally in WarpIN, for example
+to check for dependencies on install and de-install.
+
+<P>Most notably, a package ID must be specified with the <CODE>PACKAGEID</CODE>
+attribute to the <A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> element.
+
+<P>A package ID always has this format:
+
+<PRE>
+"<I>vendor</I>\<I>application</I>\<I>package</I>\<I>major</I>\<I>minor</I>[\<I>revision</I>]"
+
+</PRE>In other words, the ID string must consist of exactly five or six substrings,
+separated by backslash ("\") characters.
+The substrings are:
+
+<OL><LI><CODE><I>vendor</I></CODE>: your company or personal name. This is
+displayed to the user.
+
+<P><LI><CODE><I>application</I></CODE>: the name of the application to which
+this package belongs. Since only packages, not archives, are stored in the
+global database, this groups applications together. In other words, packages
+can specify the same application even though they were installed from different
+physical archives.
+
+<P>The application is displayed to the user only in database mode.
+
+<P>As a rule of thumb, if you have several packages in the same archive, they
+should carry the same application title. Please do not use several application
+titles if you split your software into several packages... use several package
+names with the same application instead, or the user will get a more complicated
+display in the database.
+
+<P><LI><CODE><I>package</I></CODE>: package name. This
+is only stored in the global database to identify the package within the
+aplication and displayed to the user only in database mode.
+In install mode, the user sees what is specified with the <CODE>TITLE</CODE>
+attribute to the <A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> element instead.
+
+<P><LI><CODE><I>major</I></CODE>: the major version number of the package.
+<P><LI><CODE><I>minor</I></CODE>: the minor version number of the package.
+<P><LI><CODE><I>revision</I></CODE>: the revision version number of the package. This is
+optional (if you prefer to use Linux-like version numbering); if the revision is not
+specified, this is assumed to be 0.
+
+</OL><B>Example</B> (for a "Super Word Processor" application which has two subpackages):
+<PRE>
+PACKAGEID="SuperSoft\Super Word Processor\Executables\1\0"
+PACKAGEID="SuperSoft\Super Word Processor\SpellingDict\1\0"
+
+</PRE><B>Notes:</B>
+
+<OL><LI>WarpIN package ID's are case-sensitive. <CODE>SUPERSOFT</CODE> is not the
+same as <CODE>SuperSoft</CODE>.
+
+<P><LI>If you use ASCII characters above 127 (such as German umlauts), you should set the
+<CODE>CODEPAGE</CODE> attribute
+to the <A HREF="sref_1_WARPIN.html"><CODE>WARPIN</CODE></A> element also to make
+sure these strings work on all computers with all codepages.
+Otherwise WarpIN's string comparisons might fail later.
+
+<P><LI>You may use spaces in the substrings.
+
+</OL>
+</BODY>
+</HTML>
+

@@ -1,0 +1,12 @@
+NAME OS2STUB WINDOWAPI
+
+Description '@#OS/2 Netlabs:1.0.26#@ WarpIN self-extracting archive EXE stub'
+
+STACKSIZE   196608
+
+CODE  MOVEABLE
+DATA  MOVEABLE MULTIPLE
+
+PROTMODE
+
+

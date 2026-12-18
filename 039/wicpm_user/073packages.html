@@ -1,0 +1,30 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Setting up other general data
+    </TITLE>
+</HEAD>
+<BODY>
+Now you can add more general information such as description and you can define some keywords. 
+<P>
+Here is some examples:
+<P>
+Write short description:
+<P>
+<IMG SRC="addpcknotebookgeneral2.gif">
+<P>
+If you specify <B>BASE</B> keyword, the package's path is considered a path on which the paths of other packages depend. That is, if the user changes the path of this package on WarpIN's container page, WarpIN goes through the paths of the other packages and automatically updates them too if it finds the old base path in the paths of other packages.
+<P>
+If you specify <B>FIXED</B> keyword, the path of this package specified by the TARGET attribute cannot be changed by the user. Otherwise the user may change this on WarpIN's container page. This is useful for files which must be written to the OS/2 system directories. 
+<P>
+If you specify <B>SELECTED</B> keyword, the package is selected for installation per default. Otherwise, it will not be selected.
+<P>
+If you specify <B>NODESELECT</B> keyword, the package cannot be deselected. It will always be selected for installation. Useful for "base" packages on which other packages
+     depend. 
+<P>
+<IMG SRC="addpcknotebookgeneral3.gif">
+<P>
+More on next page.
+<BR>
+</BODY>
+</HTML>

@@ -1,0 +1,59 @@
+<HTML>
+<HEAD>
+    <TITLE>
+        Preferencias: P†gina de c¢digos
+    </TITLE>
+</HEAD>
+<BODY>
+Con esta lista desplegable puede seleccionar una
+<A HREF="_gls_codepage.html">p†gina de c¢digos</A>
+diferente para utilizarla en las ventanas de WarpIN.
+
+<P>Por omisi¢n, WarpIN utiliza la p†gina de c¢digos del proceso en el que
+se inici¢. A no ser que haya ejecutado el programa
+<A HREF="cmdref.inf#chcp"><CODE>CHCP</CODE></A> desde el indicador de
+mandatos antes de iniciar WarpIN, Çsta ser† la p†gina de c¢digos por omisi¢n
+del archivo CONFIG.SYS.
+
+<P>Desde la v0.9.18, WarpIN es totalmente compatible con
+<A HREF="_gls_codepage.html">Unicode</A>.
+WarpIN utiliza la codificaci¢n UTF-8 para todos sus c¢mputos internos y s¢lo
+utiliza p†ginas de c¢digos para la salida en pantalla. Todos los datos se
+convierten de Unicode a la p†gina de c¢digos correspondiente antes de
+mostrarse.
+
+<P>Puede ser necesario cambiar la p†gina de c¢digos si ha seleccionado un
+paquete con caracteres no ingleses. Esto puede ocurrir, por ejemplo, si ha
+abierto un archivo con caracteres rusos que su p†gina de c¢digos actual no
+contenga. Esto no significa que WarpIN no pueda gestionar los datos, s¢lo
+que no puede mostrarlos. En esos casos ver† signos de interrogaci¢n
+(<CODE>?</CODE>) al azar en vez de los caracteres que no est†n soportados.
+êste es el motivo de que WarpIN le permita cambiar la p†gina de c¢digos.
+
+<P>Esta opci¢n afecta a todas las ventanas de WarpIN tanto en modo
+ÆInstalaci¢nØ como ÆBase de datosØ, y se guarda con las dem†s preferencias
+de WarpIN. Sin embargo, no afecta a los m¢dulos no vistos de WarpIN, que
+siempre se ejecutan con la p†gina de c¢digos del proceso para evitar
+problemas con nombres de archivo ex¢ticos.
+Adem†s, puesto que el c¢digo de WarpIN procesa y almacena todos los datos
+de texto en Unicode, esto s¢lo afecta a la parte vista, pero sin modificar
+ning£n dato en disco ni en la base de datos.
+
+<P>En la lista se presentan las p†ginas de c¢digos soportadas a la vez tanto
+por WarpIN como por el subsistema PM (Presentation Manager) de OS/2. WarpIN
+realiza internamente todas las conversiones a Unicode sin apoyo de las
+funciones del sistema operativo, as° que deber°a funcionar en todas las
+versiones de OS/2. Sin embargo, para mostrar la informaci¢n correctamente,
+la p†gina de c¢digos debe estar soportada tambiÇn por el PM, de aqu° el
+requisito Æa la vezØ.
+
+<P>Consulte <A HREF="_gls_codepage.html">P†ginas de c¢digos y Unicode</A> para
+una descripci¢n m†s detallada y una lista de p†ginas de c¢digos de uso com£n.
+
+<P>Note que cuando cambie esta opci¢n, WarpIN le pedir† reiniciarse para
+ponerse al d°a con el cambio.
+
+<BR>
+</BODY>
+</HTML>
+

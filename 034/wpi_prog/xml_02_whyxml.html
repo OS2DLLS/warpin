@@ -1,0 +1,53 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        ¨Por qu‚ XML?
+    </TITLE>
+</HEAD>
+<BODY>
+Nos damos cuenta de que redise¤ar el lenguaje de las secuencias de instalaci¢n
+de WarpIN no es algo que se deba tomar a la ligera. Por supuesto, esto exige a
+los creadores de archivos de instalaci¢n aprender el nuevo lenguaje.
+
+<P>Sin embargo, utilizar para las secuencias un lenguaje que se adhiera al
+formato XML tiene tantas ventajas que superan este coste que decidimos romper la
+compatibilidad en este aspecto. (Note de nuevo que WarpIN en s¡ a£n acepta las
+secuencias a la antigua. S¢lo la nueva especificaci¢n del lenguaje es
+incompatible.)
+
+<P>Estas ventajas son:
+
+<OL><LI>Cualquier analizador sint ctico de XML puede leer una secuencia
+de instalaci¢n de WarpIN, e incluso aunque no vaya a instalar un programa,
+puede mostrarla y validarla. Por ejemplo, puede cargar una secuencia en Mozilla
+(que tiene un analizador sint ctico de XML interno), y Mozilla puede mostrar la
+secuencia as¡ como indicar errores en la sintaxis del XML. Incluso mejor:
+puesto que la DTD de WarpIN est  disponible en un archivo separado, Mozilla
+puede hasta validar la secuencia con la DTD.
+
+<P><LI>El antiguo m¢dulo de an lisis de WarpIN era bastante poco fiable en
+ciertas situaciones. Encontraba muchos problemas con los corchetes angulares en
+textos normales, era muy lento y tambi‚n ten¡a un c¢digo verdaderamente feo.
+Para solucionar estos problemas, b sicamente tuvimos que elegir entre escribir
+un nuevo analizador desde cero o cambiar a un analizador de XML, que es lo que
+hicimos.
+
+<P><LI>El nuevo analizador de secuencias soporta el est ndar XML al completo.
+Se basa en ®expat¯, que se ha utilizado en muchos otros proyectos en muchas
+plataformas, por ejemplo Mozilla y Perl.
+
+<P>Aunque este documento no puede describir todas las caracter¡sticas de XML,
+expat deber¡a soportarlas. Por ejemplo, se puede definir entidades en una
+secuencia para tener variables internas y cosas as¡ de buenas.
+
+<P><LI>El nuevo analizador genera mensajes de error mucho mejores que el
+antiguo. En algunas situaciones, el antiguo analizador no reconoc¡a una
+secuencia err¢nea y a£n as¡ iniciaba WarpIN incluso con la secuencia teniendo
+problemas de sintaxis. El nuevo analizador valida la secuencia con la DTD de
+WarpIN, lo que asegura que los elementos aparezcan s¢lo donde se los admite y
+tengan atributos apropiados.
+
+</OL>
+</BODY>
+</HTML>
+

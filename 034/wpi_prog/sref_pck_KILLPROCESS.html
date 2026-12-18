@@ -1,0 +1,55 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;KILLPROCESS /&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+Un elemento <CODE>KILLPROCESS</CODE> especifica que un proceso dado se debe
+cerrar antes de que se puedan descomprimir los archivos de un paquete.
+
+<P>S¢lo se puede especificar en un bloque
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> y define que se cierre el
+proceso especificado si el paquete en el que aparece el elemento
+<CODE>KILLPROCESS</CODE> se selecciona para desinstalarlo. Esto es £til si el
+proceso bloquea un archivo que hay que sobreescribir y WarpIN no puede
+desbloquearlo autom†ticamente. M†s importante, esto se aplica a anclajes al PM,
+que normalmente bloquean una DLL que se convierte en parte de cada proceso PM
+del sistema y por tanto no deber°an ser desbloqueadas.
+
+<P>Este elemento es opcional, pero puede aparecer m†s de una vez por bloque
+<CODE>PCK</CODE>. Si aparecen varios elementos <CODE>KILLPROCESS</CODE>, se
+procesan en el orden en el que se declaran.
+
+<P><B>Sintaxis:</B>
+
+<PRE>&lt;KILLPROCESS
+     EXECFILE="<I>programa</I>"
+/&gt;
+</PRE>
+
+êste es un elemento sin contenido que debe cerrarse con un car†cter
+<CODE>Æ/Ø</CODE>.
+
+<P><B>Atributos:</B>
+
+<DL>
+<DT><CODE>EXECFILE="<I>programa</I>"</CODE>
+<DD>Obligatorio. El nombre del programa que se debe cerrar. Especifique s¢lo el
+nombre del archivo, sin v°a de acceso (p.e. Æ<CODE>NPSWPS.EXE</CODE>Ø).
+
+<P>WarpIN examinar† la lista de procesos buscando un ejecutable con este
+nombre. Si lo encuentra, el programa se cerrar† utilizando la funci¢n
+<CODE>DosKillProcess</CODE>. Si no se encuentra, no ocurre nada.
+</DL>
+
+<P><B>Ejemplo:</B>
+<PRE>
+&lt;PCK INDEX="2" ...&gt;
+&lt;KILLPROCESS
+    EXECFILE="NPSWPS.EXE" /&gt;
+...
+&lt;/PCK&gt;
+</PRE>
+</BODY>
+</HTML>

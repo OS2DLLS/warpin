@@ -1,0 +1,53 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;DEEXECUTE /&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+Un elemento <CODE>DEEXECUTE</CODE> especifica un programa externo que ejecutar
+durante la desinstalaci¢n.
+Esto ejecutar† un programa despuÇs de haber desinstalado un paquete.
+Podr°a resultar £til si necesita realizar limpieza adicional no soportada
+directamente por las directivas de WarpIN.
+
+<P>S¢lo puede especificarse en un bloque
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> y define que si se
+selecciona para desinstalar el paquete en el que aparece el elemento <A
+HREF="">DEEXECUTE</A>, se ejecutar† el programa especificado.
+
+<P>Este elemento es opcional, pero puede aparecer m†s de una vez por bloque
+<CODE>PCK</CODE>. Si aparecen varios elementos <CODE>DEEXECUTE</CODE>, se
+procesan en el orden en que se declaran.
+
+<P><B>Sintaxis:</B>
+
+<PRE>&lt;DEEXECUTE
+    EXECFILE="<I>programa</I>"
+    [PARAMETERS="<I>par†metros</I>"]
+/&gt;
+</PRE>
+
+êste es un elemento sin contenido y por tanto debe cerrarse con un car†cter
+Æ<CODE>/</CODE>Ø.
+
+<P><B>Atributos:</B>
+
+<DL>
+<DT><CODE>DEEXECFILE="<I>programa</I>"</CODE>
+<DD>Obligatorio. La v°a de acceso completa del programa que se ejecutar†. Si el
+programa se puede encontrar en la lista <CODE>PATH</CODE> de v°as de acceso, se
+puede omitir la v°a completa.
+
+<P>El archivo <CODE><I>programa</I></CODE> se iniciar† en una sesi¢n
+separada utilizando <CODE>"CMD.EXE /C <I>programa</I>
+<I>par†metros</I>"</CODE> de modo que tambiÇn se puede iniciar un programa
+REXX.
+
+Admite <A HREF="sref_0_macros.html">resoluci¢n de macros</A>.
+
+<BR><DT><CODE>PARAMETERS="<I>par†metros</I>"</CODE>
+<DD>Opcional. Par†metros para el programa.
+</DL>
+</BODY>
+</HTML>

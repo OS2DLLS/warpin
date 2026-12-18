@@ -1,0 +1,24 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        "Delete" Mode
+    </TITLE>
+</HEAD>
+<BODY>
+"Delete" mode is enabled by using the <CODE>-d</CODE> option. This allows you to
+delete individual files, groups of files or entire packages from any WarpIN archive:
+
+<UL><LI><CODE>wic <I>arc</I> -d <I>pckno</I> [<I>filemask</I>]</CODE> deletes files
+from the specified archive <CODE><I>arc</I></CODE>.
+
+<P>This deletes files from the package specified by <CODE><I>pckno</I></CODE>.
+
+<P>If <CODE><I>filemask</I></CODE> is specified, this will restrict extraction
+to the specified file mask.
+This supports the <CODE>?</CODE> and <CODE>*</CODE> wildcards and
+defaults to <CODE>*</CODE> (i.e. all files).
+
+</UL>"Delete" mode cannot be combined with the other modes.
+</BODY>
+</HTML>
+

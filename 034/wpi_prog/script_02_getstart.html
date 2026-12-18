@@ -1,0 +1,93 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Comenzar
+    </TITLE>
+</HEAD>
+<BODY>
+Aunque una secuencia de instalaci¢n de WarpIN puede incluir muchos elementos
+(todos los cuales se listan en la Æ<A HREF="050scriptref.html">Referencia de
+elementos de secuencia</A>Ø), probablemente no los necesite todos.
+
+<P>Las reglas b†sicas de las secuencias de instalaci¢n son:
+
+<OL><LI>Puesto que las secuencias de WarpIN cumplen con el est†ndar XML, deben
+comenzar con una cabecera XML especial. Consulte <A
+HREF="sref_0_xmlheader.html">Cabecera de documento XML de WarpIN</A> para m†s
+detalles.
+
+<P><LI>El resto de la secuencia debe estar entre las etiquetas
+<CODE>&lt;WARPIN&gt;</CODE> y <CODE>&lt;/WARPIN&gt;</CODE>. De ahora en
+adelante denominaremos esto el ÆelementoØ o ÆbloqueØ <CODE>WARPIN</CODE>.
+Consulte la descripci¢n del
+<A HREF="sref_1_WARPIN.html">elemento <CODE>WARPIN</CODE></A> para m†s
+detalles.
+
+<P><LI>Dentro del elemento <CODE>WARPIN</CODE>, los <B>paquetes</B> del
+archivador se enumeran mediante elementos <CODE>PCK</CODE>. Por cada paquete
+del archivo, debe escribir un elemento <CODE>PCK</CODE>. Puesto que debe haber
+al menos un paquete en el archivo, debe haber al menos un elemento
+<CODE>PCK</CODE> en la secuencia de instalaci¢n.
+
+<P>Los elementos <CODE>PCK</CODE> pueden llegar a ser bastante complejos, pero
+la sintaxis b†sica es simple. Consulte la descripci¢n del
+<A HREF="sref_main_PCK.html">elemento <CODE>PCK</CODE></A> para m†s detalles.
+
+<P>Debe especificar:
+
+<BR><OL><LI>Con el atributo <CODE>INDEX</CODE>, el °ndice decimal del
+paquete dentro del archivador, que debe ser el mismo que el °ndice de
+paquete dado a WIC.EXE al crear el archivador;
+
+<P><LI>con el atributo <CODE>PACKAGEID</CODE>, un
+<A HREF="sref_0_pckids.html">ID de paquete</A> £nico, que se almacenar† en la
+base de datos de WarpIN;
+
+<P><LI>con el atributo <CODE>TITLE</CODE>, un t°tulo corto para el paquete, que
+se muestra al usuario en la p†gina ÆContenedorØ y m†s tarde en la
+base de datos;
+
+<P><LI>con el atributo <CODE>TARGETPATH</CODE>, el directorio de destino
+propuesto para el paquete.
+
+</OL>
+<BR>
+En el bloque <CODE>&lt;PCK&gt; ... &lt;/PCK&gt;</CODE>, debe escribir un
+bloque <A HREF="sref_pck_DESCRIPTION.html"><CODE>DESCRIPTION</CODE></A> con una
+descripci¢n m†s detallada del paquete. êsta aparece como texto emergente
+(Æayuda flotanteØ) cuando el usuario coloca el cursor del rat¢n sobre el
+t°tulo del paquete.
+
+<P><LI>A£n dentro del bloque <CODE>WARPIN</CODE>, deben describirse las
+<B>p†ginas</B> que se mostrar†n al usuario utilizando elementos
+<A HREF="sref_main_PAGE.html"><CODE>PAGE</CODE></A>.
+
+<P>Las p†ginas tambiÇn tienen °ndices decimales (incluso aunque, al contrario
+que los paquetes, no tienen representaci¢n en el archivo). Esto es necesario
+para navegar por las p†ginas con los botones ÆSiguienteØ y ÆAnteriorØ que
+muestra WarpIN.
+
+<P>Hay varios <B>tipos de p†ginas</B>. Se define el tipo de una p†gina con el
+atributo <CODE>TYPE</CODE> del elemento <CODE>PAGE</CODE>. Las p†ginas
+tipo ÆTextØ y ÆReadmeØ permiten mostrar mensajes de bienvenida y acuerdos de
+licencia. La p†gina ÆContenedorØ muestra todos los paquetes del archivador
+al usuario y normalmente le permite cambiar los directorios de destino donde se
+descomprimen los archivos m†s adelante. La p†gina ÆConfigurarØ permite al
+usuario seleccionar quÇ tipos de cambios se deber°a realizar sobre su sistema y
+crear un archivo de respuestas para futuras instalaciones.
+
+<P>Consulte la descripci¢n del <A
+HREF="sref_main_PAGE.html">elemento <CODE>PAGE</CODE></A> para m†s detalles.
+
+<P>En la £ltima p†gina, si se pulsa una vez m†s el bot¢n ÆSiguienteØ, las
+funciones de instalaci¢n de WarpIN tomar†n el control, procesando los archivos
+y cambios de configuraci¢n del sistema de acuerdo con los datos de la secuencia
+de instalaci¢n y las acciones del usuario.
+
+</OL>
+
+<A HREF="splscr_1simple.html">Aqu°</A> encontrar† una <B>secuencia de ejemplo
+m°nima</B> con un solo paquete y las descripciones de p†gina habituales.
+<BR>
+</BODY>
+</HTML>

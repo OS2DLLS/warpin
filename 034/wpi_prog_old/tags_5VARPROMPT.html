@@ -1,0 +1,79 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;VARPROMPT&gt; ... &lt;/VARPROMPT&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+El bloque <CODE>&lt;VARPROMPT&gt; ... &lt;/VARPROMPT&gt;</CODE> define un
+mensaje para el usuario que se muestra si no est  definida cierta variable de
+entorno. S¢lo se puede especificar en el bloque
+<A HREF="tags_5HEAD.html"><CODE>HEAD</CODE></A>.
+
+<P>Si especifica variables de entorno con
+<A HREF="tags_5PCK3macros.html">resoluci¢n de macros</A> de la etiqueta
+<A HREF="tags_5PCK.html"><CODE>&LT;PCK&GT;</CODE></A>, debe asegurarse que cada
+variable de entorno est‚ definida en el sistema del usuario.
+
+<P>Si lo est , WarpIN simplemente sustituir  las apariciones de
+<CODE>$(variable)</CODE> en las partes de la secuencia que admitan resoluci¢n
+de macros con el valor de la variable de entorno nombrada en cada una. Esto es
+suficiente con muchas de las variables establecidas en CONFIG.SYS y las <A
+HREF="env_2script.html">variables de la secuencia</A> definidas por WarpIN.
+
+<P>Sin embargo, puede haber situaciones en las que no se pueda tener la
+seguridad de que una variable de entorno existe. Por ejemplo, la variable
+<CODE>MMBASE</CODE> s¢lo estar  establecida si el subsistema multimedia
+de OS/2 (MMPM/2) est  instalado en el sistema del usuario. En estos casos, la
+instalaci¢n debe fallar con un mensaje de error inteligible o el usuario debe
+tener la oportunidad de introducir un valor para esa variable.
+
+<P>Lo mismo se aplica si define sus propias variables de entorno para su
+aplicaci¢n, que probablemente no est‚n definidas en el sistema del usuario. Por
+tanto, siempre se puede forzar que WarpIN solicite estos valores durante el
+proceso de instalaci¢n.
+
+<P>Para eso se cre¢ el elemento <CODE>VARPROMPT</CODE>.
+
+<P>Escriba el mensaje que se debe mostrar al usuario <B>entre</B> las etiquetas
+<CODE>&lt;VARPROMPT&gt;</CODE> y <CODE>&lt;/VARPROMPT&gt;</CODE>.
+
+<P>Adem s, debe especificar los siguientes <B>atributos</B> para la etiqueta de
+apertura <CODE>&lt;VARPROMPT&gt;</CODE>
+
+<DL>
+<BR><DT><CODE>NAME=<I>nombre</I></CODE>
+
+<DD>Obligatorio. Especifica el nombre de la variable de entorno cuyo valor
+se solicita.
+
+<P><B>Ejemplo:</B>
+<PRE>&lt;VARPROMPT NAME=MMBASE TYPE=PATH
+&gt;Por favor, especifique el directorio base de MPMM/2 (p.e. F:\MMOS2):
+&lt;/VARPROMPT&gt;
+</PRE>
+
+<BR><DT><CODE>TYPE={NUM(<I>m¡n.</I>,<I>m x.</I>)|ALPHA|PATH|FAIL}</CODE>
+
+<DD>Obligatorio. Especifica lo que har  la solicitud. Debe ser uno de los
+siguientes:
+
+<BR><UL><LI><CODE>NUM(<I>m¡n.</I>,<I>m x.</I>)</CODE>: muestra el mensaje dado
+y solicita que se introduzca un n£mero, que debe ser &gt;=
+<I><CODE>m¡n.</CODE></I> y &lt;= <CODE><I>m x.</I></CODE>. Se mostrar n los
+botones ®Bien¯ y ®Cancelar¯ en la ventana de la solicitud.
+
+<P><LI><CODE>ALPHA</CODE>: muestra el mensaje dado y solicita que se introduzca
+un valor alfanum‚rico. Tambi‚n se mostrar n los botones ®Bien¯ y ®Cancelar¯ en
+la ventana de la solicitud.
+
+<P><LI><CODE>PATH</CODE>: solicita que se introduzca una v¡a de acceso
+completa. Tambi‚n se mostrar n los botones ®Bien¯ y ®Cancelar¯ en la ventana
+de la solicitud.
+
+<P><LI><CODE>FAIL</CODE>: no solicitar ning£n valor, sino mostrar una ventana
+de error con solo un bot¢n ®Cancelar¯. A continuaci¢n WarpIN se cerrar .
+</UL>
+</DL>
+</BODY>
+</HTML>

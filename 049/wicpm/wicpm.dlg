@@ -1,0 +1,800 @@
+#ifndef OS2_INCLUDED
+   #include <os2.h>
+#endif
+DLGINCLUDE 1 "E:\PROJECTS\Netlabs\warpin\include\wicpm\wicpmres.h"
+
+DLGTEMPLATE IDD_NB_BROWSER_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Script brownser", IDD_NB_BROWSER_DIALOG, 34, 23, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        MLE             "", IDD_NB_BROWSER_MLE, 3, 2, 242, 94, MLS_READONLY |
+                        MLS_HSCROLL | MLS_VSCROLL | WS_GROUP
+    END
+END
+
+DLGTEMPLATE IDD_NB_GENERAL_KEYWORDS LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "General keywords", IDD_NB_GENERAL_KEYWORDS, 43, 26, 251, 101,
+            NOT FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        AUTOCHECKBOX    "~Base", IDD_NB_GENERAL_KW_BASE, 83, 65, 79, 10
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTOCHECKBOX    "~Fixed", IDD_NB_GENERAL_KW_FIXED, 83, 55, 79, 10
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTOCHECKBOX    "~Select", IDD_NB_GENERAL_KW_SELECT, 83, 45, 79, 10
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTOCHECKBOX    "~No deselect", IDD_NB_GENERAL_KW_NODESELECT, 83, 35,
+                        79, 10
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_NB_CONFIGSYS_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Config.sys options", IDD_NB_CONFIGSYS_DIALOG, 51, 24, 249, 99,
+            NOT FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        ENTRYFIELD      "", IDD_NB_CONFIGSYS_STATEMENTEF, 56, 87, 122, 8,
+                        ES_MARGIN
+        RTEXT           "Statement:", -1, 7, 87, 44, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        LISTBOX         IDD_NB_CONFIGSYS_STATEMENTLIST, 183, 2, 63, 95,
+                        LS_NOADJUSTPOS | LS_HORZSCROLL
+        PUSHBUTTON      "~Add", IDD_NB_CONFIGSYS_ADD, 6, 4, 40, 14
+        PUSHBUTTON      "~Remove", IDD_NB_CONFIGSYS_REMOVE, 49, 4, 40, 14,
+                        WS_DISABLED
+        GROUPBOX        "Modifiers", -1, 2, 19, 177, 62
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTOCHECKBOX    "~Unique", IDD_NB_CONFIGSYS_MOD_UNIQUE, 6, 64, 47,
+                        10
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "A~dd right", IDD_NB_CONFIGSYS_MOD_ADDRIGHT, 6, 54,
+                        62, 10, WS_GROUP | WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "Add ~left", IDD_NB_CONFIGSYS_MOD_ADDLEFT, 6, 45, 54,
+                        10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "Add ~top", IDD_NB_CONFIGSYS_MOD_ADDTOP, 6, 34, 53,
+                        10, WS_GROUP | WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "Add a~fter", IDD_NB_CONFIGSYS_MOD_ADDAFTER, 55, 34,
+                        55, 10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "Add ~before", IDD_NB_CONFIGSYS_MOD_ADDBEFORE, 113,
+                        34, 64, 10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Search string:", -1, 7, 23, 61, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_CONFIGSYS_SEARCHSTRING, 71, 23, 103, 8,
+                        ES_MARGIN
+        AUTORADIOBUTTON "~Remove line", IDD_NB_CONFIGSYS_MOD_REMOVELINE, 83,
+                        64, 81, 10, WS_GROUP | WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "R~emove part", IDD_NB_CONFIGSYS_MOD_REMOVEPART, 83,
+                        54, 71, 10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        PUSHBUTTON      "~Clear", IDD_NB_CONFIGSYS_CLEAR, 104, 4, 40, 14
+    END
+END
+
+DLGTEMPLATE IDD_ASNB_PAGE_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "PAGE tag", IDD_ASNB_PAGE_DIALOG, 12, 6, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        CONTAINER       IDD_ASNB_PAGE_CONTAINER, 2, 22, 245, 75,
+                        CCS_SINGLESEL | CCS_READONLY | WS_GROUP
+        PUSHBUTTON      "~Add ", IDD_ASNB_PAGE_ADD, 6, 4, 40, 14
+        PUSHBUTTON      "~Remove", IDD_ASNB_PAGE_REMOVE, 49, 4, 41, 14
+    END
+END
+
+DLGTEMPLATE IDD_ARCINFO_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Archive information", IDD_ARCINFO_DIALOG, 66, 39, 220, 95,
+            WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        RTEXT           "Application name:", -1, 0, 75, 52, 18, DT_WORDBREAK
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Developer name:", -1, 0, 57, 52, 18, DT_WORDBREAK
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Internet address:", -1, 0, 39, 52, 18, DT_WORDBREAK
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Application revision:", -1, 0, 21, 52, 18,
+                        DT_WORDBREAK
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_ARCINFO_APPLNAME, 55, 77, 160, 8, ES_MARGIN
+        ENTRYFIELD      "", IDD_ARCINFO_DEVNAME, 55, 59, 160, 8, ES_MARGIN
+        ENTRYFIELD      "", IDD_ARCINFO_INETADDRESS, 55, 41, 160, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", -1, 56, 23, 42, 8, ES_MARGIN
+        DEFPUSHBUTTON   "~OK", DID_OK, 6, 4, 40, 14
+/*        PUSHBUTTON      "~Help", -1, 59, 4, 40, 14*/
+    END
+END
+
+DLGTEMPLATE IDD_ASNB_BROWSER_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Script browser", IDD_ASNB_BROWSER_DIALOG, 12, 6, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        MLE             "", IDD_ASNB_BROWSER_MLE, 4, 3, 241, 94,
+                        MLS_READONLY | MLS_HSCROLL | MLS_VSCROLL | WS_GROUP
+    END
+END
+
+DLGTEMPLATE IDD_PAGE_CONFIGURE_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "CONFIGURE page type", IDD_PAGE_CONFIGURE_DIALOG, 12, 10, 249,
+            95, WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        RTEXT           "Index:", -1, 48, 80, 43, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_CONFIGURE_INDEX, 95, 80, 32, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_PAGE_CONFIGURE_NEXTBTNTEXT, 95, 62, 75, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_PAGE_CONFIGURE_NEXTBTNINDEX, 95, 49, 32, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_PAGE_CONFIGURE_TEXT, 44, 30, 158, 8,
+                        ES_MARGIN
+        PUSHBUTTON      "~OK", DID_OK, 6, 4, 40, 14
+        PUSHBUTTON      "~Cancel", DID_CANCEL, 49, 4, 40, 14
+/*        PUSHBUTTON      "~Help", -1, 102, 4, 40, 14*/
+        RTEXT           "NEXTBUTTON text:", -1, 8, 62, 84, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "NEXTBUTTON index:", -1, 0, 49, 92, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Text:", -1, 0, 30, 40, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_PAGE_CONTAINER_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "CONTAINER page type", IDD_PAGE_CONTAINER_DIALOG, 12, 6, 249, 99,
+            WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        RTEXT           "Index:", -1, 2, 86, 92, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_CONTAINER_INDEX, 97, 86, 32, 8,
+                        ES_MARGIN
+        RTEXT           "NEXTBUTTON index:", -1, 0, 60, 94, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_CONTAINER_NEXTBTNINDEX, 97, 60, 32, 8,
+                        ES_MARGIN
+        RTEXT           "NEXTBUTTON text:", -1, 3, 72, 91, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_CONTAINER_NEXTBTNTEXT, 97, 72, 93, 8,
+                        ES_MARGIN
+        RTEXT           "Text:", -1, 0, 42, 32, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_CONTAINER_TEXT, 34, 42, 206, 8,
+                        ES_MARGIN
+        PUSHBUTTON      "~OK", DID_OK, 6, 4, 40, 14
+        PUSHBUTTON      "~Cancel", DID_CANCEL, 49, 4, 40, 14
+/*        PUSHBUTTON      "~Help", -1, 97, 4, 40, 14*/
+    END
+END
+
+DLGTEMPLATE IDD_PAGE_TEXT_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "TEXT page type", IDD_PAGE_TEXT_DIALOG, 12, 6, 250, 128,
+            WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        RTEXT           "Index:", -1, 62, 112, 29, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_TEXT_INDEX, 95, 112, 32, 8, ES_MARGIN
+        MLE             "", IDD_PAGE_TEXT_TEXT, 4, 23, 240, 56, MLS_HSCROLL |
+                        MLS_VSCROLL | WS_GROUP
+        RTEXT           "NEXTBUTTON text:", -1, 4, 96, 88, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_TEXT_NEXTBTNTEXT, 95, 96, 85, 8,
+                        ES_MARGIN
+        RTEXT           "NEXTBUTTON index:", -1, 2, 84, 90, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_TEXT_NEXTBTNINDEX, 95, 84, 32, 8,
+                        ES_MARGIN
+        DEFPUSHBUTTON   "~OK", DID_OK, 6, 4, 40, 14
+        PUSHBUTTON      "~Cancel", DID_CANCEL, 49, 4, 40, 14
+/*        PUSHBUTTON      "~Help", -1, 99, 4, 40, 14*/
+        PUSHBUTTON      "~Import file...", IDD_PAGE_TEXT_IMPORT, 175, 3, 71,
+                        14
+    END
+END
+
+DLGTEMPLATE IDD_ADDPCK_DIALOG PRELOAD MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Add package", IDD_ADDPCK_DIALOG, 5, -30, 319, 167, WS_VISIBLE,
+            FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        DEFPUSHBUTTON   "~OK", DID_OK, 6, 4, 40, 14, WS_GROUP
+        PUSHBUTTON      "~Cancel", DID_CANCEL, 49, 4, 55, 14
+/*        PUSHBUTTON      "~Help", -1, 123, 4, 46, 14*/
+        NOTEBOOK        IDD_ADDPCK_NOTEBOOK, 0, 19, 318, 145,
+                        BKS_BACKPAGESBR | BKS_TABTEXTCENTER | WS_GROUP | 0x800
+    END
+END
+
+DLGTEMPLATE IDD_NB_GENERAL_DESCRIPTION LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "General package description", IDD_NB_GENERAL_DESCRIPTION, 12, 6,
+            250, 99, NOT FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT
+            WS_SAVEBITS
+    BEGIN
+        MLE             "", IDD_NB_GENERAL_DESCR_MLE, 2, 20, 245, 77,
+                        MLS_WORDWRAP | MLS_VSCROLL | WS_GROUP
+        PUSHBUTTON      "~Import file", IDD_NB_GENERAL_DESCR_IMPORT, 6, 4,
+                        55, 14
+    END
+END
+
+DLGTEMPLATE IDD_MAIN_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WarpIN Archive Creator", IDD_MAIN_DIALOG, 107, 34, 266, 169,
+            NOT FS_DLGBORDER | FS_SIZEBORDER | WS_VISIBLE, FCF_SYSMENU |
+            FCF_TITLEBAR | FCF_MINBUTTON
+    BEGIN
+        CONTAINER       IDD_MAIN_CONTAINER, 6, 4, 252, 151, CCS_SINGLESEL |
+                        WS_GROUP
+                        PRESPARAMS PP_BACKGROUNDCOLOR, 0x00C8C8C8L
+    END
+END
+
+DLGTEMPLATE IDD_NB_CLASS_REGISTERCLASS_DIALOG LOADONCALL MOVEABLE
+DISCARDABLE
+BEGIN
+    DIALOG  "WPS Class handling", IDD_NB_CLASS_REGISTERCLASS_DIALOG, 12, 6,
+            249, 99, NOT FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT
+            WS_SAVEBITS
+    BEGIN
+        RTEXT           "Class name:", -1, 2, 77, 58, 10
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_CLASS_REGISTERCLASS_CLASSNAME, 64, 79,
+                        104, 8, ES_MARGIN
+        PUSHBUTTON      "~Add", IDD_NB_CLASS_REGISTERCLASS_REGISTERADD, 6, 4,
+                        40, 14
+        LISTBOX         IDD_NB_CLASS_REGISTERCLASS_REGISTERLIST, 173, 3, 71,
+                        89, LS_NOADJUSTPOS | LS_HORZSCROLL
+        PUSHBUTTON      "~Remove", IDD_NB_CLASS_REGISTERCLASS_REGISTERREMOVE,
+                        49, 4, 40, 14, WS_DISABLED
+        ENTRYFIELD      "", IDD_NB_CLASS_REGISTERCLASS_DLLPATH, 64, 67, 104,
+                        8, ES_MARGIN
+        RTEXT           "DLL path:", -1, 4, 67, 56, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_NB_CLASS_REPLACECLASS_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Dialog Title", IDD_NB_CLASS_REPLACECLASS_DIALOG, 12, 6, 249, 99,
+            NOT FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        RTEXT           "Old class name:", -1, 7, 76, 67, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_CLASS_REPLACECLASS_OLDCLASSNAME, 76, 76,
+                        94, 8, ES_MARGIN
+        LISTBOX         IDD_NB_CLASS_REPLACECLASS_REPLACELIST, 174, 4, 72,
+                        91, LS_NOADJUSTPOS | LS_HORZSCROLL
+        PUSHBUTTON      "~Add", IDD_NB_CLASS_REPLACECLASS_REPLACEADD, 6, 4,
+                        40, 14
+        PUSHBUTTON      "~Remove", IDD_NB_CLASS_REPLACECLASS_REPLACEREMOVE,
+                        49, 4, 40, 14, WS_DISABLED
+        ENTRYFIELD      "", IDD_NB_CLASS_REPLACECLASS_NEWCLASSNAME, 76, 64,
+                        94, 8, ES_MARGIN
+        RTEXT           "New class name:", -1, 4, 64, 70, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_NB_ADDITIONAL_EXEC_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Additional attributes", IDD_NB_ADDITIONAL_EXEC_DIALOG, 12, 6,
+            249, 99, NOT FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT
+            WS_SAVEBITS
+    BEGIN
+        RTEXT           "Execute:", -1, 10, 78, 38, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_ADDITIONAL_EXEC_EXECUTE, 52, 78, 112, 8,
+                        ES_MARGIN
+        PUSHBUTTON      "~Add", IDD_NB_ADDITIONAL_EXEC_EXECUTEADD, 6, 4, 40,
+                        14
+        PUSHBUTTON      "~Remove", IDD_NB_ADDITIONAL_EXEC_EXECUTEREMOVE, 49,
+                        4, 40, 14, WS_DISABLED
+        LISTBOX         IDD_NB_ADDITIONAL_EXEC_EXECUTELIST, 169, 3, 77, 93,
+                        LS_NOADJUSTPOS | LS_HORZSCROLL
+        GROUPBOX        "Context *", -1, 12, 22, 153, 49
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "~Config sys",
+                        IDD_NB_ADDITIONAL_EXEC_CONTEXT_CONFIGSYS, 15, 51,
+                        137, 10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "~Register class",
+                        IDD_NB_ADDITIONAL_EXEC_CONTEXT_REGISTERCLASS, 15, 39,
+                        145, 10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "Cr~eate object",
+                        IDD_NB_ADDITIONAL_EXEC_CONTEXT_CREATEOBJECT, 15, 27,
+                        145, 10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        LTEXT           "* Optional", -1, 97, 7, 66, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_NB_ADDITIONAL_WRITEPROFILE_DIALOG LOADONCALL MOVEABLE
+DISCARDABLE
+BEGIN
+    DIALOG  "Additional write profile",
+            IDD_NB_ADDITIONAL_WRITEPROFILE_DIALOG, 12, 6, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        RTEXT           "Profile:", -1, 12, 79, 38, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_ADDITIONAL_WRITEPROFILE_PROFILESTRING, 55,
+                        79, 109, 8, ES_MARGIN
+        LISTBOX         IDD_NB_ADDITIONAL_WRITEPROFILE_PROFILELIST, 169, 2,
+                        77, 94, LS_NOADJUSTPOS | LS_HORZSCROLL
+        PUSHBUTTON      "A~dd", IDD_NB_ADDITIONAL_WRITEPROFILE_PROFILEADD, 6,
+                        4, 40, 14
+        PUSHBUTTON      "R~emove",
+                        IDD_NB_ADDITIONAL_WRITEPROFILE_PROFILEREMOVE, 49, 4,
+                        40, 14
+        RTEXT           "Application:", -1, 3, 66, 48, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_ADDITIONAL_WRITEPROFILE_PROFILEAPP, 55,
+                        66, 109, 8, ES_MARGIN
+        RTEXT           "Key:", -1, 10, 53, 41, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_ADDITIONAL_WRITEPROFILE_PROFILEKEY, 55,
+                        53, 109, 8, ES_MARGIN
+        RTEXT           "String:", -1, 8, 40, 43, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_ADDITIONAL_WRITEPROFILE_STRING, 55, 40,
+                        109, 8, ES_MARGIN
+    END
+END
+
+DLGTEMPLATE IDD_NB_ADDITIONAL_CLEARPROFILE_DIALOG LOADONCALL MOVEABLE
+DISCARDABLE
+BEGIN
+    DIALOG  "Additional clear profile",
+            IDD_NB_ADDITIONAL_CLEARPROFILE_DIALOG, 12, 6, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        RTEXT           "Profile:", -1, 23, 80, 38, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_ADDITIONAL_CLEARPROFILE_PROFILESTRING, 64,
+                        80, 102, 8, ES_MARGIN
+        LISTBOX         IDD_NB_ADDITIONAL_CLEARPROFILE_PROFILELIST, 170, 3,
+                        77, 94, LS_NOADJUSTPOS | LS_HORZSCROLL
+        PUSHBUTTON      "A~dd", IDD_NB_ADDITIONAL_CLEARPROFILE_PROFILEADD, 6,
+                        4, 40, 14
+        PUSHBUTTON      "R~emove",
+                        IDD_NB_ADDITIONAL_CLEARPROFILE_PROFILEREMOVE, 49, 4,
+                        40, 14
+        RTEXT           "Application *:", -1, 0, 67, 61, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_ADDITIONAL_CLEARPROFILE_PROFILEAPP, 64,
+                        67, 102, 8, ES_MARGIN
+        RTEXT           "Key *:", -1, 20, 54, 41, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_ADDITIONAL_CLEARPROFILE_PROFILEKEY, 64,
+                        54, 102, 8, ES_MARGIN
+        LTEXT           "* Optional", -1, 97, 7, 66, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_NB_OBJECT_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Object", IDD_NB_OBJECT_DIALOG, 12, 6, 249, 99, NOT FS_DLGBORDER |
+            FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        RTEXT           "Class name:", -1, 1, 85, 53, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Title:", -1, 10, 72, 44, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Location:", -1, 11, 59, 43, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Setup string*:", -1, 1, 46, 60, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_OBJECT_TITLE, 58, 72, 119, 8, ES_MARGIN
+        AUTOCHECKBOX    "~Replace*", IDD_NB_OBJECT_REPLACE, 57, 32, 87, 10
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        LISTBOX         IDD_NB_OBJECT_LIST, 183, 4, 62, 91, LS_NOADJUSTPOS |
+                        LS_HORZSCROLL
+        PUSHBUTTON      "~Add", IDD_NB_OBJECT_ADD, 6, 4, 40, 14
+        PUSHBUTTON      "~Remove", IDD_NB_OBJECT_REMOVE, 49, 4, 40, 14,
+                        WS_DISABLED
+        CONTROL         "", IDD_NB_OBJECT_LOCATION, 56, 10, 123, 59,
+                        WC_COMBOBOX, CBS_DROPDOWN | WS_GROUP | WS_TABSTOP |
+                        WS_VISIBLE
+        CONTROL         "", IDD_NB_OBJECT_CLASSNAME, 56, 38, 124, 56,
+                        WC_COMBOBOX, CBS_DROPDOWN | WS_GROUP | WS_TABSTOP |
+                        WS_VISIBLE
+        LTEXT           "* Optional", -1, 99, 7, 66, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        CONTROL         "", IDD_NB_OBJECT_CONFIG, 62, 6, 117, 49,
+                        WC_COMBOBOX, CBS_DROPDOWN | WS_GROUP | WS_TABSTOP |
+                        WS_VISIBLE
+        PUSHBUTTON      "", IDD_NB_OBJECT_UP, 161, 27, 18, 14
+        PUSHBUTTON      "", IDD_NB_OBJECT_DOWN, 161, 13, 18, 14
+    END
+END
+
+DLGTEMPLATE IDD_QUERYFILEPATH_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Set file mask", IDD_QUERYFILEPATH_DIALOG, 88, 31, 228, 92,
+            WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        LTEXT           "Type path where files to be added are located and f"
+                        "ile mask to the entry field below.                 "
+                        " Examples: C:\\AddressManager\\*.exe", -1, 3, 51,
+                        216, 37, DT_WORDBREAK
+        ENTRYFIELD      "", IDD_QUERYFILEPATH_PATH, 7, 38, 212, 8, ES_MARGIN
+        DEFPUSHBUTTON   "~OK", DID_OK, 6, 4, 40, 14
+        PUSHBUTTON      "~Cancel", DID_CANCEL, 49, 4, 40, 14
+/*        PUSHBUTTON      "~Help", -1, 102, 4, 40, 14*/
+        AUTOCHECKBOX    "~Include subfolders", IDD_QUERYFILEPATH_RECURSIVE,
+                        5, 23, 118, 10
+    END
+END
+
+DLGTEMPLATE IDD_CONFIRMPATH_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Confirm path", IDD_CONFIRMPATH_DIALOG, 88, 31, 228, 92,
+            WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        LTEXT           "If this is the path you want the files to be instal"
+                        "led in press OK otherwise define your own path or c"
+                        "lear the field if you want the files to be installe"
+                        "d to default or user defined directory.", -1, 3, 47,
+                        216, 41, DT_WORDBREAK
+        ENTRYFIELD      "", IDD_CONFIRMPATH_PATH, 7, 27, 212, 8, ES_MARGIN
+        DEFPUSHBUTTON   "~OK", DID_OK, 6, 4, 40, 14
+        PUSHBUTTON      "~Cancel", DID_CANCEL, 49, 4, 40, 14
+/*        PUSHBUTTON      "~Help", -1, 102, 4, 40, 14*/
+    END
+END
+
+DLGTEMPLATE IDD_COLLECTFILES_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Collect files", IDD_COLLECTFILES_DIALOG, 12, 12, 200, 131,
+            WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        CONTAINER       IDD_COLLECTFILES_CNTR, 8, 23, 183, 77,
+                        CCS_MULTIPLESEL | WS_GROUP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Files collected:", -1, 2, 118, 91, 8
+        RTEXT           "Directories collected:", -1, 2, 110, 91, 8,
+                        WS_DISABLED
+        RTEXT           "Total size:", -1, 2, 102, 91, 8
+        LTEXT           "files", IDD_COLLECTFILES_FILECOUNT, 98, 118, 92, 8
+        LTEXT           "directories", IDD_COLLECTFILES_DIRCOUNT, 98, 110,
+                        92, 8, WS_DISABLED
+        LTEXT           "total", IDD_COLLECTFILES_TOTALSIZE, 98, 102, 92, 8
+        DEFPUSHBUTTON   "~Add files", DID_OK, 6, 4, 54, 14
+        PUSHBUTTON      "~Cancel", DID_CANCEL, 64, 4, 40, 14
+/*        PUSHBUTTON      "~Help", -1, 155, 4, 40, 14*/
+    END
+END
+
+DLGTEMPLATE IDD_ABOUT_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Product information", IDD_ABOUT_DIALOG, 27, 31, 245, 90,
+            WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        CTEXT           "WarpIN Archive Creator PM", -1, 40, 72, 183, 16,
+                        DT_VCENTER
+                        PRESPARAMS PP_FONTNAMESIZE, "12.Helv"
+        LTEXT           "Back end (WIArchive) (C) 1998-2000 Jens B„ckman, Ulri"
+                        "ch M”ller.", -1, 2, 47, 242, 9, DT_WORDBREAK
+                        PRESPARAMS PP_FONTNAMESIZE, "8.Helv"
+        PUSHBUTTON      "~OK", DID_OK, 6, 4, 40, 14
+        LTEXT           "See README.TXT for more details about WicPM and War"
+                        "pIN.", -1, 3, 19, 242, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "8.Helv"
+        LTEXT           "", IDD_ABOUT_VERSION, 103, 64, 122, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "8.Helv"
+        LTEXT           "Using libbzip compression library (C) Copyright 199"
+                        "6-2000 Julian R Seward.", -1, 2, 39, 241, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "8.Helv"
+        LTEXT           "WicPM front and back ends (C) 1999-2000 Teemu Ahola.",
+                        -1, 2, 30, 242, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "8.Helv"
+        ICON            IDM_MAIN, -1, 13, 66, 21, 16, WS_GROUP
+        RTEXT           "Version:", -1, 59, 64, 41, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "8.Helv"
+        RTEXT           "Build:", -1, 61, 57, 39, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "8.Helv"
+        LTEXT           "", IDD_ABOUT_COMPILEDDATETIME, 103, 57, 135, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "8.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_ADDSCRIPT_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Add script", IDD_ADDSCRIPT_DIALOG, 26, -10, 291, 172,
+            WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        NOTEBOOK        IDD_ADDSCRIPT_NOTEBOOK, 0, 21, 291, 148,
+                        BKS_BACKPAGESBR | BKS_TABTEXTCENTER | WS_GROUP | 0x800
+        PUSHBUTTON      "~OK", DID_OK, 6, 4, 40, 14
+        PUSHBUTTON      "~Cancel", DID_CANCEL, 49, 4, 44, 14
+/*        PUSHBUTTON      "~Help", -1, 103, 4, 40, 14*/
+    END
+END
+
+DLGTEMPLATE IDD_ASNB_BODY_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "BODY tag", IDD_ASNB_BODY_DIALOG, 12, 6, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        CTEXT           "The BODY tag is included automatically in the scrip"
+                        "t because it is required for all WarpIN scripts. Th"
+                        "e BODY tag binds the pages together which WarpIN wi"
+                        "ll display. The BODY tag has no attributes.", 1661,
+                        34, 15, 179, 67, DT_WORDBREAK
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_ASNB_GROUP_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "GROUP tag", IDD_ASNB_GROUP_DIALOG, 12, 6, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        CONTAINER       IDD_ASNB_GROUP_CONTAINER, 5, 2, 194, 95,
+                        CCS_SINGLESEL | WS_GROUP
+        PUSHBUTTON      "~Up", IDD_ASNB_GROUP_MOVEUP, 204, 81, 42, 14
+        PUSHBUTTON      "~Down", IDD_ASNB_GROUP_MOVEDOWN, 204, 63, 42, 14
+        PUSHBUTTON      "~Add", IDD_ASNB_GROUP_ADDGROUP, 204, 45, 42, 14
+        PUSHBUTTON      "~Remove", IDD_ASNB_GROUP_REMOVEGROUP, 204, 27, 42,
+                        14
+    END
+END
+
+DLGTEMPLATE IDD_ASNB_HEAD_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "HEAD tag", IDD_ASNB_HEAD_DIALOG, 12, 6, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        CTEXT           "The HEAD tag is included automatically to script be"
+                        "cause it is required for all WarpIN scripts. All pa"
+                        "ckages are between <HEAD> and </HEAD> tags. The HEA"
+                        "D tag has no attributes.", -1, 31, 16, 186, 67,
+                        DT_WORDBREAK
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_ASNB_WARPIN_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WARPIN tag", IDD_ASNB_WARPIN_DIALOG, 12, 6, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        ENTRYFIELD      "", IDD_ASNB_WARPIN_MAJOR, 118, 83, 18, 8, ES_MARGIN
+        RTEXT           "Major:", -1, 84, 83, 32, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Minor:", -1, 139, 83, 32, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_ASNB_WARPIN_MINOR, 173, 83, 18, 8, ES_MARGIN
+        AUTORADIOBUTTON "OS/2 version ~2.X or higher", IDD_ASNB_WARPIN_OS22X,
+                        17, 41, 218, 10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "OS/2 version ~3.X or higher", IDD_ASNB_WARPIN_OS23X,
+                        17, 31, 218, 10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "OS/2 version ~4.X or higher", IDD_ASNB_WARPIN_OS24X,
+                        17, 21, 218, 10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        GROUPBOX        "Operating system *", -1, 13, 17, 223, 43
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Code page *:", -1, 50, 69, 65, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_ASNB_WARPIN_CODEPAGE, 118, 69, 32, 8,
+                        ES_MARGIN
+        LTEXT           "Optional *", -1, 11, 4, 74, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "WarpIN version *", -1, 7, 83, 80, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_CREATING_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Creating archive", IDD_CREATING_DIALOG, 12, 6, 243, 150,
+            WS_VISIBLE, FCF_TITLEBAR
+    BEGIN
+        RTEXT           "Processing file:", -1, 1, 111, 79, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        LTEXT           "Percentage completed:", -1, 5, 94, 95, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        LTEXT           "file", IDD_CREATING_FILE, 90, 97, 146, 22,
+                        DT_WORDBREAK
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Files left in package:", -1, 0, 70, 98, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        LTEXT           "files left", IDD_CREATING_FILESLEFT, 105, 70, 121,
+                        8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Status:", -1, 6, 138, 74, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        LTEXT           "status", IDD_CREATING_STATUS, 90, 138, 150, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        PUSHBUTTON      "~Cancel", DID_CANCEL, 6, 4, 41, 14
+        MLE             "", IDD_CREATING_REPORT, 3, 21, 237, 38,
+                        MLS_READONLY | MLS_VSCROLL | WS_GROUP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        LTEXT           "Report:", -1, 3, 60, 62, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        PUSHBUTTON      "~Save report", IDD_CREATING_SAVEREPORT, 50, 4, 62,
+                        14
+        RTEXT           "Package:", -1, 1, 128, 79, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        LTEXT           "package", IDD_CREATING_PACKAGE, 90, 121, 150, 15,
+                        DT_WORDBREAK
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        CONTROL         "", IDD_CREATING_COMPLETED, 3, 81, 234, 12,
+                        WC_STATIC, SS_FGNDFRAME | WS_GROUP | WS_VISIBLE
+    END
+END
+
+DLGTEMPLATE IDD_SCRIPTGENERATING_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Generating WarpIN script", IDD_SCRIPTGENERATING_DIALOG, 5, 34,
+            254, 135, WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        RTEXT           "Status:", -1, 8, 119, 48, 8
+        CONTROL         "", IDD_SCRIPTGENERATING_STATUS, 57, 117, 164, 12,
+                        WC_STATIC, SS_FGNDFRAME | WS_GROUP | WS_VISIBLE
+        RTEXT           "Processing:", -1, 1, 104, 55, 8
+        LTEXT           "processing", IDD_SCRIPTGENERATING_PROCESSING, 58,
+                        104, 165, 8
+        CONTAINER       IDD_SCRIPTGENERATING_SUMMARY, 1, 27, 122, 69,
+                        CCS_SINGLESEL | CCS_READONLY | WS_GROUP
+        MLE             "", IDD_SCRIPTGENERATING_INFORMATION, 130, 27, 122,
+                        69, MLS_READONLY | MLS_HSCROLL | MLS_VSCROLL |
+                        WS_GROUP
+        DEFPUSHBUTTON   "~Close", DID_OK, 6, 4, 40, 14
+/*        PUSHBUTTON      "~Help", DID_HELP, 49, 4, 40, 14*/
+        PUSHBUTTON      "Save as...", IDD_SCRIPTGENERATING_SAVEAS, 97, 4, 51,
+                        14
+    END
+END
+
+DLGTEMPLATE IDD_PAGE_README_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "README page", IDD_PAGE_README_DIALOG, 12, 6, 249, 143,
+            WS_VISIBLE, FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        RTEXT           "Index:", -1, 2, 132, 86, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_README_INDEX, 91, 132, 32, 8, ES_MARGIN
+        RTEXT           "NEXTBUTTON text:", -1, 0, 108, 88, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_README_NEXTBTNTEXT, 91, 108, 74, 8,
+                        ES_MARGIN
+        RTEXT           "Introduction:", -1, 4, 120, 84, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_README_TEXT, 91, 120, 74, 8, ES_MARGIN
+        RTEXT           "NEXTBUTTON index:", -1, 0, 96, 88, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_PAGE_README_NEXTBTNINDEX, 91, 96, 32, 8,
+                        ES_MARGIN
+        MLE             "", IDD_PAGE_README_READMETEXT, 3, 23, 241, 65,
+                        MLS_WORDWRAP | MLS_HSCROLL | MLS_VSCROLL | WS_GROUP
+        DEFPUSHBUTTON   "~OK", DID_OK, 6, 4, 40, 14
+        PUSHBUTTON      "~Cancel", DID_CANCEL, 49, 4, 40, 14
+/*        PUSHBUTTON      "~Help", -1, 97, 4, 40, 14*/
+        PUSHBUTTON      "~Import file...", IDD_PAGE_README_IMPORT, 173, 4,
+                        72, 14
+        GROUPBOX        "Format", -1, 179, 94, 60, 45
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "~Plain", IDD_PAGE_README_FORMAT_PLAIN, 185, 120, 39,
+                        10, BS_AUTOSIZE | WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "~Flow", IDD_PAGE_README_FORMAT_FLOW, 185, 110, 39,
+                        10, BS_AUTOSIZE | WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        AUTORADIOBUTTON "~Html", IDD_PAGE_README_FORMAT_HTML, 185, 100, 39,
+                        10, WS_TABSTOP
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+    END
+END
+
+DLGTEMPLATE IDD_NB_GENERAL_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "General", IDD_NB_GENERAL_DIALOG, 69, 30, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        RTEXT           "Package ID:", -1, 2, 73, 77, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Author:", -1, 2, 60, 77, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Application name:", -1, 2, 47, 77, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Version number:", -1, 2, 34, 77, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Target path:", -1, 2, 21, 77, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Title:", -1, 2, 8, 77, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_GENERAL_PCKNAME, 82, 73, 161, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_NB_GENERAL_AUTHORNAME, 82, 60, 161, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_NB_GENERAL_APPNAME, 82, 47, 161, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_NB_GENERAL_VERSIONMAJOR, 108, 34, 15, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_NB_GENERAL_VERSIONMINOR, 156, 34, 15, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_NB_GENERAL_TITLE, 82, 8, 161, 8, ES_MARGIN
+        RTEXT           "Major:", -1, 80, 34, 25, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Minor:", -1, 126, 34, 27, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Index:", -1, 6, 86, 73, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_GENERAL_INDEX, 82, 86, 32, 8, ES_MARGIN |
+                        ES_READONLY
+        RTEXT           "Revision:", -1, 175, 34, 40, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_GENERAL_VERSIONREVISION, 218, 34, 15, 8,
+                        ES_MARGIN
+        CONTROL         "", IDD_NB_GENERAL_TARGETPATH, 80, 2, 165, 29,
+                        WC_COMBOBOX, CBS_DROPDOWN | WS_GROUP | WS_TABSTOP |
+                        WS_VISIBLE
+    END
+END
+
+DLGTEMPLATE IDD_NB_REQUIRES_DIALOG LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Requires", IDD_NB_REQUIRES_DIALOG, 12, 6, 249, 99, NOT
+            FS_DLGBORDER | FS_BORDER | WS_VISIBLE | NOT WS_SAVEBITS
+    BEGIN
+        RTEXT           "Vendor:", -1, 2, 87, 58, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Application:", -1, 2, 73, 58, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Package ID:", -1, 2, 59, 58, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Version:", -1, 3, 45, 57, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_REQUIRES_VENDOR, 64, 87, 113, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_NB_REQUIRES_APPLICATION, 64, 73, 113, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_NB_REQUIRES_PACKAGE, 64, 59, 113, 8,
+                        ES_MARGIN
+        ENTRYFIELD      "", IDD_NB_REQUIRES_VERSIONMAJOR, 92, 45, 12, 8,
+                        ES_MARGIN
+        LISTBOX         IDD_NB_REQUIRES_LIST, 184, 3, 61, 94, LS_NOADJUSTPOS |
+                        LS_HORZSCROLL
+        PUSHBUTTON      "~Add", IDD_NB_REQUIRES_ADD, 6, 4, 40, 14
+        PUSHBUTTON      "~Remove", IDD_NB_REQUIRES_REMOVE, 49, 4, 40, 14,
+                        WS_DISABLED
+        RTEXT           "Major:", -1, 63, 45, 26, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Minor:", -1, 108, 45, 26, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_REQUIRES_VERSIONMINOR, 138, 45, 12, 8,
+                        ES_MARGIN
+        RTEXT           "Revision *:", -1, 26, 32, 63, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_REQUIRES_VERSIONREVISION, 92, 32, 12, 8,
+                        ES_MARGIN
+        AUTOCHECKBOX    "~Use shortcut", IDD_NB_REQUIRES_SHORTCUT, 21, 19,
+                        69, 10, BS_AUTOSIZE
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        LTEXT           "* Optional", -1, 104, 7, 58, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        RTEXT           "Index:", -1, 103, 19, 32, 8, WS_DISABLED
+                        PRESPARAMS PP_FONTNAMESIZE, "10.Helv"
+        ENTRYFIELD      "", IDD_NB_REQUIRES_SHORTCUT_INDEX, 138, 19, 18, 8,
+                        ES_MARGIN | WS_DISABLED
+    END
+END

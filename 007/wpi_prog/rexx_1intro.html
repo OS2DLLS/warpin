@@ -1,0 +1,57 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        REXX Introduction
+    </TITLE>
+</HEAD>
+<BODY>
+In a WarpIN installation script, any REXX code is called
+<B>before the script segment is interpreted.</B> Any REXX calls
+in the script will be replaced with the return value of the called
+function or deleted from the script if no value is returned.
+
+<P>With WarpIN's REXX support, you can therefore dynamically alter the
+contents of an installation script. If you are familiar with JavaScript:
+this can simulate the functionality of the <CODE>document.write()</CODE> method,
+but this could also be used to execute any other REXX code.
+
+<P>To use WarpIN's REXX support, you need to do two things in your script:
+
+<OL><LI><B>Define</B> REXX functions, which optionally can return a string
+which is meaningful in a WarpIN installation script.
+
+<P>REXX code is <B>defined</B> using
+<A HREF="sref_main_REXX.html"><CODE>REXX</CODE></A>
+blocks.
+
+<P><LI><B>Invoke</B> (call) the functions from the position where the dynamic string
+should be inserted. This is done using the following <B>syntax:</B>
+
+<P><CODE>=("<I>functionname</I> [<I>parameters</I>]")</CODE>
+
+<P>where <CODE><I>functionname</I></CODE> must match the function name of an
+existing <A HREF="sref_main_REXX.html"><CODE>REXX</CODE></A> element.
+The <CODE><I>parameters</I></CODE> are optional and can be parsed in the REXX
+code using the standard REXX <CODE>parse</CODE> function.
+
+</OL>If any <CODE>REXX</CODE> elements are found in the script, WarpIN will do the
+following:
+
+<OL><LI>While reading a script, WarpIN stores the REXX code sections internally
+with the function name given in the <CODE>NAME</CODE> attribute of the
+<CODE>REXX</CODE> element.
+
+<P><LI>Invoke all REXX function calls found in the script. All REXX function
+calls are replaced with the return values of the respective REXX function which
+was called. If the REXX function returned nothing, the function call is simply
+removed.
+
+<P><LI>The modified script is then parsed a second time.
+
+</OL>In other words, you can think about the
+<CODE>=(...)</CODE> sections as variable parts of the script which are only filled in
+just before the script code is being interpreted.
+<BR>
+</BODY>
+</HTML>
+

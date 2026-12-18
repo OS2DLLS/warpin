@@ -1,0 +1,56 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Automation Variables List
+    </TITLE>
+</HEAD>
+<BODY>
+This page lists additional environment variables recognized by WarpIN to
+automate the install process for a given package.
+
+<P>These variables are called "automation" because WarpIN will not modify them,
+but only recognize them if they are set when WarpIN is started.
+As a result, if you set any of these variables before starting WarpIN,
+WarpIN will change its behavior during installation.
+<BR>These variables can also be used with WIC.
+
+<P>The following automation environment variables are currently defined:
+
+<DL><DT><CODE>SET WARPIN_IFSAMEDATE={PROMPT|SKIP|OVERWRITE}</CODE>
+<BR><CODE>SET WARPIN_IFEXISTINGOLDER={PROMPT|SKIP|OVERWRITE}</CODE>
+<BR><CODE>SET WARPIN_IFEXISTINGNEWER={PROMPT|SKIP|OVERWRITE}</CODE>
+<BR><CODE>SET WARPIN_IFLOCKED={PROMPT|SKIP|UNLOCK}</CODE>
+<DD>The first three variables specify WarpIN's behavior if a file exists already,
+especially whether WarpIN will prompt the user for a response in the "File exists" dialog.
+Before WarpIN writes a file to disk, it checks whether that file exists already.
+If so, the last-write dates of the file on disk and the one in the archive are
+compared. Depending on the result, one of the three variables applies.
+<P>
+For each of them, the options have the following meaning:
+<UL><LI><CODE>PROMPT</CODE>: show the "File exists" dialog to have the user select
+an action for this file.
+<LI><CODE>SKIP</CODE>: skip the file, don't prompt.
+<LI><CODE>OVERWRITE</CODE>: overwrite the file, don't prompt.
+</UL>
+<P>The fourth variable specifies what happens if the file to be overwritten is locked
+open.
+<P>The default values are as follows:
+<PRE>SET WARPIN_IFSAMEDATE=OVERWRITE
+SET WARPIN_IFEXISTINGOLDER=OVERWRITE
+SET WARPIN_IFEXISTINGNEWER=PROMPT
+SET WARPIN_IFLOCKED=PROMPT</PRE>
+With WIC, the default value for WARPIN_IFEXISTINGNEWER and WARPIN_IFLOCKED is OVERWRITE.
+<P>
+These defaults can be changed by the user in WarpIN's "Confirmations" dialog. However,
+specifying these environment variables will override the selections in that dialog.
+
+<BR><DT><CODE>SET WARPIN_LOGFILEPATH=<I>path</I></CODE>
+<DD>This overrides the log file setting as specified in the WarpIN "Preferences"
+dialog. <CODE><I>path</I></CODE> must be the fully qualified file name of the
+WarpIN log file (for example, <CODE>C:\OS2\INSTALL\WARPIN.LOG</CODE>). The file
+is created if it doesn't exist. If it exists, new entries are appended to the bottom.
+
+</DL>
+</BODY>
+</HTML>
+

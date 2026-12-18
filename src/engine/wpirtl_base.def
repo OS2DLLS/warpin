@@ -1,0 +1,860 @@
+;
+; wpirtl.def:
+; wpirtl_base.def:
+;       module definition file for XWPRTL.DLL, the WarpIN
+;       runtime DLL.
+;
+;       XWPRTL.DLL contains the following:
+;
+;       -- All the code which is needed from src\helpers.
+;          They are listed below in the first section of
+;          this def file.
+;
+;       -- The VisualAge C++ 3.08 runtime library.
+;          Its functions are also listed below (copied
+;          from the def files in VAC's lib directory).
+;          Only the ones that are actually used are
+;          uncommented to reduce the size of the DLL.
+;
+;       -- The backend (src\wiarchive and src\libbz2).
+;          This is tricky, see below.
+;
+;       WPIRTL.DLL is shared between WARPIN.EXE, WIC.EXE, and
+;       WICPM.EXE.
+;
+;       Exporting C++ classes (such as WIArchive from the backend)
+;       from a DLL is a bit tricky, so the following approach
+;       is used:
+;
+;       1)  wpirtl_base.def contains the "manual" exports,
+;           that is, the helpers code and the VAC runtime
+;           functions.
+;
+;       2)  Whenever the C++ classes change, CPPFILT is
+;           invoked to create a temporary export file,
+;           which is then appended to wpirtl_base.def to
+;           form wpirtl.def (which is finally used for
+;           linking).
+;
+;       So, if you want to make changes to the export, edit
+;       wpirtl_base.def only, or your changes get lost.
+;
+;       Copyright (C) 2000-2009 Ulrich M”ller.
+;       This file is part of the WarpIN source package.
+;       WarpIN is free software; you can redistribute it and/or modify
+;       it under the terms of the GNU General Public License as published
+;       by the Free Software Foundation, in version 2 as it comes in the
+;       "COPYING" file of the XWorkplace main distribution.
+;       This program is distributed in the hope that it will be useful,
+;       but WITHOUT ANY WARRANTY; without even the implied warranty of
+;       MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+;       GNU General Public License for more details.
+
+LIBRARY WPIRTL INITINSTANCE TERMINSTANCE
+PROTMODE
+DATA MULTIPLE NONSHARED READWRITE LOADONCALL
+CODE LOADONCALL
+
+Description '@#OS/2 Netlabs:1.0.26#@ WarpIN runtime library (backend, helpers, C runtime)'
+
+IMPORTS
+    DOSQPROCSTATUS = DOSCALLS.154
+    DosQuerySysState = DOSCALLS.368
+
+EXPORTS
+;
+;   "MANUAL" EXPORTS FROM WPIRTL_BASE.DEF
+;   -------------------------------------
+;
+;   VAC++ runtime library
+;
+;   The following has been copied from LIB\CPPOM30.DEF in
+;   the VAC directories. These are the exports which are
+;   needed for the multi-thread library.
+;
+;   Many items have been commented out to reduce the size
+;   of the DLL. If you get unresolved externals for library
+;   functions, uncomment the respective line here.
+;
+;   The "****" marks are from the original DEF file and
+;   mark exports which are required by library startup code.
+
+;
+;   _eh_add     @101 NONAME
+;   _eh_del     @102 NONAME
+;   _dump_allocated_delta     @103 NONAME
+;   __dump_allocated_delta     @104 NONAME
+;   _tdump_allocated_delta     @105 NONAME
+;   __tdump_allocated_delta     @106 NONAME
+;   _udump_allocated_delta     @107 NONAME
+;   __udump_allocated_delta     @108 NONAME
+;   _heapchk     @109 NONAME
+;   _heapset     @110 NONAME
+;   _heap_walk     @111 NONAME
+;   _uheapchk     @112 NONAME
+;   _uheapset     @113 NONAME
+;   _uheap_walk     @114 NONAME
+;   _reg_heap     @115 NONAME
+;   _ucalloc     @116 NONAME
+;   _umalloc     @117 NONAME
+;   _udefault     @118 NONAME
+;   _uflush     @119 NONAME
+;   _upool     @120 NONAME
+;   _ucreate     @121 NONAME
+;   _uaddmem     @122 NONAME
+;   _uheapmin     @123 NONAME
+;   _uheap_check     @124 NONAME
+;   __uheap_check     @125 NONAME
+;   _udestroy     @126 NONAME
+;   _theapmin     @127 NONAME
+;   _debug_ucalloc     @128 NONAME
+;   _debug_umalloc     @129 NONAME
+;   _debug_uheapmin     @130 NONAME
+;   _debug_tfree     @131 NONAME
+;   _debug_tmalloc     @132 NONAME
+;   _debug_theapmin     @133 NONAME
+;   _debug_tcalloc     @134 NONAME
+;   _debug_trealloc     @135 NONAME
+;   _theap_check     @136 NONAME
+;   __theap_check     @137 NONAME
+;   _tdump_allocated     @138 NONAME
+;   __tdump_allocated     @139 NONAME
+;   _udump_allocated     @140 NONAME
+;   __udump_allocated     @141 NONAME
+;   _ustats     @142 NONAME
+;   _mheap     @143 NONAME
+;   _uopen     @144 NONAME
+;   _uclose     @145 NONAME
+;
+;   __cppstore     @147 NONAME
+   _PGLOBAL_PTR     @148 NONAME
+;   _cputsused                @149 NONAME ; 16 bit function
+   _critlib_except           @150 NONAME ; ****
+   _ctype     @151 NONAME
+;   _ctype_loweridx     @152 NONAME
+;   _ctype_lower     @153 NONAME
+;   _ctype_upperidx     @154 NONAME
+;   _ctype_upper     @155 NONAME
+;   _ctype_ctypeidx     @156 NONAME
+;   _ctype_cmask     @157 NONAME
+;   _ctype_mask     @158 NONAME
+;   _mb_cur_max     @159 NONAME
+;   _daylight     @160 NONAME
+   _DosSelToFlat             @161 NONAME ; **** ; 16 bit function
+   _DosFlatToSel             @162 NONAME ; **** ; 16 bit function
+   _environ                  @163 NONAME ; ****
+   _errno     @164 NONAME
+;   _fullDump     @165 NONAME
+;   __fac                     @166 NONAME ; 16 bit function
+;   _getcheused               @167 NONAME ; 16 bit function
+;   _ilog2     @168 NONAME
+;   _osmajor     @169 NONAME
+;   _osminor     @170 NONAME
+;   _osmode     @171 NONAME
+;   _timezone     @172 NONAME
+;   _threadstore     @173 NONAME
+;   _tzname     @174 NONAME
+;   _ungetchused              @175 NONAME ; 16 bit function
+   stderr     @176 NONAME
+   stdin     @177 NONAME
+   stdout     @178 NONAME
+   _callback_opt_sys     @179 NONAME
+   _CRT_init             @180 NONAME    ; ****
+   _CRT_term             @181 NONAME    ; ****
+;   _CheckIfMem     @182 NONAME
+   _EXE_Exception            @183 NONAME ; ****
+   _Exception                @184 NONAME ; ****
+;   _Flush     @185 NONAME
+;   _Fmprs     @186 NONAME
+;   _Fnprs     @187 NONAME
+;   _GetErrMsg     @188 NONAME
+;   _InitBuf     @189 NONAME
+;   _Lib_excpt     @190 NONAME
+   _PrintErrMsg          @191 NONAME    ; ****
+;   _ReleaseSem     @192 NONAME
+;   _RequestSem     @193 NONAME
+;   __EDC3216                 ;  16 bit function     @194 NONAME
+;   __EDCThunkProlog          ;  16 bit function     @195 NONAME
+;   __dofmto     @196 NONAME
+;   __doserrno     @197 NONAME
+;   __goscan     @198 NONAME
+;   __threadid     @199 NONAME
+;   _assert     @200 NONAME
+;   _atofieee     @201 NONAME
+;   _atold     @202 NONAME
+   _beginthread     @203 NONAME
+;   _clear87     @204 NONAME
+;   _control87     @205 NONAME
+;   __cputs                   ;  16 bit function     @206 NONAME
+;   _ddused     @207 NONAME
+
+;   _debug_calloc     @208 NONAME
+;   _debug_free     @209 NONAME          ; @@@
+;   _debug_heapmin     @210 NONAME
+;   _debug_malloc     @211 NONAME        ; @@@
+;   _debug_realloc     @212 NONAME       ; @@@
+
+;   _dposqnan     @213 NONAME
+;   _dump_allocated     @214 NONAME
+;   __dump_allocated     @215 NONAME
+;   _ecvt     @216 NONAME
+   _endthread     @217 NONAME
+;   _erf     @218 NONAME
+;   _erfc     @219 NONAME
+   _exception_dllinit        @220 NONAME ; ****
+   _exception_procinit       @221 NONAME ; ****
+;   _fcloseall     @222 NONAME
+;   _fcvt     @223 NONAME
+;   _floatfmt     @224 NONAME
+   _fltused     @225 NONAME
+;   _fopenused     @226 NONAME
+   _fpninit     @227 NONAME
+;   _fposqnan     @228 NONAME
+;   _fposinfi     @229 NONAME
+   _fpreset     @230 NONAME
+;   _fprintf_ansi     @231 NONAME
+   _fprintfieee     @232 NONAME
+;   _FreeFCB     @233 NONAME
+;   _freemod     @234 NONAME
+;   _fscanf_ansi     @235 NONAME
+;   _fscanfieee     @236 NONAME
+;   _fullpath     @237 NONAME
+;   _gamma     @238 NONAME
+;   _gcvt     @239 NONAME
+;   __getche                  ;  16 bit function     @240 NONAME
+;   _heap_check     @241 NONAME
+;   __heap_check     @242 NONAME
+;   _heapmin     @243 NONAME
+;   _hypot     @244 NONAME
+;   _infinity     @245 NONAME
+;   _InitFCB     @246 NONAME
+;   _internal_err     @247 NONAME
+   _itoa     @248 NONAME
+;   _j0     @249 NONAME
+;   _j1     @250 NONAME
+;   _jn     @251 NONAME
+;   _ldposqnan     @252 NONAME
+;   _ldposinfi     @253 NONAME
+;   _LHUGE_VAL     @254 NONAME
+;   _loadmod     @255 NONAME
+   _ltoa     @256 NONAME
+   _matherr                  @257 NONAME ; ****
+;   _msize     @258 NONAME
+;   _MemoryFileUsed     @259 NONAME
+;   _mig_eib_store     @260 NONAME
+;   _printf_ansi     @261 NONAME
+   _printfieee     @262 NONAME
+;   _ProfileHook16            ;  16 bit function     @263 NONAME
+;   _ProfileHook32     @264 NONAME
+;   _ProfileThrow32     @265 NONAME
+   _ProfileUnwind32     @266 NONAME
+;   _ProfileHookVAOptlink32     @267 NONAME
+   _putenv     @268 NONAME
+;   _ipmd_heap_check     @269 NONAME
+;   _rmtmp     @270 NONAME
+;   _scanf_ansi     @271 NONAME
+;   _scanfieee     @272 NONAME
+;   _setupenv     @273 NONAME
+;   _sprintf_ansi     @274 NONAME
+   _sprintfieee     @275 NONAME
+;   _sscanf_ansi     @276 NONAME
+   _sscanfieee     @277 NONAME
+;   _status87     @278 NONAME
+;   _strtodieee     @279 NONAME
+   _terminate                @280 NONAME ; ****
+;   _test_handle     @281 NONAME
+;   _tzset     @282 NONAME
+;   _ultoa     @283 NONAME
+;   __ungetch                 ;  16 bit function     @284 NONAME
+;   _vfprintfieee     @285 NONAME
+   _vprintfieee     @286 NONAME
+   _vsprintfieee     @287 NONAME
+;   _y0     @288 NONAME
+;   _y1     @289 NONAME
+;   _yn     @290 NONAME
+;   abort     @291 NONAME
+;   abs     @292 NONAME
+;   acos     @293 NONAME
+;   asctime     @294 NONAME
+;   asin     @295 NONAME
+;   atan     @296 NONAME
+;   atan2     @297 NONAME
+;   atexit     @298 NONAME
+;   atof     @299 NONAME
+   atoi     @300 NONAME
+;   atol     @301 NONAME
+;   bsearch     @302 NONAME
+;   calloc     @303 NONAME
+;   catopen     @304 NONAME
+;   catclose     @305 NONAME
+;   catgets     @306 NONAME
+;   ccsidtocs     @307 NONAME
+;   cstoccsid     @308 NONAME
+;   ceil     @309 NONAME
+;   clearerr     @310 NONAME
+;   clock     @311 NONAME
+;   cos     @312 NONAME
+;   cosh     @313 NONAME
+;   ctime     @314 NONAME
+;   difftime     @315 NONAME
+;   div     @316 NONAME
+   exit                      @317 NONAME ; ****
+;   exp     @318 NONAME
+;   fabs     @319 NONAME
+   fclose     @320 NONAME
+;   feof     @321 NONAME
+   ferror     @322 NONAME
+   fflush     @323 NONAME
+   fgetc     @324 NONAME
+;   fgetpos     @325 NONAME
+;   fgets     @326 NONAME
+;   floor     @327 NONAME
+;   fmod     @328 NONAME
+   fopen     @329 NONAME
+;   fprintf     @330 NONAME
+;   fputc     @331 NONAME
+;   fputs     @332 NONAME
+   fread     @333 NONAME
+   free                      @334 NONAME ; ****
+;   freopen     @335 NONAME
+;   frexp     @336 NONAME
+;   fscanf     @337 NONAME
+   fseek     @338 NONAME
+;   fsetpos     @339 NONAME
+   ftell     @340 NONAME
+   fwrite     @341 NONAME
+;   getc     @342 NONAME
+;   getchar     @343 NONAME
+   getenv     @344 NONAME
+;   gets     @345 NONAME
+;   gmtime     @346 NONAME
+;   isalnum     @347 NONAME
+;   isalpha     @348 NONAME
+;   iscntrl     @349 NONAME
+;   isdigit     @350 NONAME
+;   isgraph     @351 NONAME
+;   islower     @352 NONAME
+;   isprint     @353 NONAME
+;   ispunct     @354 NONAME
+;   isspace     @355 NONAME
+;   isupper     @356 NONAME
+;   isxdigit     @357 NONAME
+;   labs     @358 NONAME
+;   ldexp     @359 NONAME
+;   ldiv     @360 NONAME
+;   localeconv     @361 NONAME
+   localtime     @362 NONAME
+;   log     @363 NONAME
+;   log10     @364 NONAME
+;   longjmp     @365 NONAME
+   malloc                   @366 NONAME  ; ****
+;   mblen     @367 NONAME
+;   mbstowcs     @368 NONAME
+;   mbtowc     @369 NONAME
+;   memccpy     @370 NONAME
+;   memchr     @371 NONAME
+   memcmp     @372 NONAME
+   memcpy     @373 NONAME
+   memicmp     @374 NONAME
+   memmove     @375 NONAME
+   memset     @376 NONAME
+;   mktime     @377 NONAME
+;   modf     @378 NONAME
+;   perror     @379 NONAME
+;   pow     @380 NONAME
+;   printf     @381 NONAME
+;   putc     @382 NONAME
+;   putchar     @383 NONAME
+;   puts     @384 NONAME
+;   qsort     @385 NONAME
+;   raise     @386 NONAME
+;   rand     @387 NONAME
+   realloc     @388 NONAME
+;   remove     @389 NONAME
+   rename     @390 NONAME
+   rewind     @391 NONAME
+;   scanf     @392 NONAME
+;   setbuf     @393 NONAME
+   setjmp     @394 NONAME
+;   setlocale     @395 NONAME
+;   setvbuf     @396 NONAME
+   signal     @397 NONAME
+;   sin     @398 NONAME
+;   sinh     @399 NONAME
+;   sprintf     @400 NONAME
+;   sqrt     @401 NONAME
+;   srand     @402 NONAME
+;   sscanf     @403 NONAME
+   strcat     @404 NONAME
+   strchr     @405 NONAME
+   strcmp     @406 NONAME
+;   strcoll     @407 NONAME
+   strcpy     @408 NONAME
+;   strcspn     @409 NONAME
+   strdup                  @410 NONAME   ; ****
+;   strerror     @411 NONAME
+;   strftime     @412 NONAME
+   stricmp     @413 NONAME
+   strlen     @414 NONAME
+;   strlwr     @415 NONAME
+;   strncat     @416 NONAME
+   strncmp     @417 NONAME
+   strncpy     @418 NONAME
+   strnicmp     @419 NONAME
+   strpbrk                 @420 NONAME  ; ****
+   strrchr     @421 NONAME
+;   strspn     @422 NONAME
+   strstr     @423 NONAME
+;   strtod     @424 NONAME
+;      strtok     @425 NONAME
+;   strtol     @426 NONAME
+;   strtold     @427 NONAME
+;   strtoul     @428 NONAME
+   strupr     @429 NONAME
+;   strxfrm     @430 NONAME
+;   system     @431 NONAME
+;   tan     @432 NONAME
+;   tanh     @433 NONAME
+;   time     @434 NONAME
+;   tmpfile     @435 NONAME
+;   tmpnam     @436 NONAME
+;   tolower     @437 NONAME
+;   toupper     @438 NONAME
+;   ungetc     @439 NONAME
+;   vfprintf     @440 NONAME
+;   vprintf     @441 NONAME
+;   vsprintf     @442 NONAME
+;   wcscat     @443 NONAME
+;   wcschr     @444 NONAME
+;   wcscmp     @445 NONAME
+;   wcscpy     @446 NONAME
+;   wcscspn     @447 NONAME
+;   wcslen     @448 NONAME
+;   wcsncat     @449 NONAME
+;   wcsncmp     @450 NONAME
+;   wcsncpy     @451 NONAME
+;   wcspbrk     @452 NONAME
+;   wcsrchr     @453 NONAME
+;   wcsspn     @454 NONAME
+;   wcstombs     @455 NONAME
+;   wcswcs     @456 NONAME
+;   wctomb     @457 NONAME
+;   _chdrive     @458 NONAME
+;   _execl_ansi     @459 NONAME
+;   _execle_ansi     @460 NONAME
+;   _execlp_ansi     @461 NONAME
+;   _execlpe_ansi     @462 NONAME
+;   _exit     @463 NONAME
+;   _getdcwd     @464 NONAME
+;   _getdrive     @465 NONAME
+;   _makepath     @466 NONAME
+;   _searchenv     @467 NONAME
+;   _spawnl_ansi     @468 NONAME
+;   _spawnle_ansi     @469 NONAME
+;   _spawnlp_ansi     @470 NONAME
+;   _spawnlpe_ansi     @471 NONAME
+   _splitpath     @472 NONAME
+;   _strdate     @473 NONAME
+;   _strerror     @474 NONAME
+;   _strtime     @475 NONAME
+;   _tcalloc     @476 NONAME
+;   _tfree     @477 NONAME
+;   _tmalloc     @478 NONAME
+;   _trealloc     @479 NONAME
+   _access     @480 NONAME
+;   _cabs     @481 NONAME
+;   _cgets                    @482 NONAME ;  16 bit function
+;   _chdir     @483 NONAME
+;   _chmod     @484 NONAME
+;   _chsize     @485 NONAME
+   _close     @486 NONAME
+;   _cprintf                  ;  16 bit function     @487 NONAME
+;   _cputs                    ;  16 bit function     @488 NONAME
+;   _creat     @489 NONAME
+;   _cscanf                   ;  16 bit function     @490 NONAME
+;   _cwait     @491 NONAME
+;   _dup     @492 NONAME
+;   _dup2     @493 NONAME
+;   __eof     @494 NONAME
+;   _execl     @495 NONAME
+;   _execle     @496 NONAME
+;   _execlp     @497 NONAME
+;   _execlpe     @498 NONAME
+;   _execv     @499 NONAME
+;   _execve     @500 NONAME
+;   _execvp     @501 NONAME
+;   _execvpe     @502 NONAME
+;   _fdopen     @503 NONAME
+;   _fgetchar     @504 NONAME
+;   _filelength     @505 NONAME
+   _fileno     @506 NONAME
+   _flushall     @507 NONAME
+;   _fputchar     @508 NONAME
+   _fstat     @509 NONAME
+;   _ftime     @510 NONAME
+;   _getch                    ;  16 bit function     @511 NONAME
+;   _getche                   ;  16 bit function     @512 NONAME
+   _getcwd     @513 NONAME
+;   _getpid     @514 NONAME
+;   _isatty     @515 NONAME
+;   _kbhit                    ;  16 bit function     @516 NONAME
+;   _lfind     @517 NONAME
+;   _lsearch     @518 NONAME
+;   _lseek     @519 NONAME
+   _mkdir     @520 NONAME
+;   _onexit     @521 NONAME
+   _open     @522 NONAME
+;   _putch                    ;  16 bit function     @523 NONAME
+;   _read     @524 NONAME
+;   _rmdir     @525 NONAME
+;   _setmode     @526 NONAME
+;   _set_crt_msg_handle     @527 NONAME
+;   _sopen     @528 NONAME
+;   _spawnl     @529 NONAME
+;   _spawnle     @530 NONAME
+;   _spawnlp     @531 NONAME
+;   _spaw_spawnve     @532 NONAME
+;   _spawnvp     @533 NONAME
+;   _spawnvpe     @534 NONAME
+;   _stat     @535 NONAME
+;   strcmpi     @536 NONAME
+;   strnset     @537 NONAME
+;   strrev     @538 NONAME
+;   strset     @539 NONAME
+;   _swab     @540 NONAME
+;   _tell     @541 NONAME
+;   _tempnam     @542 NONAME
+;   _umask     @543 NONAME
+;   _ungetch                  ;  16 bit function     @544 NONAME
+   _unlink     @545 NONAME
+   _utime     @546 NONAME
+;   _wait     @547 NONAME
+   _write     @548 NONAME
+;   isblank     @549 NONAME
+;   nl_langinfo     @550 NONAME
+;   getsyntx     @551 NONAME
+;   iswalnum     @552 NONAME
+;   iswalpha     @553 NONAME
+;   iswblank     @554 NONAME
+;   iswcntrl     @555 NONAME
+;   iswdigit     @556 NONAME
+;   iswgraph     @557 NONAME
+;   iswlower     @558 NONAME
+;   iswprint     @559 NONAME
+;   iswpunct     @560 NONAME
+;   iswspace     @561 NONAME
+;   iswupper     @562 NONAME
+;   iswxdigit     @563 NONAME
+;   wctype     @564 NONAME
+;   iswctype     @565 NONAME
+;   towupper     @566 NONAME
+;   towlower     @567 NONAME
+;   wctob     @568 NONAME
+;   mbsinit     @569 NONAME
+;   mbrlen     @570 NONAME
+;   mbrtowc     @571 NONAME
+;   mbsrtowcs     @572 NONAME
+;   wcrtomb     @573 NONAME
+;   wcsrtombs     @574 NONAME
+;   wcstod     @575 NONAME
+;   wcstol     @576 NONAME
+;   wcstoul     @577 NONAME
+;   wcsstr     @578 NONAME
+;   wcstok     @579 NONAME
+;   wcscoll     @580 NONAME
+;   wcsxfrm     @581 NONAME
+;   wcswidth     @582 NONAME
+;   wcwidth     @583 NONAME
+;   strptime     @584 NONAME
+;   wcsftime     @585 NONAME
+;   _vswprintfieee     @586 NONAME
+;   vswprintf     @587 NONAME
+;   _swprintf_ansi     @588 NONAME
+;   _swprintfieee     @589 NONAME
+;   _swscanf_ansi     @590 NONAME
+;   _swscanfieee     @591 NONAME
+;   regcomp     @592 NONAME
+;   regexec     @593 NONAME
+;   regfree     @594 NONAME
+;   regerror     @595 NONAME
+;   fgetwc     @596 NONAME
+;   fgetws     @597 NONAME
+;   fputwc     @598 NONAME
+;   fputws     @599 NONAME
+;   getwc     @600 NONAME
+;   getwchar     @601 NONAME
+;   putwc     @602 NONAME
+;   putwchar     @603 NONAME
+;   ungetwc     @604 NONAME
+;   _rpmatch     @605 NONAME
+;   strfmon     @606 NONAME
+;   _csid     @607 NONAME
+;   _wcsid     @608 NONAME
+;   ismccollel     @609 NONAME
+;   strtocoll     @610 NONAME
+;   colltostr     @611 NONAME
+;   collequiv     @612 NONAME
+;   collrange     @613 NONAME
+;   collorder     @614 NONAME
+;   cclass     @615 NONAME
+;   maxcoll     @616 NONAME
+;   getmccoll     @617 NONAME
+;   getwmccoll     @618 NONAME
+;   localdtconv     @619 NONAME
+;   iconv_open     @620 NONAME
+;   iconv     @621 NONAME
+;   iconv_close     @622 NONAME
+;
+; C++ exports
+;       these are needed for C++ "new" operators to work
+;
+   __dl__FPv     @627 NONAME
+   __dl__FPvPCcUi     @628 NONAME
+   __nw__FUi     @629 NONAME
+   __nw__FUiPv     @630 NONAME
+   __nw__FUiPCcT1     @631 NONAME
+   __nw__FUiPCcT1Pv     @632 NONAME
+;
+   __vec__assign     @634 NONAME
+   __vec__copy     @635 NONAME
+   __vec__debug__delete2     @636 NONAME
+   __vec__delete2     @637 NONAME
+   __vec__new2     @638 NONAME
+   __vec__new__place     @639 NONAME
+;
+   __CatchMatch     @641 NONAME
+   __CleanupCatch     @642 NONAME
+   __CurrentException     @643 NONAME
+   __get_frame_ptr     @644 NONAME
+   __Invoke__Delete     @645 NONAME
+   __Invoke__Destructor     @646 NONAME
+   __PureVirtualCalled     @647 NONAME
+   __RestoreRegsAndJump     @648 NONAME
+   __ReThrow     @649 NONAME
+   __set_frame_ptr     @650 NONAME
+   __Throw     @651 NONAME
+;
+;   _set_mt_new_handler__FPFv_v     @653 NONAME
+;   _set_mt_terminate__FPFv_v     @654 NONAME
+;   _set_mt_unexpected__FPFv_v     @655 NONAME
+;
+;   set_new_handler__FPFv_v     @657 NONAME
+   set_terminate__FPFv_v     @658 NONAME
+;   set_unexpected__FPFv_v     @659 NONAME
+   terminate__Fv     @660 NONAME
+   unexpected__Fv     @661 NONAME
+;
+   __wDestructSOMBase     @663 NONAME
+;
+
+;
+;   Code from src\helpers
+;
+    G_pfnExcHookError     @701 NONAME
+    cnrhAllocRecords     @702 NONAME
+    cnrhClearFieldInfos     @703 NONAME
+    cnrhDateTimeDos2Win     @704 NONAME
+    cnrhFindRecordFromPoint     @705 NONAME
+    cnrhForAllRecords     @706 NONAME
+    cnrhInsertRecords     @707 NONAME
+    cnrhQuerySourceRecord     @708 NONAME
+    cnrhQueryNextSelectedRecord     @709 NONAME
+    cnrhSelectAll     @710 NONAME
+    cnrhSetFieldInfos     @711 NONAME
+    cnrhShowContextMenu     @712 NONAME
+    ctlCreateSplitWindow     @713 NONAME
+    ctlProgressBarFromStatic     @714 NONAME
+    ctlQuerySplitPos     @715 NONAME
+    ctlRegisterTooltip     @716 NONAME
+    ctlUpdateSplitWindow     @717 NONAME
+    csysLoadConfigSys     @718 NONAME
+    csysFindKey     @719 NONAME
+    csysManipulate     @720 NONAME
+    csysWriteConfigSys     @721 NONAME
+    dlghCreateDlg     @722 NONAME
+    dlghMessageBox     @723 NONAME
+    doshCreatePath     @724 NONAME
+    doshCreateTempFileName     @725 NONAME
+    doshDeleteDir     @726 NONAME
+    doshEnumDrives     @727 NONAME
+    exehClose     @728 NONAME
+    exehOpen     @729 NONAME
+    exehQueryBldLevel     @730 NONAME
+    doshExecVIO     @731 NONAME
+    doshGetChar     @732 NONAME
+    doshIsValidFileName     @733 NONAME
+    doshIsWarp4     @734 NONAME
+    doshMakeRealName     @735 NONAME
+    doshQueryBootDrive     @736 NONAME
+    doshQueryDirExist     @737 NONAME
+    doshQueryDiskFree     @738 NONAME
+    doshQueryPathSize     @739 NONAME
+    doshQuerySysErrorMsg     @740 NONAME
+    doshQuickStartSession     @741 NONAME
+    doshLoadTextFile     @742 NONAME
+    doshSetCurrentDir     @743 NONAME
+    doshSetPathAttr     @744 NONAME
+    doshWriteTextFile     @745 NONAME
+    dtGetULongTime     @746 NONAME
+    excHandlerLoud     @747 NONAME
+    excRegisterHooks     @748 NONAME
+    lstAppendItem     @749 NONAME
+    lstCountItems     @750 NONAME
+    lstCreate     @751 NONAME
+    lstFree     @752 NONAME
+    lstQueryFirstNode     @753 NONAME
+    lstRemoveItem     @754 NONAME
+    prc16FindProcessFromName     @755 NONAME
+    prc16FreeInfo     @756 NONAME
+    prc16GetInfo     @757 NONAME
+    prfhQueryKeysForApp     @758 NONAME
+    prfhQueryProfileData     @759 NONAME
+    reshWriteResourceToFile     @760 NONAME
+    strhCount     @761 NONAME
+    nlsDateTime     @762 NONAME
+    strhExtract     @763 NONAME
+    nlsFileDate     @764 NONAME
+    nlsFileTime     @765 NONAME
+    strhFindAttribValue     @766 NONAME
+    strhFindEOL     @767 NONAME
+    strhFindNextLine     @768 NONAME
+    strhFindWord     @769 NONAME
+    strhFindReplace     @770 NONAME
+    strhGetBlock     @771 NONAME
+    strhGetNumAttribValue     @772 NONAME
+    strhGetTextAttr     @773 NONAME
+    strhins     @774 NONAME
+    strhIsDecimal     @775 NONAME
+    doshMatch     @776 NONAME
+    strhSubstr     @777 NONAME
+    nlsThousandsDouble     @778 NONAME
+    nlsThousandsULong     @779 NONAME
+    strhdup     @780 NONAME
+    strhistr     @781 NONAME
+    strhncpy0     @782 NONAME
+    thrCreate     @783 NONAME
+    thrKill     @784 NONAME
+    thrQueryID     @785 NONAME
+    thrRunSync     @786 NONAME
+    tmfGetMessage     @787 NONAME
+    txvConvertFromHTML     @788 NONAME
+    txvRegisterTextView     @789 NONAME
+    txvReplaceWithTextView     @790 NONAME
+    txvStripLinefeeds     @791 NONAME
+    winhEnableDlgItem     @792 NONAME
+    winhAddToTasklist     @793 NONAME
+    winhAdjustControls     @794 NONAME
+    winhCenterWindow     @795 NONAME
+    winhCreateHelp     @796 NONAME
+    winhCreateStdWindow     @797 NONAME
+    winhDestroyHelp     @798 NONAME
+    winhLboxSelectAll     @799 NONAME
+    winhQueryWPSClass     @800 NONAME
+    winhQueryWPSClassList     @801 NONAME
+    winhQueryWindowText     @802 NONAME
+    winhRegisterClass     @803 NONAME
+    winhResetWPS     @804 NONAME
+    winhRestoreWindowPos     @805 NONAME
+    winhSaveWindowPos     @806 NONAME
+    winhSetControlsFont     @807 NONAME
+    winhSetWindowFont     @808 NONAME
+    xstrcat     @809 NONAME
+    xstrcatc     @810 NONAME
+    xstrClear     @811 NONAME
+    xstrcpy     @812 NONAME
+    xstrFindReplace     @813 NONAME
+    xstrInit     @814 NONAME
+    xstrInitCopy     @815 NONAME
+    xstrFindWord     @816 NONAME
+    xstrReserve     @817 NONAME
+    xstrrpl     @818 NONAME
+; new items with 0.9.14
+    lstInit                 @819 NONAME
+    lstRemoveNode           @820 NONAME
+    lstNodeFromItem         @821 NONAME
+    lstQueryLastNode        @822 NONAME
+    lstClear                @823 NONAME
+    lstInsertItemBefore     @824 NONAME
+    treeInit                @825 NONAME
+    treeInsert              @826 NONAME
+    treeFirst               @827 NONAME
+    treeNext                @828 NONAME
+; new items with 0.9.16
+    eaFreeBinding           @829 NONAME
+    eaFreeList              @830 NONAME
+;    eaHFileQueryTotalSize   @831 NONAME
+    eaPathQueryTotalSize    @832 NONAME
+    eaHFileReadAll          @833 NONAME
+    eaPathReadAll           @834 NONAME
+    eaHFileReadOneByIndex   @835 NONAME
+    eaPathReadOneByIndex    @836 NONAME
+    eaHFileReadOneByName    @837 NONAME
+    eaPathReadOneByName     @838 NONAME
+    eaHFileWriteAll         @839 NONAME
+    eaPathWriteAll          @840 NONAME
+    eaHFileWriteOne         @841 NONAME
+    eaPathWriteOne          @842 NONAME
+    eaPathDeleteOne         @843 NONAME
+    eaQueryEAType           @844 NONAME
+    eaCreatePSZFromBinding  @845 NONAME
+    eaCreateBindingFromPSZ  @846 NONAME
+    eaQueryMVCount          @847 NONAME
+    eaQueryMVItem           @848 NONAME
+    eaCreatePSZFromMVBinding @849 NONAME
+    eaCreateMVBindingFromPSZ @850 NONAME
+    eahWriteStringEA         @851 NONAME
+    eahReadStringEA          @852 NONAME
+; new items with 0.9.18
+    dlghFormatDlg           @853 NONAME
+    winhSetPresColor        @854 NONAME
+    winhSetWaitPointer      @855 NONAME
+    winhQueryPresColor      @856 NONAME
+    ctlMakeCheckboxContainer @857 NONAME
+    dlghSetNextFocus        @858 NONAME
+    dlghSetPrevFocus        @859 NONAME
+    dlghEnter               @860 NONAME
+    dlghProcessMnemonic     @861 NONAME
+    doshMyTID               @862 NONAME
+    nlsInitStrings          @863 NONAME
+    nlsGetString            @864 NONAME
+    thrFindThread           @865 NONAME
+    encFindIdForCodepage    @866 NONAME
+    lstQuickSort            @867 NONAME
+;    kHeapDbgException       @868 NONAME
+; new items with 0.9.20
+    encicmp                 @869 NONAME
+; new items with 1.0.1
+    winhInitGlobals         @870 NONAME
+    nlsDateTime2            @871 NONAME
+    nlsQueryCountrySettings @872 NONAME
+; new items with 1.0.16
+    appOpenURL              @873 NONAME
+; new items with 1.0.21
+    doshForAllFiles         @874 NONAME
+; new items with 1.0.25
+    winhSleep               @875 NONAME
+    xstrPrintf              @876 NONAME
+
+;
+;   LIBBZ2
+;
+;   Exports from src\libbz2. These do not have to be exported
+;   because only the backend uses them, which is in the DLL
+;   anyway.
+;
+;BZ2_bzCompress
+;BZ2_bzCompressEnd
+;BZ2_bzCompressInit
+;BZ2_bzDecompress
+;BZ2_bzDecompressEnd
+;BZ2_bzDecompressInit
+
+;   AUTOMATIC EXPORTS CREATED BY CPPFILT
+;   ------------------------------------
+;
+;   The following is from CPPFILT, invoked upon
+;   the backend code (wiarchive.lib). This is sick
+;   and only present in wpirtl.def.
+;
+
+

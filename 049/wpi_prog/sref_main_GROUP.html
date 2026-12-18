@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<TITLE>
+        &lt;GROUP&gt; ... &lt;/GROUP&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+		Der optionale <code>GROUP</code>-Block beschreibt eine <b>Gruppe von Paketen</b>.
+		<P>Dies kann nur auf der Root-Ebene im Skript, d.h. im <code><a href="sref_1_WARPIN.html">WARPIN</a></code>-Block, angegeben werden. Auf der Seite &quot;<a href="intro_3scripts.html">Installationsskripte</a>&quot; finden Sie eine šbersicht, wo dieses Element platziert werden sollte.
+		<P>Elemente, die zur gleichen Gruppe geh”ren, werden in der Baumansicht auf der Seite &quot;Container&quot; unterhalb des Gruppenelements angezeigt. Der Benutzer kann die Gruppe „hnlich den Baumansichten der Workplace Shell ein- und ausblenden.
+<P>Hinweis: Gruppen werden w„hrend des eigentlichen Installationsprozesses nicht bewertet. Es gibt kein entsprechendes Konzept in der Archivdatei, und auch Gruppen werden nicht in der globalen Datenbank der installierten Pakete gespeichert. All dies basiert nur auf Paketen.
+<P>Der einzige Zweck von Gruppen besteht darin, dem Benutzer auf der Seite &quot;Container&quot; einen visuellen Hinweis darauf zu geben, daá bestimmte Pakete „hnliche Eigenschaften aufweisen, und ihm zu erm”glichen, eine Gruppe von Paketen auf einmal auszuw„hlen.
+<P>Sie k”nnen beliebig viele Gruppen angeben, d.h. keine Gruppe, eine Gruppe oder mehrere Gruppen. Sie k”nnen auch <code>GROUP</code>-Bl”cke verschachteln. Sie k”nnen jedoch nicht angeben, daá ein Paket in mehreren Gruppen gleichzeitig erscheinen soll. Dies wird zwar nicht berprft, fhrt aber auf jeden Fall zu Problemen.<P><B>Syntax:</B>
+		<PRE>&lt;GROUP
+    TITLE="<I>Titel</I>"
+    EXPANDED="{YES|NO}"
+&gt;
+    <A HREF="sref_main_PCK.html">&lt;PCK ...&gt; ... &lt;/PCK&gt;</A>
+    ...
+&lt;/GROUP&gt;
+</PRE>
+		Zwischen den Tags <code>&lt;GROUP&gt;</code> und <code>&lt;/GROUP&gt;</code> mssen Sie mindestens ein <code>&lt;<a href="sref_main_PCK.html">PCK</a>&gt;</code>-Element fr die Pakete angeben, die in dieser Gruppe enthalten sein sollen.
+		<P><B>Attribute:</B>
+		<DL>
+<BR><DT><CODE>TITLE="<I>Titel</I>"</CODE>
+<DD>Erforderlich. Hiermit wird der Titel der Gruppe angegeben, wie er auf der Containerseite von WarpIN angezeigt wird. Dies wird nur fr diese Anzeige verwendet und nicht irgendwo gespeichert (da Gruppen gar nicht erst gespeichert werden).<BR>
+			<DT><CODE>EXPANDED="{YES|NO}"</CODE>
+<DD>Optional. Wenn <code>EXPANDED=&quot;YES&quot;</code> angegeben ist, wird die Gruppe zun„chst in der Baumansicht der Seite &quot;Container&quot; aufgeklappt. Andernfalls (<code>EXPANDED=&quot;NO&quot;</code>, der Standardwert) wird es komprimiert, d.h. der Benutzer muá die Taste &quot;+&quot; drcken, um die Pakete der Gruppe anzuzeigen.
+</DL>
+
+<P>Beachten Sie, daá es fr das Element <code>&lt;GROUP&gt;</code> keine weiteren Attribute gibt. Pfade, Indizes, Selektionen usw. werden fr jedes Paket einzeln gepflegt.
+
+		<P>Der Auswahlzustand der Gruppe h„ngt ausschlieálich vom Auswahlzustand der Pakete ab, die in dieser Gruppe enthalten sind. Das heiát, wenn der Benutzer eine Gruppe ausw„hlt/abw„hlt, werden alle Pakete in ihr ausgew„hlt/abgew„hlt. Wenn der Benutzer ein Paket ausw„hlt/abw„hlt, wird der Markierungsstatus der Gruppe, zu der das Paket geh”rt, automatisch aktualisiert. Wenn Sie m”chten, daá alle Pakete einer Gruppe zun„chst ausgew„hlt werden, mssen Sie <code>SELECT=&quot;YES&quot;</code> mit dem offenen <code>PCK</code>-Tag jedes Pakets in der Gruppe angeben.<br>
+		
+		
+		
+	</BODY>
+</HTML>
+

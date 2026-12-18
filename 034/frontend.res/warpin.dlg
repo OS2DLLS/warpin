@@ -1,0 +1,407 @@
+#ifndef OS2_INCLUDED
+   #include <os2.h>
+#endif
+DLGINCLUDE 1 "D:\cvs\warpin\001\frontend.res\dlgids.h"
+
+DLGTEMPLATE ID_WID_DRIVEINFO LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Informaci¢n de las unidades", ID_WID_DRIVEINFO, 315, -66, 148, 108,
+            FS_ICON | FS_ACCELTABLE, FCF_TITLEBAR
+    BEGIN
+        CONTAINER       ID_WIDI_DRIVECNR, 5, 3, 140, 99, CCS_MULTIPLESEL |
+                        CCS_READONLY | WS_GROUP
+                        PRESPARAMS PP_BACKGROUNDCOLOR, 0x00FFFFFFL
+    END
+END
+
+DLGTEMPLATE ID_WID_PRODUCTINFO LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WarpIN", ID_WID_PRODUCTINFO, 22, 6, 270, 152, FS_SCREENALIGN,
+            FCF_SYSMENU | FCF_TITLEBAR
+            PRESPARAMS PP_BACKGROUNDCOLOR, 0x00FFFFFFL
+    BEGIN
+        CONTROL         IDB_WARPINLOGO, -1, 5, 124, 23, 16, WC_STATIC,
+                        SS_BITMAP | WS_GROUP | WS_VISIBLE
+        CONTROL         "", ID_WIDI_INFOTEXT, 5, 24, 257, 96, WC_MLE,
+                        MLS_READONLY | MLS_WORDWRAP | MLS_VSCROLL | WS_GROUP |
+                        WS_TABSTOP | WS_VISIBLE
+                        PRESPARAMS PP_BACKGROUNDCOLOR, 0x00FFFFFFL
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        DEFPUSHBUTTON   "~Bien", DID_OK, 5, 6, 75, 12
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        PUSHBUTTON      "~Cancelar", DID_CANCEL, 86, 6, 75, 12
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+    END
+END
+
+DLGTEMPLATE ID_WID_INSTALLING_STATUS LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WarpIN: instalando...", ID_WID_INSTALLING_STATUS, 95, 24, 220,
+            129, , FCF_SYSMENU | FCF_TITLEBAR | FCF_NOBYTEALIGN
+    BEGIN
+        LTEXT           "Actualmente instalando...", ID_WIDI_INFOTEXT, 10, 115, 200,
+                        8, DT_WORDBREAK
+        LTEXT           "Paquete actual:", ID_WIDI_CURPCKTXT, 10, 101, 65,
+                        8
+        LTEXT           "Espere...", ID_WIDI_CURPCKTITLE, 80, 101, 120, 8
+        LTEXT           "Espere...", ID_WIDI_CURPCKCOUNT, 80, 93, 120, 8
+        LTEXT           "Archivo actual:", ID_WIDI_CURFILETXT, 10, 81, 65, 8
+        LTEXT           "Espere...", ID_WIDI_CURFILENAME, 80, 81, 120, 8
+        LTEXT           "Espere...", ID_WIDI_CURFILECOUNT, 80, 73, 120, 8
+        LTEXT           "Directorio de destino:", ID_WIDI_TARGETPATHTXT, 10, 61,
+                        65, 8
+        LTEXT           "Espere...", ID_WIDI_TARGETPATHDIR, 80, 61, 120, 8
+        LTEXT           "Espere...", ID_WIDI_TARGETPATHFREE, 80, 53, 120, 8
+        LTEXT           "Tiempo:", ID_WIDI_TIMETXT, 10, 43, 65, 8
+        LTEXT           "00:00:00", ID_WIDI_TIMEELAPSED, 80, 43, 120, 8
+        LTEXT           " ", ID_WIDI_TIMELEFT, 80, 35, 120, 8
+        CONTROL         "", ID_WIDI_PROGRESSBAR, 10, 20, 200, 12, WC_STATIC,
+                        SS_FGNDFRAME | WS_GROUP | WS_VISIBLE
+                        PRESPARAMS PP_FOREGROUNDCOLOR, 0x00FF0000L
+        PUSHBUTTON      "Abortar la instalaci¢n...", DID_CANCEL, 105, 4, 105, 12
+    END
+END
+
+DLGTEMPLATE ID_WID_DATABASETHREAD LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Estado de la base de datos", ID_WID_DATABASETHREAD, 12, -16, 243, 150, ,
+            FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        LTEXT           "Aplicaci¢n:", -1, 5, 138, 75, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        LTEXT           "Error", ID_WIDI_DBT_APPLICATION, 90, 138, 150, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        LTEXT           "Paquete actual:", -1, 5, 129, 75, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        LTEXT           "Error", ID_WIDI_DBT_PACKAGE, 90, 129, 150, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        LTEXT           "Archivo actual:", -1, 5, 120, 75, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        LTEXT           "Error", ID_WIDI_DBT_FILE, 90, 120, 150, 8
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        CONTROL         "", ID_WIDI_DBT_PROGRESSBAR, 5, 105, 230, 12,
+                        WC_STATIC, SS_FGNDFRAME | WS_GROUP | WS_VISIBLE
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        LTEXT           "Informe:", -1, 5, 93, 105, 8, NOT WS_GROUP
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        CONTROL         "", ID_WIDI_DBT_REPORTMLE, 5, 27, 230, 66, WC_MLE,
+                        MLS_READONLY | MLS_WORDWRAP | MLS_HSCROLL |
+                        MLS_VSCROLL | WS_TABSTOP | WS_VISIBLE
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        DEFPUSHBUTTON   "~Cancelar", DID_CANCEL, 5, 6, 75, 12
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        PUSHBUTTON      "~Guardar informe como...", ID_WIDI_DBT_SAVEREPORTAS, 90,
+                        6, 75, 12
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+    END
+END
+
+DLGTEMPLATE ID_WID_CONFIRMDEINSTALL LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WarpIN: desinstalar paquetes", ID_WID_CONFIRMDEINSTALL, 25, 3,
+            260, 198, , FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        LTEXT           "Se desinstalar n los siguientes paquetes:", -1,
+                        5, 183, 205, 8
+        LISTBOX         ID_WIDI_CFD_PACKAGESLIST, 5, 156, 250, 28
+        AUTOCHECKBOX    "Suprimir archivos:", ID_WIDI_CFD_DELETEFILES, 5, 146,
+                        200, 8
+        LISTBOX         ID_WIDI_CFD_FILESLIST, 15, 118, 239, 27,
+                        LS_NOADJUSTPOS
+        AUTOCHECKBOX    "~Deshacer configuraci¢n:", ID_WIDI_CFD_UNDOCONFIG, 5,
+                        106, 180, 9
+        CONTAINER       ID_WIDI_CFD_CONFIGCNR, 16, 24, 238, 82,
+                        CCS_MULTIPLESEL | WS_GROUP
+        DEFPUSHBUTTON   "~Bien", DID_OK, 6, 6, 65, 12
+        PUSHBUTTON      "~Cancelar", DID_CANCEL, 80, 6, 65, 12
+    END
+END
+
+DLGTEMPLATE ID_WID_ENTERVARIABLE LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WarpIN: introducir variable", ID_WID_ENTERVARIABLE, 12, 6, 190, 84, ,
+            FCF_SYSMENU | FCF_TITLEBAR
+    BEGIN
+        LTEXT           "Se ha encontrado en la secuencia de instalaci¢n una"
+                        " referencia a una variable que no est  definida. "
+                        "Por favor, introduzca un valor para dicha variable.",
+                        ID_WIDI_EV_INFOTEXT, 5, 48, 181, 32, DT_WORDBREAK
+        LTEXT           "que sustituir", ID_WIDI_EV_SETTEXT, 5, 39, 179, 8
+        ENTRYFIELD      "", ID_WIDI_EV_ENTRYFIELD, 22, 26, 160, 8, ES_MARGIN
+        DEFPUSHBUTTON   "~Bien", DID_OK, 5, 6, 50, 12
+        PUSHBUTTON      "~Cancelar instalaci¢n", DID_CANCEL, 58, 6, 85, 12
+    END
+END
+
+DLGTEMPLATE ID_WID_FILELOCKED PRELOAD MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WarpIN: archivo bloqueado", ID_WID_FILELOCKED, 10, 12, 273, 124,
+            FS_NOMOVEWITHOWNER, FCF_SYSMENU | FCF_TITLEBAR | FCF_NOBYTEALIGN
+    BEGIN
+        LTEXT           "No se puede sobreescribir el archivo ®%1¯ porque lo"
+                        " est  utilizando otro proceso.", ID_WIDI_EXISTS_TXT1, 5, 100,
+                        235, 18, DT_WORDBREAK
+        LTEXT           "Archivo instalado:", -1, 5, 90, 105, 8
+        LTEXT           "0/0/1998", ID_WIDI_EXISTS_DATEOLD, 115, 90, 40, 8
+        LTEXT           "00:00:00", ID_WIDI_EXISTS_TIMEOLD, 160, 90, 45, 8
+        RTEXT           "0", ID_WIDI_EXISTS_SIZEOLD, 210, 90, 30, 8
+        LTEXT           "bytes", -1, 245, 90, 25, 8
+        LTEXT           "Archivo por instalar:", -1, 5, 82, 105, 8
+        LTEXT           "0/0/1998", ID_WIDI_EXISTS_DATENEW, 115, 82, 40, 8
+        LTEXT           "00:00:00", ID_WIDI_EXISTS_TIMENEW, 160, 82, 45, 8
+        RTEXT           "0", ID_WIDI_EXISTS_SIZENEW, 210, 82, 30, 8
+        LTEXT           "bytes", -1, 245, 82, 25, 8
+        LTEXT           "que sustituir", ID_WIDI_EXISTS_INFOTEXT, 5, 72,
+                        260, 8
+                        PRESPARAMS PP_FOREGROUNDCOLOR, 0x00FF0000L
+        GROUPBOX        "Acci¢n", -1, 6, 22, 258, 46
+        AUTORADIOBUTTON "~Omitir este archivo", ID_WIDI_EXISTS_SKIP, 10, 52, 180,
+                        8, WS_TABSTOP
+        AUTORADIOBUTTON "~Reintentar (intente desbloquear el archivo por sus propios medios)",
+                        ID_WIDI_LOCKED_RETRY, 10, 44, 235, 8, WS_TABSTOP
+        AUTORADIOBUTTON "~Desbloquear (DosReplaceModule)", ID_WIDI_LOCKED_UNLOCK,
+                        10, 36, 235, 8, WS_TABSTOP
+        AUTORADIOBUTTON "Desbloquear ~todos (DosReplaceModule)",
+                        ID_WIDI_LOCKED_UNLOCKALL, 10, 28, 235, 8, WS_TABSTOP
+        DEFPUSHBUTTON   "~Bien", DID_OK, 5, 6, 65, 12
+        PUSHBUTTON      "~Cancelar la instalaci¢n", DID_CANCEL, 84, 6, 105, 12
+    END
+END
+
+DLGTEMPLATE ID_WID_UPGRADE LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WarpIN", ID_WID_UPGRADE, 22, 6, 270, 152, FS_SCREENALIGN,
+            FCF_SYSMENU | FCF_TITLEBAR
+            PRESPARAMS PP_BACKGROUNDCOLOR, 0x00FFFFFFL
+    BEGIN
+        CONTROL         IDB_WARPINLOGO, -1, 5, 124, 23, 16, WC_STATIC,
+                        SS_BITMAP | WS_GROUP | WS_VISIBLE
+        CONTROL         "", ID_WIDI_INFOTEXT, 5, 24, 257, 96, WC_MLE,
+                        MLS_READONLY | MLS_WORDWRAP | MLS_VSCROLL | WS_GROUP |
+                        WS_TABSTOP | WS_VISIBLE
+                        PRESPARAMS PP_BACKGROUNDCOLOR, 0x00FFFFFFL
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        DEFPUSHBUTTON   "~Actualizar el existente", ID_WIDI_NEXTBUTTON, 5, 6, 75,
+                        12
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        PUSHBUTTON      "~Inhabilitar el existente", ID_WIDI_CANCELBUTTON, 86, 6, 75,
+                        12
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+        PUSHBUTTON      "~Cancelar", DID_CANCEL, 168, 6, 75, 12
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans"
+    END
+END
+
+DLGTEMPLATE ID_WID_FILEEXISTS PRELOAD MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WarpIN: ­el archivo ya existe!", ID_WID_FILEEXISTS, 10, 6, 273, 132,
+            FS_NOMOVEWITHOWNER, FCF_SYSMENU | FCF_TITLEBAR | FCF_NOBYTEALIGN
+    BEGIN
+        LTEXT           "El archivo
+®%1¯ ya existe en el directorio ®%2¯",
+                        ID_WIDI_EXISTS_TXT1, 5, 111, 235, 18, DT_WORDBREAK
+        LTEXT           "Archivo instalado:", -1, 5, 99, 105, 8
+        LTEXT           "0/0/1998", ID_WIDI_EXISTS_DATEOLD, 115, 99, 40, 8
+        LTEXT           "00:00:00", ID_WIDI_EXISTS_TIMEOLD, 160, 99, 45, 8
+        RTEXT           "0", ID_WIDI_EXISTS_SIZEOLD, 210, 99, 30, 8
+        LTEXT           "bytes", -1, 245, 99, 25, 8
+        LTEXT           "Archivo por instalar:", -1, 5, 90, 105, 8
+        LTEXT           "0/0/1998", ID_WIDI_EXISTS_DATENEW, 115, 90, 40, 8
+        LTEXT           "00:00:00", ID_WIDI_EXISTS_TIMENEW, 160, 90, 45, 8
+        RTEXT           "0", ID_WIDI_EXISTS_SIZENEW, 210, 90, 30, 8
+        LTEXT           "bytes", -1, 245, 90, 25, 8
+        LTEXT           "que sustituir", ID_WIDI_EXISTS_INFOTEXT, 5, 78,
+                        260, 8
+                        PRESPARAMS PP_FOREGROUNDCOLOR, 0x00FF0000L
+        GROUPBOX        "Acci¢n", -1, 5, 45, 260, 30
+        AUTORADIOBUTTON "~Omitir este archivo", ID_WIDI_EXISTS_SKIP, 10, 57, 180,
+                        10, WS_TABSTOP
+        AUTORADIOBUTTON "~Sobreescribir el archivo existente con el nuevo",
+                        ID_WIDI_EXISTS_RENAME, 10, 48, 235, 10, WS_TABSTOP
+        PUSHBUTTON      "~Preferencias...", ID_WIMI_PREFERENCES, 5, 24, 115,
+                        12
+        DEFPUSHBUTTON   "~Bien", DID_OK, 5, 6, 65, 12
+        PUSHBUTTON      "~Cancelar la instalaci¢n", DID_CANCEL, 80, 6, 105, 12
+    END
+END
+
+DLGTEMPLATE ID_WID_CONFIGURINGSTATUS LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "T¡tulo del cuadro de di logo", ID_WID_CONFIGURINGSTATUS, 75, 68, 239, 25,
+            WS_SYNCPAINT, FCF_NOBYTEALIGN
+    BEGIN
+        ICON            ID_ICON, -1, 5, 7, 20, 16, WS_GROUP
+        CTEXT           "WarpIN", ID_WIDI_INFOTEXT, 32, 2, 206, 22,
+                        DT_VCENTER
+                        PRESPARAMS PP_FONTNAMESIZE, "9.WarpSans Bold"
+    END
+END
+
+DLGTEMPLATE ID_WID_DEPENDENCIES LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Violaci¢n de dependencias", ID_WID_DEPENDENCIES, 22, 22, 316, 164,
+            NOT WS_SAVEBITS, FCF_SYSMENU | FCF_TITLEBAR | FCF_NOBYTEALIGN
+    BEGIN
+        LTEXT           "Los paquetes que ha designado para desinstalar son "
+                  	"necesarios para otros paquetes de la base de datos."
+                        " Se encontraron las siguientes dependencias:",
+                        -1, 6, 142, 298, 18, DT_WORDBREAK
+        LTEXT           "El paquete seleccionado...", -1, 8, 132, 110, 8
+        RTEXT           "... es necesario para ...", -1, 200, 132, 110, 8
+        CONTAINER       ID_WIDI_PACKAGESCNR, 8, 38, 301, 90, CCS_EXTENDSEL
+                        PRESPARAMS PP_BACKGROUNDCOLOR, 0x00FFFFFFL
+        PUSHBUTTON      "~Ignorar...", DID_OK, 6, 20, 80, 12
+        LTEXT           "Ignorar estas dependencias y desinstalar igualmente", -1,
+                        92, 20, 218, 12, DT_VCENTER
+        DEFPUSHBUTTON   "~Cancelar", DID_CANCEL, 6, 6, 80, 12
+        LTEXT           "No desinstalar (recomendado)", -1, 92, 6, 218,
+                        12, DT_VCENTER
+    END
+END
+
+DLGTEMPLATE ID_WID_DB_LEFT_PACKAGES LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Base de datos de WarpIN", ID_WID_DB_LEFT_PACKAGES, 100, 2, 212, 200,
+            NOT FS_DLGBORDER | NOT WS_SAVEBITS, FCF_NOBYTEALIGN
+    BEGIN
+        LTEXT           "Paquetes", ID_WIDI_HEADING, 9, 188, 199, 8,
+                        DT_VCENTER | DT_MNEMONIC
+        CONTAINER       ID_WIDI_PACKAGESCNR, 9, 48, 199, 138, CCS_EXTENDSEL
+                        PRESPARAMS PP_BACKGROUNDCOLOR, 0x00FFFFFFL
+        LTEXT           "Autor:", ID_WIDI_DB_AUTHOR_TXT, 8, 34, 75, 8
+        LTEXT           "Texto", ID_WIDI_DB_AUTHOR, 94, 34, 115, 8
+        LTEXT           "N£mero de versi¢n:", ID_WIDI_DB_VERSION_TXT, 8, 26, 75,
+                        8
+        LTEXT           "Texto", ID_WIDI_DB_VERSION, 94, 26, 115, 8
+        LTEXT           "Fecha de instalaci¢n:", ID_WIDI_DB_INSTALLDATE_TXT, 8,
+                        18, 75, 8
+        LTEXT           "Texto", ID_WIDI_DB_INSTALLDATE, 94, 18, 115, 8
+        LTEXT           "Directorio destino:", ID_WIDI_DB_TARGETDIR_TXT, 8, 10,
+                        75, 8
+        LTEXT           "Texto", ID_WIDI_DB_TARGETDIR, 94, 10, 115, 8
+        LTEXT           "Archivos:", ID_WIDI_DB_FILES_TXT, 8, 2, 75, 8
+        LTEXT           "Texto", ID_WIDI_DB_FILES, 94, 2, 115, 8
+    END
+END
+
+DLGTEMPLATE ID_WID_DB_RIGHT_LIST LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Lista de archivos", ID_WID_DB_RIGHT_LIST, 100, 2, 212, 200, NOT
+            FS_DLGBORDER | NOT WS_SAVEBITS, FCF_NOBYTEALIGN
+    BEGIN
+        LTEXT           "Paquete seleccionado", ID_WIDI_HEADING, 6, 188, 200, 8,
+                        DT_VCENTER
+        LTEXT           "Directorio destino:", ID_WIDI_TARGETPATHTXT, 6, 176,
+                        120, 8, NOT WS_GROUP
+        LTEXT           "", ID_WIDI_TARGETPATHDIR, 6, 168, 200, 8,
+                        DT_WORDBREAK | NOT WS_GROUP
+        CONTAINER       ID_WIDI_PACKAGESCNR, 6, 6, 200, 158, CCS_EXTENDSEL
+                        PRESPARAMS PP_BACKGROUNDCOLOR, 0x00FFFFFFL
+    END
+END
+
+DLGTEMPLATE ID_WID_PREFERENCES PRELOAD MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WarpIN: preferencias", ID_WID_PREFERENCES, 32, 54, 274, 152,
+            FS_NOMOVEWITHOWNER, FCF_SYSMENU | FCF_TITLEBAR | FCF_NOBYTEALIGN
+    BEGIN
+        GROUPBOX        "Si el archivo ya existe...", -1, 6, 67, 262, 82
+        GROUPBOX        "y es m s ~antiguo", -1, 12, 107, 122,
+                        34, DT_MNEMONIC
+        AUTORADIOBUTTON "Mostrar di logo de confirmaci¢n", ID_WID_EXISTOLDER_PROMPT,
+                        18, 125, 110, 8, WS_TABSTOP
+        AUTORADIOBUTTON "Siempre sobreescribir", ID_WID_EXISTOLDER_OVERWRITE,
+                        18, 117, 110, 8, WS_TABSTOP
+        AUTORADIOBUTTON "Siempre omitir el archivo", ID_WID_EXISTOLDER_SKIP, 18, 109,
+                        110, 8, WS_TABSTOP
+        GROUPBOX        "y tiene la ~misma fecha", -1, 140, 107,
+                        122, 34, DT_MNEMONIC
+        AUTORADIOBUTTON "Mostrar di logo de confirmaci¢n", ID_WID_EXISTSAME_PROMPT,
+                        146, 125, 110, 8, WS_TABSTOP
+        AUTORADIOBUTTON "Siempre sobreescribir", ID_WID_EXISTSAME_OVERWRITE,
+                        146, 117, 110, 8, WS_TABSTOP
+        AUTORADIOBUTTON "Siempre omitir el archivo", ID_WID_EXISTSAME_SKIP, 146, 109,
+                        110, 8, WS_TABSTOP
+        GROUPBOX        "y es m s ~reciente", -1, 12, 71, 122, 34,
+                        DT_MNEMONIC
+        AUTORADIOBUTTON "Mostrar di logo de confirmaci¢n", ID_WID_EXISTNEWER_PROMPT,
+                        18, 89, 110, 8, WS_TABSTOP
+        AUTORADIOBUTTON "Siempre sobreescribir", ID_WID_EXISTNEWER_OVERWRITE,
+                        18, 81, 110, 8, WS_TABSTOP
+        AUTORADIOBUTTON "Siempre omitir el archivo", ID_WID_EXISTNEWER_SKIP, 18, 73,
+                        111, 8, WS_TABSTOP
+        GROUPBOX        "y est  ~bloqueado", -1, 140, 71, 122, 34, DT_MNEMONIC
+        AUTORADIOBUTTON "Mostrar di logo de confirmaci¢n", ID_WID_LOCKED_PROMPT,
+                        146, 89, 110, 8, WS_TABSTOP
+        AUTORADIOBUTTON "Siempre desbloquear", ID_WID_LOCKED_UNLOCK, 146, 81,
+                        110, 8, WS_TABSTOP
+        AUTORADIOBUTTON "Siempre omitir el archivo", ID_WID_LOCKED_SKIP, 146, 73, 110,
+                        8, WS_TABSTOP
+        LTEXT           "~P gina de c¢digos:", -1, 6, 52, 52, 12, DT_VCENTER |
+                        DT_MNEMONIC
+        CONTROL         "", ID_WID_CODEPAGE_DROPLIST, 66, 20, 202, 43,
+                        WC_COMBOBOX, CBS_DROPDOWNLIST | WS_GROUP |
+                        WS_TABSTOP | WS_VISIBLE
+        LTEXT           "Nota: cambiar la p gina de c¢digos necesita re"
+                        "iniciar WarpIN.", -1, 66, 44, 202, 8
+        LTEXT           "Registro de ~instalaci¢n:", -1, 6, 32, 52, 12,
+                        DT_VCENTER | DT_MNEMONIC
+        ENTRYFIELD      "", ID_WID_LOGFILE_ENTRY, 68, 34, 198, 8, ES_MARGIN
+        AUTOCHECKBOX    "Advertir si las secuencias de instalaci¢n contienen c¢digo RE~XX activo",
+                        ID_WID_SHOWREXXCONFIRM, 6, 20, 210, 10
+        DEFPUSHBUTTON   "~Bien", DID_OK, 6, 6, 65, 12
+        PUSHBUTTON      "~Cancelar", DID_CANCEL, 80, 6, 65, 12
+    END
+END
+
+DLGTEMPLATE ID_WID_GLOBALSTATUS LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "Estado de la instalaci¢n", ID_WID_GLOBALSTATUS, 12, 22, 148, 76,
+            WS_VISIBLE, FCF_TITLEBAR
+    BEGIN
+        LTEXT           "Cargando el archivo", ID_WIDI_LOADINGARCHIVE, 28, 62,
+                        116, 8
+        LTEXT           "Recabando informaci¢n", ID_WIDI_COLLECTING, 28, 54,
+                        116, 8
+        LTEXT           "Eliminando paquetes", ID_WIDI_REMOVING, 28, 46, 116,
+                        8
+        LTEXT           "Desempaquetando archivos", ID_WIDI_UNPACKING, 28, 38, 116, 8
+        LTEXT           "Actualizando CONFIG.SYS", ID_WIDI_CONFIGSYS, 28, 30,
+                        116, 8
+        LTEXT           "Registrando clases del Workplace Shell",
+                        ID_WIDI_REGISTERING, 28, 22, 116, 8
+        LTEXT           "Creando objetos del Workplace Shell",
+                        ID_WIDI_CREATINGOBJECTS, 28, 14, 116, 8
+        LTEXT           "Actualizando la base de datos", ID_WIDI_UPDATINGDATABASE, 28, 6,
+                        116, 8
+        CTEXT           "", ID_WIDI_ARROW, 18, 62, 10, 8
+    END
+END
+
+DLGTEMPLATE ID_WID_DELETE_FILENEWER PRELOAD MOVEABLE DISCARDABLE
+BEGIN
+    DIALOG  "WarpIN: ­archivo sobreescrito!", ID_WID_DELETE_FILENEWER, 10, 6, 273,
+            132, FS_NOMOVEWITHOWNER, FCF_SYSMENU | FCF_TITLEBAR |
+            FCF_NOBYTEALIGN
+    BEGIN
+        LTEXT           "Se ha sobreescrito el archivo ®%1¯ con uno m s recie"
+                        "nte.", ID_WIDI_EXISTS_TXT1, 5, 111, 235, 18,
+                        DT_WORDBREAK
+        LTEXT           "Archivo instalado:", -1, 5, 99, 105, 8
+        LTEXT           "0/0/1998", ID_WIDI_EXISTS_DATEOLD, 115, 99, 40, 8
+        LTEXT           "00:00:00", ID_WIDI_EXISTS_TIMEOLD, 160, 99, 45, 8
+        RTEXT           "0", ID_WIDI_EXISTS_SIZEOLD, 210, 99, 30, 8
+        LTEXT           "bytes", -1, 245, 99, 25, 8
+        LTEXT           "Archivo en la base de datos:", -1, 5, 90, 105, 8
+        LTEXT           "0/0/1998", ID_WIDI_EXISTS_DATENEW, 115, 90, 40, 8
+        LTEXT           "00:00:00", ID_WIDI_EXISTS_TIMENEW, 160, 90, 45, 8
+        RTEXT           "0", ID_WIDI_EXISTS_SIZENEW, 210, 90, 30, 8
+        LTEXT           "bytes", -1, 245, 90, 25, 8
+        LTEXT           "¨Desea borrar este archivo igualmente?", -1, 4, 70,
+                        264, 12
+        DEFPUSHBUTTON   "~S¡", DID_OK, 5, 6, 50, 12
+        PUSHBUTTON      "S¡ a ~todo", ID_WIDI_YESTOALL, 61, 6, 65, 12
+        PUSHBUTTON      "~No", ID_WIDI_NOBUTTON, 132, 6, 50, 12
+        PUSHBUTTON      "~Cancelar la desinstalaci¢n", DID_CANCEL, 188, 6, 80, 12
+    END
+END

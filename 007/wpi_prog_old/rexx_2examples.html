@@ -1,0 +1,39 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Примеры на REXX
+    </TITLE>
+</HEAD>
+<BODY>
+
+Возьмите пример из ссылки на описание тега
+<A HREF="tags_5REXX.html"><CODE>&lt;REXX&gt;</CODE></A> в Вашем блоке HEAD.
+Затем Вы можете использовать следующую конструкцию в любом другом теге в
+блоке BODY:
+
+<PRE>
+&lt;ANYTAG NAME="=("MyREXXCode att_param")" ...&gt;
+   ...
+   =("MyREXXCode other_param")
+   ...
+&lt;/ANYTAG&gt;
+</PRE>
+
+который будет переведен, прежде чем он будет интерпретирован в:
+
+<PRE>
+&lt;ANYTAG NAME="ABCatt_paramXYZ" ...&gt;
+   ...
+   ABCother_paramXYZ
+   ...
+&lt;/ANYTAG&gt;
+</PRE>
+
+что не имеет особого смысла, но показывает, как это работает в принципе.
+
+<P>Смотрите <A HREF="splscr_5rexx.html">"Пример сценария с использованием REXX"</A>
+с более осмысленным примером.
+
+<BR>
+</BODY>
+</HTML>

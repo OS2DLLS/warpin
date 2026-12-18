@@ -1,0 +1,70 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Минимальный сценарий для одного пакета
+    </TITLE>
+</HEAD>
+<BODY>
+Следующий сценарий является минимальным сценарием для архива, в котором есть
+только один пакет с индексом 1. Не будут созданы объекты WPS, зарегистрированы классы WPS,
+не будут внесены изменения в CONFIG.SYS.
+
+<P>Чтобы использовать этот сценарий, создайте архив, добавив все свои файлы в
+индекс пакета 1, и добавьте этот сценарий.
+
+<P><PRE>
+&lt;WARPIN&gt;
+&lt;HEAD&gt;
+&lt;PCK INDEX=1
+     PACKAGEID="Sample author\Sample app\Sample package\1\0\0"
+     TARGET="?:\SAMPLAPP"
+     TITLE="Sample app"
+     &gt;Этот пакет содержит образец приложения.&lt;/PCK&gt;
+&lt;/HEAD&gt;
+
+&lt;!-- Here come the different pages. They are linked by
+     the &lt;NEXTBUTTON&gt; tags, which must have a target.
+     Each page must have a TYPE= attribute, which tells
+     WarpIn what will be visible on that page. --&gt;
+
+&lt;BODY&gt;
+
+&lt;!-- страница 1: вводная страница --&gt;
+&lt;PAGE INDEX=1 TYPE=TEXT&gt;
+&lt;NEXTBUTTON TARGET=2&gt;~Далее&lt;/NEXTBUTTON&gt;
+&lt;TEXT&gt;
+
+
+Добро пожаловать!
+
+Это вступительный текст на первой странице примера приложения.
+
+Выберите "Далее", чтобы продолжить.
+
+Выберите "Отменить", чтобы прервать установку.&lt;/TEXT&gt;
+&lt;/PAGE&gt;
+
+&lt;!-- The TYPE=CONTAINER will list the packages which can be installed. --&gt;
+
+&lt;PAGE INDEX=2 TYPE=CONTAINER&gt;
+&lt;NEXTBUTTON TARGET=3&gt;~Далее&lt;/NEXTBUTTON&gt;
+&lt;TEXT&gt;
+На этой странице Вы можете отменить выбор пакета, если он уже установлен, или изменить целевой путь к пакету. &lt;/TEXT&gt;
+&lt;/PAGE&gt;
+
+&lt;!-- Display another TEXT page to inform the user
+        that installation will begin. We use the TARGET=0
+        with the NEXTBUTTON tag which starts installation. --&gt;
+
+&lt;PAGE INDEX=3 TYPE=TEXT&gt;
+&lt;NEXTBUTTON TARGET=0&gt;~Установить;/NEXTBUTTON&gt;
+&lt;TEXT&gt;
+
+Нажмите "Установить", чтобы начать установку этого архива.&lt;/TEXT&gt;
+&lt;/PAGE&gt;
+&lt;/BODY&gt;
+&lt;/WARPIN&gt;
+</PRE>
+<BR>
+</BODY>
+</HTML>

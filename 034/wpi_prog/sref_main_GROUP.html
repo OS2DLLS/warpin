@@ -1,0 +1,81 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;GROUP&gt; ... &lt;/GROUP&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+El bloque opcional <CODE>GROUP</CODE> describe un <B>grupo de paquetes</B>.
+
+<P>S¢lo se puede especificar en el nivel ra¡z de la secuencia de
+instalaci¢n, es decir, en el bloque
+<A HREF="sref_1_WARPIN.html"><CODE>WARPIN</CODE></A>. Consulte el panel
+®<A HREF="intro_3scripts.html">Secuencias de instalaci¢n</A>¯ para una visi¢n
+general de d¢nde deber¡a colocarse este elemento.
+
+<P>Los paquetes que pertenecen al mismo grupo de muestran bajo el elemento de
+grupo en la vista en  rbol de la p gina ®Contenedor¯. El grupo puede
+desplegarse o cerrarse de forma parecida a las vistas de  rbol del Workplace
+Shell.
+
+<P><B>Nota:</B> los grupos no se eval£an durante el proceso de instalaci¢n en
+s¡. No se corresponden con ning£n concepto dentro del archivador ni tampoco se
+almacenan en la base de datos global de paquetes instalados. Su £nica base son
+los paquetes.
+
+<P>El £nico prop¢sito de los grupos es dar al usuario una indicaci¢n visual
+en la p gina ®Contenedor¯ de que ciertos paquetes tienen caracter¡sticas
+similares y permitirle seleccionar un grupo de paquetes de una vez.
+
+<P>Puede especificar tantos grupos como quiera, es decir, ninguno, uno o
+varios. Tambi‚n puede anidar los bloques <CODE>GROUP</CODE>. Sin embargo, no
+puede especificar que un paquete aparezca en varios grupos a la vez. Esto no se
+comprueba, pero definitivamente provocar  problemas.
+
+<P><B>Sintaxis:</B>
+
+<PRE>&lt;GROUP
+    TITLE="<I>t¡tulo</I>"
+    EXPANDED="{YES|NO}"
+&gt;
+    <A HREF="sref_main_PCK.html">&lt;PCK ...&gt; ... &lt;/PCK&gt;</A>
+    ...
+&lt;/GROUP&gt;
+</PRE>
+
+Debe especificar al menos un elemento
+<A HREF="sref_main_PCK.html"><CODE>&lt;PCK&gt;</CODE></A> <B>entre</B> las
+etiquetas <CODE>&lt;GROUP&gt;</CODE> y <CODE>&lt;/GROUP&gt;</CODE> para que
+est‚ contenido en ese grupo.
+
+<P><B>Atributos:</B>
+
+<DL>
+<BR><DT><CODE>TITLE="<I>t¡tulo</I>"</CODE>
+
+<DD>Obligatorio. Especifica el t¡tulo del grupo tal como se muestra en la
+p gina contenedor de WarpIN. S¢lo se usa en ella y no se almacena en ningun
+parte.
+
+<BR><DT><CODE>EXPANDED="{YES|NO}"</CODE>
+<DD>Opcional. Si se especifica <CODE>EXPANDED="YES"</CODE>, el grupo se expande
+inicialmente en la vista de  rbol de la p gina ®Contenedor¯. De lo contrario
+(<CODE>EXPANDED="NO"</CODE>, el <B>valor por omisi¢n</B>), se colapsa, es
+decir, el usuario deber  pulsar el bot¢n ®+¯ para ver los paquetes del grupo.
+
+</DL>
+
+<P>Note que el elemento <CODE>&lt;GROUP&gt;</CODE> no tiene m s atributos. V¡as
+de acceso, ¡ndices, selecciones, etc. se mantienen individualmente para
+cada paquete.
+
+<P>El estado de selecci¢n del grupo depende £nicamente del estado de selecci¢n
+de los paquetes contenidos en ese grupo. Es decir, si el usuario (de)selecciona
+un grupo, se (de)seleccionan todos los paquetes que contienen. Si el usuario
+(de)selecciona un paquete, se actualiza autom ticamente el estado de selecci¢n
+del grupo al que pertenece. Si quiere que se seleccionen inicialmente todos los
+paquetes de un grupo, tiene que especificar <CODE>SELECT="YES"</CODE> en la
+etiqueta de apertura de cada elemento <CODE>PCK</CODE> del grupo.
+<BR>
+</BODY>
+</HTML>

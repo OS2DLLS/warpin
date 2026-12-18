@@ -1,0 +1,29 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>&lt;NEXTBUTTON&gt; ... &lt;/NEXTBUTTON&gt;</title>
+	</head>
+
+	<body>
+		Der optionale <tt>NEXTBUTTON</tt>-Block kann in jedem <a href="sref_main_PAGE.html"><code>PAGE</code></a>-Block erscheinen und gibt den Index der Seite an, zu der WarpIN wechseln soll, wenn die SchaltflÑche &quot;Weiter&quot; geklickt wird, sowie den Text auf der SchaltflÑche selbst.
+		<p>Auf der Seite &quot;<a href="intro_3scripts.html">Installationsskripte</a>&quot; finden Sie eine öbersicht, wo dieses Element platziert werden sollte.</p>
+		<p>Das îffnende <tt>&lt;NEXTBUTTON&gt;</tt>-Tag mu· das <b>Attribut</b> <tt>TARGET=&quot;i&quot;</tt> haben, wobei <i>i</i> der Index der Seite ist, auf die WarpIN beim Klicken auf die SchaltflÑche zugreifen soll (wie bei anderen <tt>&lt;</tt><code><a href="sref_main_PAGE.html">PAGE</a></code><tt> INDEX=&quot;i&quot; .... &gt;</tt> Elementen angegeben).</p>
+		<p>Wenn der <tt>NEXTBUTTON</tt>-Block nicht angegeben ist, zeigt WarpIN eine SchaltflÑche namens &quot;Weiter&quot; an, die zu der Seite wechselt, die den Index der aktuellen Seite plus eins hat. Das hei·t, wenn die aktuelle Seite Seite 3 ist, wechselt die SchaltflÑche &quot;Weiter&quot; zu Seite 4.</p>
+		<p>Wenn der Index <tt>TARGET=&quot;0&quot;</tt> angegeben ist, bedeutet dies fÅr WarpIN, dass die aktuelle Seite die letzte Seite ist und das DrÅcken der SchaltflÑche &quot;Weiter&quot; die aktuelle Installation starten sollte. Die letzte Seite <b>mu·</b> also das Element <tt>NEXTBUTTON</tt> enthalten.</p>
+		<p><b>In between</b> the <code>&lt;NEXTBUTTON&gt; ... &lt;/NEXTBUTTON&gt;</code> tags, you must specify what should be displayed on the button. Use the <code>&quot;~&quot;</code> character to have the following character underlined for keyboard shortcuts. For most pages, this will be something like &quot;~Next&quot;, but you can also specify &quot;I ~agree&quot; or whatever you like.<br>
+			Zwischen den beiden <tt>&lt;NEXTBUTTON&gt; ..... &lt;/NEXTBUTTON&gt;-</tt>Tags mÅssen Sie angeben, was auf der SchaltflÑche angezeigt werden soll. Verwenden Sie das Zeichen &quot;~&quot;, um das folgende Zeichen fÅr Tastenkombinationen unterstrichen darzustellen. FÅr die meisten Seiten ist dies so etwas wie &quot;~Weiter&quot;, oder auch  &quot;I ~ch stimme zu&quot;.</p>
+		<p><b>Beispiele:</b></p>
+		<pre>&lt;PAGE INDEX=&quot;1&quot; ...&gt;
+    &lt;NEXTBUTTON TARGET=&quot;2&quot;&gt;~Weiter&lt;/NEXTBUTTON&gt;
+&lt;/PAGE&gt;
+
+&lt;PAGE INDEX=&quot;2&quot; ...&gt;
+    &lt;NEXTBUTTON TARGET=&quot;0&quot;&gt;~Installieren&lt;/NEXTBUTTON&gt;
+&lt;/PAGE&gt;
+</pre>
+	</body>
+
+</html>

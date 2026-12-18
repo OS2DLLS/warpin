@@ -1,0 +1,95 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Экспортированные функции REXX
+    </TITLE>
+</HEAD>
+<BODY>
+WarpIN экспортирует ряд <B>функций REXX</B>, которые могут использоваться
+любыми макросами REXX:
+
+<DL>
+<DT><CODE>rc=WirexxPutEnv(<I>name</I>,<I>value</I>)</CODE>
+<DD>Временно устанавливает переменную окружения. Доступ к ней можно получить
+либо с помощью WarpIN, либо с помощью другого фрагмента кода REXX, что
+позволяет обмениваться информацией. Код REXX также может устанавливать
+переменные среды другими способами, но эти значения не будут доступны для
+WarpIN.
+<P><CODE>rc</CODE> равно 0, если функция завершилась успешно, если нет 1.
+<BR>
+<DT><CODE>value=WirexxGetEnv(<I>name</I>)</CODE>
+<DD>Читает переменную окружения. Чтение переменных среды также может быть
+осуществлено другими способами с помощью REXX, но если переменная была
+установлена с помощью WarpIN, она не будет доступна, кроме как путём вызова
+<CODE>WirexxGetEnv</CODE>. Одной из таких переменных является
+<CODE>WI_ARCHIVE_PATH</CODE>, которая содержит текущий путь, по которому WarpIN
+ищет любые внешние архивы (это всегда путь, по которому WarpIN прочитал первый
+архив).
+<BR>
+<DT><CODE>value=WirexxVarPrompt(<I>name</I>)</CODE>
+<DD><CODE>WirexxGetEnv</CODE> запросит значение для <l>name</l>, если переменная
+среды ещё не существует. Приглашение будет использовать настройки из элемента
+<A HREF="tags_5VARPROMPT.html"><CODE>VARPROMPT</CODE></A>, если он существует
+для <l>name</l>.
+<BR>
+<DT><CODE>rc=WirexxShowMessage(<I>title</I>,<I>message</I>,<I>flags</I>)</CODE>
+<DD>Эта функция показывает окно сообщения с заданными <CODE><I>title</I></CODE>
+и <CODE><I>message</I></CODE>.
+<CODE><I>flags</I></CODE> это числовое значение, которое может быть вычислено
+с помощью оператора ИЛИ для любого элемента из каждой группы следующих
+числовых кодов:
+
+<PRE>
+0x0000 Message box contains an OK button.
+0x0001 Message box contains both OK and CANCEL buttons.
+0x0002 Message box contains both RETRY and CANCEL buttons.
+0x0003 Message box contains ABORT, RETRY and IGNORE buttons.
+0x0004 Message box contains both YES and NO buttons.
+0x0005 Message box contains YES, NO and CANCEL buttons.
+0x0006 Message box contains a CANCEL button.
+0x0007 Message box contains an ENTER button.
+0x0008 Message box contains both ENTER and CANCEL buttons.
+<BR>
+0x0010 Message box contains a question mark (?) icon.
+0x0020 Message box contains an exclamation point (!) icon.
+0x0030 Message box contains an information (i) icon.
+0x0040 Message box contains a small red circle with a red line across it.
+<BR>
+0x0100 The second button is the default selection. Default is first button.
+0x0200 The third button is the default selection.
+<BR>
+0x1000 Message box is system modal. Default is application modal.
+<BR>
+0x4000 Message box is moveable.
+</PRE>
+
+<P>Значение <CODE>rc</CODE> указывает, с помощью какой кнопки было закрыто
+окно сообщения:
+
+<PRE>
+1     OK button
+2     CANCEL button
+3     ABORT button
+4     RETRY button
+5     IGNORE button
+6     YES button
+7     NO button
+9     ENTER button
+65535 Function not successful; an error occurred.
+</PRE>
+
+<DT><CODE>rc=WirexxExtract(<I>index</I>,[<I>filemask</I>],<I>directory</I>)</CODE>
+<DD>Эта функция извлекает файлы, указанные в <CODE><I>filemask</I></CODE>, из
+индекса пакета, указанного в <CODE><I>index</I></CODE>, в <CODE><I>directory</I></CODE>.
+<BR>
+If <CODE><I>filemask</I></CODE> не указана, предполагается "*".
+<BR>
+Выходной каталог уже должен существовать, и сценарий REXX отвечает за очистку
+всех файлов и каталогов, созданных в процессе.
+<P><CODE>rc</CODE> равно 0, если функция завершилась успешно, если нет 1.
+<BR>
+<DT><CODE>call WirexxCancel</CODE>
+<DD>Эта функция заставляет WarpIN отменить установку и выйти.
+</DL>
+</BODY>
+</HTML>

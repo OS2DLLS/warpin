@@ -1,0 +1,97 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Resoluci¢n de macros de etiquetas PCK
+    </TITLE>
+</HEAD>
+<BODY>
+Algunos atributos de la etiqueta
+<A HREF="tags_5PCK.html"><CODE>PCK</CODE></A> de apertura admiten las llamadas
+Æ<B>macros</B>Ø. êstas se utilizan para insertar datos variables que son
+desconocidos en el momento de crear la secuencia de instalaci¢n.
+<P>
+La siguiente lista muestra las macros definidas actualmente. Note que las
+macros s¢lo se resuelven para los elementos/etiquetas para los que la
+documentaci¢n afirma expl°citamente que se pueden usar macros (es decir,
+enlazan a esta p†gina).
+<P>
+WarpIN resuelve las macros en el orden de esta lista.
+<p>
+Note que las comillas no forman parte de la definici¢n de las macros.
+
+<OL><LI>Æ<CODE>?:\</CODE>Ø: si se encuentra, el car†cter Æ?Ø se sustituir† con
+la letra de la <B>unidad de arranque de OS/2</B>. Esto es £til si necesita
+situar archivos en los directorios de sistema de OS/2.
+
+<P><B>Ejemplo:</B>
+
+<P><CODE>&lt;PCK ... TARGET="?:\OS2\DLL" FIXED&gt;</CODE> especifica para un
+paquete el directorio destino <CODE>\OS2\DLL</CODE> de la unidad de arranque,
+sin que pueda cambiarse.
+
+<P><LI>Æ<CODE>$(<I>i</I>)</CODE>Ø<BR>
+<CODE>Æ$(/<I>i</I>)Ø</CODE><BR>
+(siendo Æ<CODE><I>i</I></CODE>Ø un <B>°ndice de paquete</B>): se sustituir†
+con el directorio de destino del paquete de °ndice Æ<CODE><I>i</I></CODE>Ø.
+
+<P>Si el primer car†cter es una barra hacia adelante (Æ<CODE>/</CODE>Ø), la v°a
+de acceso resultante se convertir† a la convenci¢n UNIX, es decir todas las
+contrabarras (Æ\Ø) se convertir†n en barras hacia adelante. Esto es £til si
+necesita las barras en estilo UNIX, p.e. para variables de entorno y
+programas portados utilizando con EMX (v0.9.6).
+
+<P><B>Ejemplo:</B>
+
+<PRE>&lt;PCK ...
+    CREATEOBJECT="WPProgram|SuperWord|&lt;WP_DESKTOP&gt;|EXENAME=$(1)\bin\suprword.exe;OBJECTID=&lt;SUPERWORD&gt;"
+&gt;
+</PRE>
+
+crea un objeto de programa en el Escritorio para el ejecutable que reside en el
+subdirectorio <CODE>bin</CODE> de la v°a de instalaci¢n del paquete 1.
+
+<P><LI>Æ<CODE>$(<I>autor</I>\<I>aplicaci¢n</I>\<I>paquete</I>)Ø</CODE><BR>
+Æ<CODE>$(/<I>autor</I>\<I>aplicaci¢n</I>\<I>paquete</I>)</CODE>Ø<BR>
+se sustituir† por la v°a de acceso del paquete con este ID si est† instalado en
+el sistema. Para que esto funcione correctamente, deber°a a§adir tambiÇn un
+atributo <CODE>REQUIRES</CODE> a la etiqueta <CODE>PCK</CODE></A> para que se
+pueda mostrar un mensaje de error si este paquete no est† instalado.
+
+<P>Si el primer car†cter es una barra hacia adelante (Æ<CODE>/</CODE>Ø), la v°a
+de acceso resultante se convertir† a la convenci¢n UNIX, es decir todas las
+contrabarras (Æ\Ø) se convertir†n en barras hacia adelante. Esto es £til si
+necesita las barras en estilo UNIX, p.e. para variables de entorno y
+programas portados utilizando con EMX (v0.9.6).
+
+<P>Esto s¢lo se puede usar para referenciar paquetes que se han instalado
+previamente, no para referenciar paquetes del mismo archivador. En este
+caso, simplemente utilice el °ndice decimal, como se describe m†s arriba.
+
+<P><LI><CODE>$(<I>ent</I>)</CODE> (donde <CODE><I>ent</I></CODE> es una
+<B>variable de entorno</B>): esto se sustituir† por el valor de la variable de
+entorno ÆentØ.
+<P>
+Note que siempre que WarpIN encuentra una cadena Æ$(<CODE>xxx</CODE>)Ø en un
+lugar que admita resoluci¢n de macros, y si ÆxxxØ no es un n£mero decimal (como
+m†s arriba) y no contiene una contrabarra (Æ<CODE>\</CODE>Ø), se supone que se
+refiere a una variable de entorno.
+<P>
+Si la variable de entorno no se puede resolver, WarpIN solicita al usuario que
+introduzca un valor. Se recomienda declarar tales variables de entorno en el
+bloque <A HREF="tags_5HEAD.html"><CODE>HEAD</CODE></A> tambiÇn usando la
+etiqueta <A HREF="tags_5VARPROMPT.html"><CODE>VARPROMPT</CODE></A>.
+
+<P>WarpIN predefine algunas variables de entorno que se pueden usar de forma
+segura desde las secuencias de instalaci¢n. Consulte Æ<A
+HREF="env_2script.html">Lista de variables de la secuencia</A>Ø para m†s
+detalles.
+
+<P><B>Ejemplo:</B>
+<PRE>&lt;PCK ... TARGET="$(MMBASE)\DLL" FIXED&gt;</PRE>
+especifica como directorio destino para un paquete el subdirectorio
+<CODE>DLL</CODE> del directorio de sistema de MMPM/2. Normalmente esta variable
+se establece en <CODE>CONFIG.SYS</CODE> si MMPM/2 est† instalado.
+</OL>
+</BODY>
+</HTML>
+

@@ -1,0 +1,158 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Lista de variables de automatizaci¢n
+    </TITLE>
+</HEAD>
+<BODY>
+Esta p†gina lista variables de entorno adicionales reconocidas por WarpIN para
+automatizar el proceso de instalaci¢n para un paquete dado.
+
+<P>Estas variables se denominan Æde automatizaci¢nØ porque WarpIN no las
+modifica, sino que s¢lo las reconoce si est†n establecidas cuando se inicia
+WarpIN. Como resultado, si establece cualquiera de estas variables antes de
+iniciar WarpIN, Çste alterar† su comportamiento durante la instalaci¢n.
+
+<P>Todas estas variables se establecer†n en un archivo CID creado en la p†gina
+ÆConfigurarØ durante una instalaci¢n normal con WarpIN. Como resultado, puede
+instalar un archivador de WarpIN normalmente, guardar el archivo CID desde la
+p†gina ÆConfigurarØ y entonces utilizar el archivo CID para ahorrar tiempo en
+las subsiguientes instalaciones.
+
+<P>Actualmente hay definidas las siguientes variables de entorno de
+automatizaci¢n:
+
+<DL><DT><CODE>SET WARPIN_DISPLAYPAGES={YES|NO}</CODE>
+
+<DD>Determina si WarpIN muestra o no las p†ginas de la instalaci¢n.
+
+<P>Si se especifica <CODE>YES</CODE> (el valor por omisi¢n), se van mostrando
+normalmente todas las p†ginas especificadas en la secuencia de instalaci¢n del
+archivador (introducci¢n, lÇame, selecci¢n de paquetes, etc.,) incluso aunque
+se pueda modificar los valores por omisi¢n de las dem†s variables que siguen.
+
+<P>Si se especifica <CODE>NO</CODE>, WarpIN pasar† directamente al proceso de
+instalaci¢n sin que tenga m†s posibilidad de interferir (excepto pulsando el
+bot¢n ÆCancelarØ).
+
+<P>Especifique <CODE>YES</CODE> al principio para probar sus variables de
+instalaci¢n. Cuando tenga la seguridad de que todo funciona bien, cambie a
+<CODE>NO</CODE>.
+<BR>
+
+<DT><CODE>SET WARPIN_IGNOREDEPENDENCIES={YES|NO}</CODE>
+
+<DD>EstablÇzcala en <CODE>YES</CODE> para que WarpIN soslaye las comprobaciones
+de dependencia de paquetes (es decir, comprobar que estÇn instalados los
+paquetes que puedan estar especificados en el atributo <CODE>REQUIRES</CODE>
+del elemento <A HREF="sref_main_PCK.html">PCK</A>).
+
+<P>Por omisi¢n es <CODE>NO</CODE>.
+
+<P>Esto se incluye como £ltimo recurso; normalmente, <I>no</I> deber°a
+inhabilitar las comprobaciones de dependencia.
+<BR>
+
+<DT><CODE>SET WARPIN_SELECTPACKAGE<I>x</I>={INSTALL|DEINSTALL|IGNORE}</CODE>
+
+<DD>Establece el estado de selecci¢n del paquete con el °ndice
+<CODE><I>x</I></CODE>, dependiendo del valor asignado.
+
+<P>El estado de selecci¢n por omisi¢n lo determina el autor del archivador en
+la secuencia de instalaci¢n y dependiendo de si el paquete ya est† instalado.
+
+<P>Utilice <CODE>INSTALL</CODE> para seleccionar un paquete para instalarlo.
+para desinstalarlo, use <CODE>DEINSTALL</CODE>. Para dejarlo tal cual (es
+decir, no instalarlo si no est† instalado y no desinstalarlo si lo est†),
+especifique <CODE>IGNORE</CODE>.
+
+<P>WarpIN se cerrar† con un mensaje de error si el valor que especifica
+aqu° viola las dependencias de paquetes (p.e. si intenta desinstalar un paquete
+que otros necesitan), a no ser que tambiÇn establezca
+<CODE>WARPIN_IGNOREDEPENDENCIES</CODE> en <CODE>YES</CODE> (ver m†s arriba).
+
+<P>Note que si el autor del archivo de instalaci¢n ha especificado el
+atributo <CODE>NODESELECT</CODE> de una etiqueta
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A>, tampoco podr†
+deseleccionar el paquete con esta variable.
+<BR>
+
+<DT><CODE>SET WARPIN_TARGETPATH<I>x</I>=<I>v°a de acceso</I></CODE>
+
+<DD>Establece la v°a de acceso de destino para el paquete con el °ndice
+<CODE>x</CODE>. El valor por omisi¢n para cada paquete se establece en la
+secuencia de instalaci¢n. Si establece la v°a de acceso para un paquete que
+tenga establecido el atributo <CODE>BASE</CODE> en su elemento
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> correspondiente, las otras
+v°as de acceso se actualizan autom†ticamente.
+<BR>
+
+<DT><CODE>SET WARPIN_UPDATECONFIGSYS={YES|NO}</CODE>
+
+<DD>Hace que WarpIN actualice el archivo CONFIG.SYS. Note que esto s¢lo tendr†
+efecto si los paquetes que se instalan especifican este tipo de cambios. El
+valor por omisi¢n es <CODE>YES</CODE>.
+<BR>
+
+<DT><CODE>SET WARPIN_INSTALLWPSCLASSES={YES|NO}</CODE>
+
+<DD>Hace que WarpIN instale las clases del WPS. Note que esto s¢lo tendr†
+efecto si los paquetes que se instalan especifican este tipo de cambios. El
+valor por omisi¢n es <CODE>YES</CODE>.
+<BR>
+
+<DT><CODE>SET WARPIN_CREATEWPSOBJECTS={YES|NO}</CODE>
+<DD>Hace que WarpIN cree objetos del WPS. Note que esto s¢lo tendr† efecto si
+los paquetes que se instalan especifican este tipo de cambios. El valor por
+omisi¢n es <CODE>YES</CODE>.
+<BR>
+
+<DT><CODE>SET WARPIN_IFSAMEDATE={PROMPT|SKIP|OVERWRITE}</CODE><BR>
+<CODE>SET WARPIN_IFEXISTINGOLDER={PROMPT|SKIP|OVERWRITE}</CODE><BR>
+<CODE>SET WARPIN_IFEXISTINGNEWER={PROMPT|SKIP|OVERWRITE}</CODE><BR>
+<CODE>SET WARPIN_IFLOCKED={PROMPT|SKIP|UNLOCK}</CODE>
+
+<DD>Las primeras tres variables especifican el comportamiento de WarpIN si un
+archivo ya existe, especialmente si WarpIN debe solicitar una respuesta del
+usuario con el cuadro de di†logo ÆEl archivo ya existeØ. Antes de escribir un
+archivo a disco, WarpIN comprueba si ya existe. En ese caso, se comparan las
+fechas de £ltima escritura del archivo del disco y el que se va a instalar.
+Dependiendo del resultado, resulta aplicable una de las tres variables.
+
+<P>Para cada una de ellas, las opciones significan lo siguiente:
+
+<UL><LI><CODE>PROMPT</CODE>: mostrar el cuadro de di†logo ÆEl archivo ya
+existeØ para que el usuario decida quÇ hacer con este archivo.
+
+<LI><CODE>SKIP</CODE>: saltar el archivo, no preguntar.
+
+<LI><CODE>OVERWRITE</CODE>: sobreescribir el archivo, no preguntar.
+</UL>
+
+<P>La cuarta variable especifica quÇ ocurre si el archivo que se va a
+sobreescribir est† bloqueado (abierto).
+
+<P>Los valores por omisi¢n son:
+
+<PRE>SET WARPIN_IFSAMEDATE=OVERWRITE
+SET WARPIN_IFEXISTINGOLDER=OVERWRITE
+SET WARPIN_IFEXISTINGNEWER=PROMPT
+SET WARPIN_IFLOCKED=PROMPT</PRE>
+
+êstos pueden cambiarse en el di†logo de WarpIN ÆConfirmacionesØ. Sin embargo,
+especificar estas variables de entorno soslayar† las opciones seleccionadas
+all°.
+<BR>
+
+<DT><CODE>SET WARPIN_LOGFILEPATH=<I>v°a de acceso</I></CODE>
+
+<DD>Sustituye el nombre y ubicaci¢n asignados al archivo de registro de
+instalaci¢n de WarpIN en el di†logo ÆPreferenciasØ. <CODE><I>V°a de
+acceso</I></CODE> debe ser un nombre de archivo completo con su v°a de
+acceso (por ejemplo, <CODE>C:\OS2\INSTALL\WARPIN.LOG</CODE>). Se crea el
+archivo si no existe. Si existe, se le anexan las nuevas entradas de
+instalaci¢n al final.
+
+</DL>
+</BODY>
+</HTML>

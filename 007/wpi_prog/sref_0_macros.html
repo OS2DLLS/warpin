@@ -1,0 +1,104 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Macro Resolution
+    </TITLE>
+</HEAD>
+<BODY>
+A number of attributes related to the
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A>
+element accepts so-called <B>macros.</B>
+
+<P>Macros are WarpIN-specific and not defined by XML, but does not
+violate XML specifications. Unlike XML internal entities, macros
+are resolved only after the entire script has been successfully
+parsed. They can be used to insert variable data which is
+unknown until installation time on a user's machine.
+
+<P>The list below shows the macros which are currently defined.
+Note that macros are only resolved if this documentation explicitly
+states that macro resolution is supported for an element.
+
+<P>WarpIN resolves macros in the order of this list. Note that the
+quotes are not part of the macro definition.
+
+<OL><LI><CODE>"?:\"</CODE>: if this is found, the "?" character
+will be replaced with the letter of the
+<B>OS/2 boot drive.</B>
+This is useful if you need to put files in the OS/2 system directories.
+<P>
+<B>Example:</B>
+<P>
+<CODE>&lt;PCK ... TARGET="?:\OS2\DLL" FIXEDPATH="YES"&gt;</CODE>
+This specifies the <CODE>\OS2\DLL</CODE> directory as the target path for
+a package, which cannot be changed.
+
+<P><LI><CODE>"$(<I>i</I>)"</CODE>
+<BR><CODE>"$(/<I>i</I>)"</CODE>
+<BR>(with <CODE><I>i</I></CODE> being a <B>package index</B>):
+this will be replaced with the target path of the package which has
+the index <CODE><I>i</I></CODE>.
+<P>If the first character is a forward slash (<CODE>"/"</CODE>), the resulting
+path will be converted to the UNIX convention, i.e. all backslashes will be
+converted to forward slashes. This is useful if you need paths in UNIX style,
+e.g. for environment variables and EMX ports (V0.9.6).
+<P>
+<B>Example:</B>
+<PRE>&lt;PCK ... &gt;
+    &lt;CREATEOBJECT
+        CLASSNAME="WPProgram"
+        TITLE="SuperWord"
+        LOCATION="&lt;WP_DESKTOP&gt;"
+        SETUP="EXENAME=$(1)\bin\suprword.exe;OBJECTID=&lt;SUPERWORD&gt;"
+    /&gt;
+&lt;/PCK&gt;
+</PRE>creates a program object on the Desktop for the executable residing
+in the <CODE>bin</CODE> subdirectory of the install path of package 1.
+
+<P><LI><CODE>"$(<I>vendor</I>\<I>application</I>\<I>package</I>)"</CODE>
+<BR><CODE>"$(/<I>vendor</I>\<I>application</I>\<I>package</I>)"</CODE>
+
+<BR>This will be replaced with the target path of the installed package matching this package ID.
+For this to work properly, you should also add a
+<A HREF="sref_pck_REQUIRES.html"><CODE>REQUIRES</CODE></A> element to the
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> element
+so that a proper error message can be displayed if this package is not installed.
+
+<P>If the first character is a forward slash (<CODE>"/"</CODE>), the resulting
+path will be converted to the UNIX convention, i.e. all backslashes will be
+converted to forward slashes. This is useful if you need paths in UNIX style,
+e.g. for environment variables and EMX ports (V0.9.6).
+
+<P>This can only be used to reference packages which have previously been installed,
+not to reference packages in the same archive. Use the decimal index instead, as
+described above.
+
+<P><LI><CODE>$(<I>env</I>)</CODE> (with <CODE><I>env</I></CODE> being an
+<B>environment variable</B>):
+this will be replaced with the value of the environment variable <CODE><I>env</I></CODE>.
+
+<P>Note that whenever WarpIN encounters a <CODE>"$(xxx)"</CODE>
+string in a place where macro
+resolution is allowed, and if "xxx" is not decimal (as above) and contains no
+backslash (<CODE>\</CODE>), it is assumed to be an environment variable.
+
+<P>If the environment variable cannot be resolved, WarpIN prompts the user
+for entering a value. It is recommended to declare such environment variables
+using the <A HREF="sref_main_VARPROMPT.html"><CODE>VARPROMPT</CODE></A> element.
+
+<P>WarpIN predefines a number of environment variables which can safely be used
+from install scripts. See <A HREF="env_2script.html">"Script variables"</A> for
+details.
+
+<P><B>Example:</B>
+<PRE>&lt;PCK ... TARGET="$(MMBASE)\DLL" FIXEDPATH="YES"&gt;
+...
+&lt;/PCK&gt;
+</PRE>
+specifies the <CODE>DLL</CODE> subdirectory of the MMPM/2 system directory
+as the target path for a package. This variable is normally specified
+in <CODE>CONFIG.SYS</CODE> if MMPM/2 is installed.
+</OL>
+</BODY>
+</HTML>
+

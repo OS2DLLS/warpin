@@ -1,0 +1,57 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        "Install" Mode
+    </TITLE>
+</HEAD>
+<!-- V0.9.20 -->
+<BODY>
+"Install" mode is enabled by using the <CODE>-i</CODE> option
+and allows you to do a full WarpIN install from the command line,
+including all system configuration and database maintenance.
+This was added with V0.9.20.
+
+<P>As opposed to <A HREF="wic_8extract.html">"Extract" mode</A>,
+which will simply dump files from the archive to disk, "Install"
+mode performs the same install as <CODE>WARPIN.EXE</CODE>, the
+full PM WarpIN installer. In other words, it can be used to
+perform automated mass installs, also known as
+"Configuration, Installation, Distribution" (CID), including
+<CODE>CONFIG.SYS</CODE> changes and WPS manipulation.
+
+<P>To be able to perform this, in addition to the archive, WIC
+needs an XML CID script, which can be created using the "Archive"
+menu in the PM installer. This contains information about the
+target paths for each package as well as system configuration.
+This is necessary because archives might apply certain restrictions
+on the target paths and system settings.
+
+<P>The syntax for "Install" mode is:
+
+<P><CODE>wic -i [-R] <I>cid.xcd</I></CODE>
+
+<P>where <CODE><I>cid.xcd</I></CODE> is the XML CID script. The optional
+-R switch allows REXX code in the installation script to be run - it is
+prevented from running by default.
+
+<P>Note that there will be <B>no confirmations</B> whatsoever.
+If the archive's script chooses to ruin your <CODE>CONFIG.SYS</CODE>
+file, this will be performed.
+
+<P>"Install" mode cannot be combined with the other modes.
+
+<P>As of V0.9.20, this works with many archives, except for the
+following restrictions:
+
+<UL><LI>WIC will always use the default database file
+(<CODE>DATBAS_?.INI</CODE>
+in the directory where <CODE>WIC.EXE</CODE> resides).
+
+<P><LI>Logging always goes to <CODE>install.log</CODE>
+in the directory where <CODE>WIC.EXE</CODE> resides.
+
+</UL>These restrictions will be lifted in a future release.
+<BR>
+</BODY>
+</HTML>
+

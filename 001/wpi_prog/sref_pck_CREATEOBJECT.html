@@ -1,0 +1,111 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;CREATEOBJECT /&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+A <CODE>CREATEOBJECT</CODE> element specifies a Workplace Shell object
+to be created when a package is selected for installation.
+
+<P>This can only be specified in a
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> block and defines that if
+the package in which the <CODE>CREATEOBJECT</CODE> element appears is selected
+for installation, the specified WPS object should be created.
+
+<P>This element is optional, but can appear more than once per <CODE>PCK</CODE> block.
+If several <CODE>CREATEOBJECT</CODE> elements appear, they are processed in the
+order in which they are specified. This allows you to create a folder first and
+then objects in the folder. Also note that all
+<A HREF="sref_pck_REGISTERCLASS.html"><CODE>REGISTERCLASS</CODE></A> elements
+are processed before the <CODE>CREATEOBJECT</CODE> elements so you can create
+objects of a class that has just been registered.
+
+<P>This element offers the same functionality as the REXX <CODE>SysCreateObject</CODE>
+function.
+
+<P>If any package with a <CODE>CREATEOBJECT</CODE> element has been selected
+for installation,
+WarpIN will display a corresponding checkbox on the "System Configuration" page
+(see the <A HREF="sref_main_PAGE.html">PAGE</A> element for more on that).
+
+<P><B>Syntax:</B>
+
+<PRE>&lt;CREATEOBJECT
+    CLASSNAME="<I>classname</I>"
+    TITLE="<I>title</I>"
+    LOCATION="<I>location</I>"
+    [SETUP="<I>setupstring</I>"]
+    [REPLACE="{YES|NO}"]
+/&gt;
+</PRE>
+
+This is an empty element and must therefore be terminated with a <CODE>"/"</CODE>
+character.
+
+<P><B>Attributes:</B>
+
+<DL>
+<DT><CODE>CLASSNAME="<I>classname</I>"</CODE>
+<DD>Required. The WPS class of which to create an object. For example,
+to create a folder, use <CODE>"WPFolder"</CODE>.
+To create a program object, use <CODE>"WPProgram"</CODE>.
+
+<BR><DT><CODE>TITLE="<I>title</I>"</CODE>
+<DD>Required. The title of the new object.
+
+<BR><DT><CODE>LOCATION="<I>location</I>"</CODE>
+<DD>Required. The location where to create the new object. This can either be a full path
+specification or a WPS object ID.
+Note that WPS object IDs must be in angle brackets
+(e.g. <CODE>LOCATION="&lt;WP_DESKTOP&gt;"</CODE>).
+<P>This supports <A HREF="sref_0_macros.html">macro resolution.</A>
+
+<BR><DT><CODE>SETUP="<I>setupstring</I>"</CODE>
+<DD>Optional, but strongly recommended.
+A class-specific setup string for the new object.
+<P>For each of its classes, the WPS defines tons of setup strings, each of
+which has a safe default value if it's not specified at object creation.
+As a result, you can specify no setup string, one setup string, or several
+setup strings with this attribute. If you specify several, separate them
+using semicola (<CODE>";"</CODE>). See the example below.
+<P>This supports <A HREF="sref_0_macros.html">macro resolution.</A>
+<P><B>Note:</B> Even though the <I>config</I> substring is optional, it is
+strongly recommended to always use an object ID setup string (like
+<CODE>"OBJECTID=&lt;APP_OBJECT&gt;"</CODE>), because otherwise WarpIN will not
+be able to delete your WPS objects upon de-installation.
+<P>Always terminate the entire setup string (even the last part, if you
+specify several) with a semicolon because some older versions
+of OS/2 (without fixpaks) get confused otherwise. Also, the <CODE>OBJECTID=</CODE>
+setup string should always be the last setup string for the same reason.
+
+<BR><DT><CODE>REPLACE="{YES|NO}"</CODE>
+<DD>Optional. If <CODE>REPLACE="YES"</CODE> is specified, an existing object with the
+same object ID is deleted before the new object is created. If <CODE>REPLACE="NO"</CODE>
+is specified (which is the <B>default</B>), an existing object only gets updated, but
+will remain in its old location.
+<P>This is the same as the "R" parameter to REXX SysCreateObject.
+
+</DL>
+
+<P><B>Example:</B> This will create a "SuperWord" folder on the Desktop and
+a program object for the "suprword.exe" executable in that new folder, using
+the target path specified with this package.
+<PRE>
+&lt;PCK INDEX="2" ...&gt;
+&lt;CREATEOBJECT
+    CLASSNAME="WPFolder"
+    TITLE="SuperWord Installation"
+    LOCATION="&lt;WP_DESKTOP&gt;"
+    SETUP="OBJECTID=&lt;SUPERWORDFOLDER&gt;;" /&gt;
+&lt;CREATEOBJECT
+    CLASSNAME="WPProgram"
+    TITLE="SuperWord"
+    LOCATION="&lt;SUPERWORDFOLDER&gt;"
+    SETUP="EXENAME=$(1)\bin\suprword.exe;OBJECTID=&lt;SUPERWORD&gt;;" /&gt;
+...
+&lt;/PCK&gt;
+</PRE>
+</BODY>
+</HTML>
+

@@ -1,0 +1,71 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Creating WPS Objects
+    </TITLE>
+</HEAD>
+<BODY>
+Even though the information on the <A HREF="script_02_getstart.html">previous page</A>
+and the <A HREF="splscr_1simple.html">minimal sample script</A> showed you how the
+basic principles of creating WarpIN scripts, you will probably want to have
+Workplace Shell objects created for your program.
+
+<P>This is fairly simple. There is a special element called
+<A HREF="sref_pck_CREATEOBJECT.html"><CODE>CREATEOBJECT</CODE></A>, which does
+exactly that.
+
+<P>WarpIN considers creating WPS objects part of the <B>"system configuration",</B>
+which is just a arbitrary term for changes made to the user's system other than
+unpacking files.
+(CONFIG.SYS changes, WPS class registration, and profile data fall into this
+category as well.)
+
+<P>As a general rule, all system configuration is specified in the script on
+a <B>per-package</B> basis. As a result, the <CODE>CREATEOBJECT</CODE> element
+is a sub-element of the <A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A>
+element. This has the consequence that WPS objects are only created if the
+corresponding package was selected for installation and has successfully been installed.
+
+<P>The <CODE>CREATEOBJECT</CODE> element has a number of attributes, which vaguely
+correspond to the parameters to the REXX <CODE>SysCreateObject</CODE> function.
+
+<P>A typical create-object sequence for an application would be like the following:
+
+<OL><LI>Create a <B>folder</B> on the desktop. This is done by specifying the
+<CODE>WPFolder</CODE> WPS class with the <CODE>CLASSNAME</CODE> attribute of the
+<CODE>CREATEOBJECT</CODE> element. Specify <CODE>&lt;WP_DESKTOP&gt;</CODE> with
+the <CODE>LOCATION</CODE> attribute to have the folder created on the WPS Desktop.
+
+<P>The setup string (specified with the <CODE>SETUP</CODE> attribute) must then
+specify an object ID for the new folder. This is necessary because for one,
+we need the object ID in step 2 to create a program object in the folder. Secondly,
+WarpIN needs the object ID to be able to delete the WPS objects on de-installation
+later.
+
+<P>The setup string for an object ID looks like <CODE>OBJECTID=&lt;STRING&gt;</CODE>.
+Note that all WPS object ID's must be enclosed in angle brackets.
+See the documentation for the
+<A HREF="sref_pck_CREATEOBJECT.html"><CODE>CREATEOBJECT</CODE></A> element for details.
+
+<P><LI>To create a <B>program object</B> in the new folder, use a second
+<CODE>CREATEOBJECT</CODE> element and specify the <CODE>WPProgram</CODE> WPS class.
+For <CODE>LOCATION</CODE>, specify the object ID of the folder, as specified above.
+
+<P>To specify the executable, use the <CODE>EXENAME</CODE> setup string. This is
+probably the first time you will encounter WarpIN
+<A HREF="sref_0_macros.html">macro resolution</A>, which allows you to have the
+target directory of a package (which was specified by the user before installation)
+inserted dynamically. This can be done by specifying:
+
+<PRE>SETUP="EXENAME=$(1)\bin\suprword.exe;OBJECTID=&lt;SUPERWORD&gt;;"</PRE>
+
+The <CODE>$(1)</CODE> stands for "target path of package with the index 1". See
+<A HREF="sref_0_macros.html">Macro resolution</A> for details.
+
+<P>Again, note the object ID given to the program object, so that WarpIN can later
+delete the object on de-installation.
+
+</OL>
+</BODY>
+</HTML>
+

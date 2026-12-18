@@ -1,0 +1,60 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Minimales Skript fÅr ein Paket</title>
+	</head>
+
+	<body>
+		Das folgende Skript stellt das minimale Skript fÅr ein Archiv dar, das nur ein einziges Paket mit dem Index 1 enthÑlt. Es werden keine WPS-Objekte erstellt, keine WPS-Klassen registriert, keine CONFIG.SYS-énderungen vorgenommen.
+		<p>Um dieses Skript zu verwenden, erstellen Sie ein Archiv, fÅgen Sie alle Ihre Dateien zum Paketindex 1 hinzu und fÅgen Sie dieses Skript hinzu.</p>
+		<p></p>
+		<pre>
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;iso-8859-1&quot;?&gt;
+&lt;!DOCTYPE warpin SYSTEM &quot;warpin.dtd&quot;&gt;
+&lt;WARPIN VERSION=&quot;0.9.6&quot;&gt;<br>
+&lt;!-- Hier kommen die verschiedenen Paketbeschreibungen, die zu den Paketen im Archiv passen mÅssen. --&gt;
+&lt;PCK INDEX=&quot;1&quot;
+     PACKAGEID=&quot;Beispielautor\Beispiel-App\Beispielpaket\1\0\0&quot;
+     TARGET=&quot;$(WARPIN_DEFAULTAPPSPATH)\SAMPLE&quot;
+     TITLE=&quot;Beispiel-App&quot;
+     SELECT=&quot;YES&quot;
+&gt;
+    &lt;DESCRIPTION&gt;Dieses Paket enthÑlt eine Beispielanwendung.&lt;/DESCRIPTION&gt;
+&lt;/PCK&gt;<br>
+&lt;!-- Hier kommen die verschiedenen Seiten. Das Element NEXTBUTTON kann weggelassen werden, mit Ausnahme der letzten Seite. --&gt;
+<br>
+&lt;!-- Seite 1: EinfÅhrende Readme-Seite, Word-Wrap-Format. --&gt;
+&lt;PAGE INDEX=&quot;1&quot; TYPE=&quot;README&quot;&gt;
+&lt;TEXT&gt;
+Bitte lesen Sie vor der Installation alle folgenden Punkte durch.
+WÑhlen Sie dann &quot;Weiter&quot;, um fortzufahren.
+WÑhlen Sie &quot;Abbrechen&quot;, um die Installation abzubrechen.<br>&lt;/TEXT&gt;<br>
+&lt;README FORMAT=&quot;FLOW&quot;&gt;Dies wÑre Ihre Readme in einem Text-View-Control, das ziemlich gro· sein kann.
+Es wird umbrochen, und ZeilenumbrÅche werden entfernt, es sei denn, es wird eine leere Zeile gefunden, die zwei AbsÑtze trennt.
+&lt;/README&gt;
+<br>&lt;/PAGE&gt;<br>
+&lt;!-- Die Seite TYPE=CONTAINER listet die Pakete auf, die installiert werden kînnen. --&gt;
+&lt;PAGE INDEX=&quot;2&quot; TYPE=&quot;CONTAINER&quot;&gt;
+&lt;TEXT&gt;
+Auf dieser Seite kînnen Sie die Markierung des Pakets aufheben, wenn es bereits installiert ist, oder den Zielpfad des Pakets Ñndern.
+&lt;/TEXT&gt;
+&lt;/PAGE&gt;<br>
+&lt;!-- Die Seite TYPE=CONFIGURE zeigt dem Benutzer die Konfiguration an. --&gt;
+&lt;PAGE INDEX=&quot;3&quot; TYPE=&quot;CONFIGURE&quot;&gt;
+&lt;TEXT&gt;
+Hier eine öbersicht was fÅr die Installation ausgewÑhlt wurde.<br>&lt;/TEXT&gt;
+&lt;/PAGE&gt;<br>
+&lt;!-- Eine weitere TEXT-Seite anzeigen, um den Benutzer darÅber zu informieren, da· die Installation beginnt. Wir verwenden das TARGET=&quot;0&quot; mit dem Element NEXTBUTTON, das die Installation startet. --&gt;
+&lt;PAGE INDEX=&quot;4&quot; TYPE=&quot;TEXT&quot;&gt;
+&lt;NEXTBUTTON TARGET=&quot;0&quot;&gt;I~nstallieren&lt;/NEXTBUTTON&gt;
+&lt;TEXT&gt;
+Klicken Sie nun die SchaltflÑche &quot;Installieren&quot;, um mit der Installation dieses Archivs zu beginnen.<br>&lt;/TEXT&gt;
+&lt;/PAGE&gt;
+&lt;/WARPIN&gt;</p>
+		</pre>
+		<br>
+	</body>
+</html>

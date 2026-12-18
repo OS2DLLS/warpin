@@ -1,0 +1,57 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Self-installing Archives
+    </TITLE>
+</HEAD>
+<BODY>
+Starting with V0.9.14, WarpIN also supports self-installing archives, which
+are regular WPI files with an executable stub. Those archives will have the
+<CODE>.EXE</CODE> extension and will run on their own, even if WarpIN is
+not installed locally.
+
+<P>There are three types of self-installing archives:
+
+<OL><LI>In the simplest case, the <CODE>.EXE</CODE> file is
+<B>simply the WPI file</B> with an executable
+stub (usually the <CODE>STUB.EXE</CODE> file in your WarpIN
+directory). If you double-click on such an executable, the stub will only search
+for whether WarpIN is already installed on the system. If so, the local WarpIN
+installation is used for installing the archive. If WarpIN is not installed
+locally, the installation will fail with an error message.
+
+<P>The advantage of using the <CODE>.EXE</CODE> type over plain <CODE>.WPI</CODE>
+files is that the download problems that many users have experienced with
+WPI files are avoided. Besides, if the user doesn't know what a <CODE>WPI</CODE>
+file is and where to get WarpIN, the executable will display a message where
+to get WarpIN if it's not installed.
+
+<P><LI>It is also possible to include a <B>minimal WarpIN</B> itself with the
+executable archive. If WarpIN is then not installed on the system, a temporary
+WarpIN is extracted from the archive and is then used for installing whatever
+else is in the archive. However, if WarpIN is already installed locally, that
+local copy is used to allow for proper de-installs.
+
+<P>This method is useful if, as an archive creator, you do not want to force
+your users to install WarpIN separately before they can install your archive.
+However, to be able to properly de-install your archive, your users must still
+have a full WarpIN installed.
+
+<P><LI>Finally, an archive creator may choose to include a
+<B>full WarpIN installation</B>
+and maybe install WarpIN together with the application to be installed.
+
+<P>An example of this type is the WarpIN distribution itself. Starting with V0.9.14,
+WarpIN itself is distributed as an <CODE>.EXE</CODE> file -- this is how the
+WarpIN installation works now.
+
+</OL>The default executable stub that comes with WarpIN (<CODE>STUB.EXE</CODE>)
+supports all these three methods.
+
+<P>To support installing itself, the package indices 30000 and above have
+been reserved for WarpIN itself. See
+<A HREF="wic_2add.html">"WIC -- Add mode"</A> for details.
+<BR>
+</BODY>
+</HTML>
+

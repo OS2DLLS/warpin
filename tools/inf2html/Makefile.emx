@@ -1,0 +1,19 @@
+# Makefile
+
+CC=gcc
+DEBUG=
+CFLAGS  = -Wall -Zmt -O2 -g
+LDFLAGS = -Zbin-files -Zmtd -s
+
+.SUFFIXES: .inf .hlp .ipf .html .obj .c .o .exe .a .lib
+
+all: inf2html.exe
+
+inf2html.exe: inf2html.o
+	$(CC) $(LDFLAGS) $(DEBUG) -o $@ $<
+
+inf2hml.o: inf2html.c ansi.h inf.h
+	$(CC) $(CFLAGS) $(DEBUG) -c -o $@ $<
+
+clean: 
+	@rm -f *.o *.obj $(LIB) bzip2.exe bzip2recover.exe sample1.rb2 sample2.rb2 sample1.tst sample2.tst

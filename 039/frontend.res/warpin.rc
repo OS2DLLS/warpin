@@ -1,0 +1,264 @@
+#include <os2.h>
+
+#include "frontend\dlgids.h"
+
+POINTER ID_ICON LOADONCALL MOVEABLE DISCARDABLE warpin.ico
+
+POINTER IDP_DESELECTED LOADONCALL MOVEABLE DISCARDABLE select1.ico
+POINTER IDP_SELECTED LOADONCALL MOVEABLE DISCARDABLE select2.ico
+POINTER IDP_SOMESELECTED LOADONCALL MOVEABLE DISCARDABLE select3.ico
+POINTER IDP_DEINSTALL LOADONCALL MOVEABLE DISCARDABLE deinstall.ico
+
+POINTER IDP_DB_QMARK LOADONCALL MOVEABLE DISCARDABLE db_qmark.ico
+POINTER IDP_DB_ERROR LOADONCALL MOVEABLE DISCARDABLE db_error.ico
+POINTER IDP_DB_OK    LOADONCALL MOVEABLE DISCARDABLE db_ok.ico
+POINTER IDP_DB_NEWER LOADONCALL MOVEABLE DISCARDABLE db_newer.ico
+POINTER IDP_DB_APP   LOADONCALL MOVEABLE DISCARDABLE db_app.ico
+
+BITMAP IDB_WARPINLOGO LOADONCALL MOVEABLE DISCARDABLE warpin.bmp
+
+MENU ID_WIM_MAINMENU
+BEGIN
+    SUBMENU     "~WarpIN", ID_WIM_WARPIN, MIS_TEXT
+    BEGIN
+        MENUITEM    "~Preferenze...", ID_WIMI_PREFERENCES
+        MENUITEM    "~Cartelle predefinite...", ID_WIMI_DEFAULTPATHS
+        MENUITEM SEPARATOR
+        MENUITEM    "~Esci\tAlt+F4", ID_WIMI_EXIT
+    END
+
+    /* the "Archive" menu is removed database mode */
+    SUBMENU     "~Archivio",    ID_WIM_ARCHIVE,   MIS_TEXT
+    BEGIN
+        MENUITEM    "~Contenuto...", ID_WIMI_ARCHIVE_VIEW, MIS_TEXT
+        MENUITEM    "Crea ~file CID...", ID_WIMI_ARCHIVE_CREATE_CID, MIS_TEXT
+    END
+
+    /* the "selections" menu is removed in database mode */
+    SUBMENU     "~Selezioni",    ID_WIM_SELECT,   MIS_TEXT
+    BEGIN
+        MENUITEM    "~Predefinito (usa le informazioni di selezione dall'archivio)", ID_WIMI_SELECT_DEFAULT, MIS_TEXT
+        MENUITEM    "~Ripara (seleziona installati)", ID_WIMI_SELECT_REPAIR, MIS_TEXT
+        MENUITEM    "~Aggiorna (seleziona obsoleti)", ID_WIMI_SELECT_UPDATE, MIS_TEXT
+        MENUITEM SEPARATOR
+        MENUITEM    "~Installazione Completa (seleziona tutto)", ID_WIMI_SELECT_FULL, MIS_TEXT
+        MENUITEM    "~Disinstallazione (deseleziona tutto)", ID_WIMI_SELECT_DEINSTALL, MIS_TEXT
+    END
+
+    /* the "View" menu is removed for all but database modes */
+    SUBMENU     "~Vista",    ID_WIM_VIEW,   MIS_TEXT
+    BEGIN
+        MENUITEM    "~Albero Applicazioni/Pacchetti", ID_WIMI_DATABASE_TREEVIEW
+        MENUITEM    "Solo dettagli ~Pacchetti", ID_WIMI_DATABASE_DETAILSVIEW
+        MENUITEM    SEPARATOR
+        MENUITEM    "Elenco ~File", ID_WIMI_VIEW_FILES, MIS_TEXT
+        MENUITEM    "~Configurazione", ID_WIMI_VIEW_CONFIG, MIS_TEXT
+    END
+
+    MENUITEM     "~Pacchetti", ID_WIM_PACKAGE, MIS_TEXT
+
+    SUBMENU     "~Guida",    ID_WIM_HELP,   MIS_TEXT
+    BEGIN
+        /* MENUITEM    "~Indice della Guida",       ID_WIMI_HELPINDEX,      MIS_TEXT */
+        MENUITEM    "Guida ~Generica\tF1",     ID_WIMI_HELPGENERAL,    MIS_TEXT
+        MENUITEM    "~Uso della Guida",       ID_WIMI_HELPUSINGHELP,  MIS_TEXT
+        MENUITEM SEPARATOR
+        MENUITEM    "Informazioni ~Prodotto",  ID_WIMI_HELPPRODUCTINFO, MIS_TEXT
+    END
+END
+
+MENU ID_WIM_DATABASE_APP LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    MENUITEM "~Disinstalla tutti i pacchetti...", ID_WIMI_DATABASE_DEINSTALLAPP
+    MENUITEM "~Verifica integritÖ...", ID_WIMI_DATABASE_VERIFYAPP
+    MENUITEM "", 1, MIS_SEPARATOR
+    MENUITEM "~Remuovi tutte le voci dal database...", ID_WIMI_DATABASE_REMOVEAPP
+END
+
+MENU ID_WIM_DATABASE_PACKAGE LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    MENUITEM "~Disinstalla pacchetto...", ID_WIMI_DATABASE_DEINSTALLPCK
+    MENUITEM "~Verifica integritÖ...", ID_WIMI_DATABASE_VERIFYPCK
+    MENUITEM "", 1, MIS_SEPARATOR
+    MENUITEM "~Remuovi voce dal database...", ID_WIMI_DATABASE_REMOVEPCK
+END
+
+MENU ID_WIM_DATABASE_LEFT_WHTSPACE LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    MENUITEM "~Vista", ID_WIM_DATABASE_VIEW, MIS_SUBMENU
+    BEGIN
+        MENUITEM "~Albero Applicazioni/Pacchetti", ID_WIMI_DATABASE_TREEVIEW
+        MENUITEM "Solo dettagli ~Pacchetto", ID_WIMI_DATABASE_DETAILSVIEW
+    END
+END
+
+MENU ID_WIM_DATABASE_RIGHT_WHTSPACE LOADONCALL MOVEABLE DISCARDABLE
+BEGIN
+    MENUITEM "~Vista", ID_WIM_DATABASE_VIEW, MIS_SUBMENU
+    BEGIN
+        MENUITEM    "Elenco ~file", ID_WIMI_VIEW_FILES, MIS_TEXT
+        MENUITEM    "~Configurazione", ID_WIMI_VIEW_CONFIG, MIS_TEXT
+    END
+END
+
+STRINGTABLE
+BEGIN
+    // package verification error messages
+    WPSI_FILEERROR                          "Errore con il file ""%s"". OS/2 ha riportato: ""%s"""
+    WPSI_EXISTINGFILENEWER                  "Il file ""%s"" ä stato sovrascritto con il nuovo file "
+                                            "(esistente: %s %s, database: %s %s)"
+    WPSI_EXISTINGFILEOLDER                  "Il file ""%s"" ä stato sovrascritto con il vecchio file "
+                                            "(esistente: %s %s, database: %s %s)"
+    /* the following added V1.0.11 (2006-08-09) [pr] */
+    WPSI_FILESIZECHANGED                    "La dimensione del file ""%s"" ä stata cambiata "
+                                            "(esistente: %s byte, database: %s byte)"
+    WPSI_DELETEERROR                        "Il file ""%s"" non puï essere cancellato. OS/2 ha riportato: ""%s"""
+    WPSI_DELETEDIRERROR                     "La cartella ""%s"" non puï essere rimossa poichÇ sono ancora presenti al suo interno %d cartella e %d file. Rimuoverla manualemnte."
+    WPSI_PACKAGEREMOVED                     "Il pacchetto ""%s"" ä stato rimosso dal database"
+
+    // configuration error messages
+    WPSI_CLASSDEREGISTERED                  "La classe WPS ""%s"" ä stata deregistrata"
+    WPSI_ERRORDEREGISTERINGCLASS            "Errore durante la deregistrazione della classe WPS ""%s"""
+    WPSI_CLASSUNREPLACED                    "Annullata la sostituzione della classe WPS ""%s"" con ""%s"""
+    WPSI_ERRORUNREPLACINGCLASS              "Errore durante l'annullamento della sostituzione della classe WPS ""%s"" con ""%s"""
+    WPSI_OBJECTDELETED                      "Oggetto ""%s"" cancellato"
+    WPSI_ERRORDELETINGOBJECT                "Errore durante la cancellazione dell'oggetto ""%s"""
+    WPSI_CFGSYSUNDONE                       "Annullato il cambiamento al file CONFIG.SYS (linea: ""%s"")"
+    WPSI_ERRORUNDOINGCFGSYS                 "Errore durante l'annullamento del cambiamento al file CONFIG.SYS (linea: ""%s"")"
+    WPSI_PROFILECLEARED                     "Cancellata la voce di profilo ""%s"""
+    WPSI_ERRORCLEARINGPROFILE               "Errore durante la cancellazione della voce di profilo (""%s"")"
+
+    WPSI_DEEXECUTING                        "Esecuzione della disinstallazione exec ""%s"", params ""%s"""
+    WPSI_DEEXECUTEDONE                      "Eseguito con disinstallazione exec"
+    WPSI_DEEXECUTEERROR                     "Si ä verificato l'errore %d durante l'esecuzione della disinstallazione exec ""%s"", params ""%s""!"
+
+    // extra warning message in "File exists" dialog
+    WPSI_WARNINGEXISTINGNEWER               "Attenzione: il file esistente ä pió nuovo!"
+
+    // window text after installation
+    WPSI_UPDATINGCONFIGSYS                  "Aggiornamento CONFIG.SYS..."
+    WPSI_REGISTERINGCLASSES                 "Registrazione classi Workplace Shell..."
+    WPSI_CREATINGOBJECTS                    "Creazione oggetti Workplace Shell..."
+
+    // stuff on Install dialog
+    WPSI_DRIVEXFREE                         "Disco %c: %s KB liberi"
+    WPSI_ELAPSED                            "trascorso"
+    WPSI_TOGO                               "to go"
+    WPSI_PACKAGEX                           "%d pacchetti su %d"
+    WPSI_FILEX                              "%d file su %d"
+
+    // column titles in Drive info window
+    WPSI_DRIVE                              "Disco"
+    WPSI_FREEKB                             "Libero\n(KB)"
+    WPSI_REQUIREDKB                         "Richiesto\n(KB)"
+
+    // Titles for database windows
+    WPSI_DB_MAINWINDOWTITLE                 "Database WarpIN"
+    WPSI_DB_DEINSTALLINGARCHIVE             "Disinstallazione Archivio"
+    WPSI_DB_DEINSTALLINGPACKAGE             "Disinstallazione Pacchetto"
+    WPSI_DB_DEINSTALLINGAPPLICATION         "Disinstallazione Applicazione"
+    WPSI_DB_VERIFYINGPACKAGE                "Verifica Pacchetto"
+    WPSI_DB_VERIFYINGAPPLICATION            "Verifica Applicazione"
+
+    // column titles in Package info window
+    WPSI_FILENAME                           "Nome file"
+    WPSI_SIZE                               "Dimensione"
+    WPSI_CREATIONDATE                       "Data creazione"
+    WPSI_LASTWRITEDATE                      "Data ultima scrittura"
+
+    WPSI_APPLICATION                        "Applicazione"
+    WPSI_PACKAGENAME                        "Nome pacchetto"
+    WPSI_VERSION                            "Versione"
+    WPSI_AUTHOR                             "Autore"
+    WPSI_TARGETPATH                         "Percorso destinazione"
+    WPSI_FILES                              "File"
+    WPSI_INSTALLDATE                        "Data installazione"
+    WPSI_INSTALLTIME                        "Orario installazione"
+
+    WPSI_VERIFYING                          "Verifica"
+    WPSI_DELETING                           "Cancellazione"
+    WPSI_DONE                               "Fatto!"
+
+    WPSI_NEXTBUTTON                         "~Avanti"
+    WPSI_BACKBUTTON                         "~Indietro"
+
+    WPSI_YES                                "~Sç"
+    WPSI_NO                                 "~No"
+
+    /* the following two changed V1.0.1 (2002-12-11) [umoeller] */
+    DID_OK                                 "~OK"
+    DID_CANCEL                             "~Cancella"
+
+    WPSI_HELP                              "~Guida"      // new V1.0.1 (2002-12-11) [umoeller]
+
+    WPSI_ABORT                              "~Annulla"
+    WPSI_RETRY                              "~Riprova"
+    WPSI_IGNORE                             "~Ignora"
+    WPSI_ENTER                              "I~nvio"
+    WPSI_YESTOALL                           "Sç per ~tutto"
+
+    WPSI_CLOSE                              "~Chiudi"
+
+    WPSI_VIEWSCRIPT                         "~Visualizza script..."
+    WPSI_SHOWMSGAGAIN                       "~Mostra di nuovo questo messaggio"
+
+    WPSI_SCRIPT                             "Script"
+
+    WPSI_TYPE                               "Tipo"
+    WPSI_CONFIGDATA                         "Dati di configurazione"
+
+    WPSI_PACKAGES                           "Pacchetti"
+    WPSI_INSTALLPATH                        "~Percorso di Installazione:"
+    WPSI_INSTALLEDVERSION                   "Versione ~Installata:"
+    WPSI_SYSTEMCONFIG                       "Configurazione Sistema"
+
+    // default paths dialog V1.0.1 (2002-12-11) [umoeller]
+    ID_WID_DEFAULTPATHS                     "Percorsi predefiniti"
+    ID_WIDI_DEFAULTAPPSPATH_TXT             "Cartella predefinita per le ~Applicazioni:"
+    ID_WIDI_DEFAULTTOOLSPATH_TXT            "Cartella predefinita per gli ~Strumenti:"
+
+    WPSI_CODEPAGENOSUPPORT1 "La codepage di visualizzazione %u selezionata non ä supportata da WarpIN. "
+    WPSI_CODEPAGENOSUPPORT2 "WarpIN non ä stato in grado di creare una tavola di conversione tra questa codepage "
+                            "ä Unicode.La codepage di visualizzazione ä stata reimpostata alla codepage di processo %u."
+    WPSI_USERGUIDE          "Guida Utente di WarpIN"
+    WPSI_PROGRAMMERGUIDE    "WarpIN Programmer's^Guide and Reference"
+    WPSI_ERRORREADINGPCKFILE    "Errore %d nella lettura del file ""%s"" dal pacchetto %d.\n"
+    WPSI_ERROREXTRACTINGPCKFILE "Errore %d nell'estrarre il file ""%s"" dal pacchetto %d.\n"
+    WPSI_BYTES              "byte"
+    WPSI_ARCHIVEREVISION    "Archivio: ""%s""\nRevisione WPI: %d"
+    WPSI_PACKAGE            "Pacchetto %d:\n"
+    WPSI_UNCOMPRESSEDFILES  "%s KB di file non compressi"
+
+    WPSI_ERRORMESSAGEERROR  "Errore nell'ottenere il messaggio per l'errore OS/2 %d"
+
+    WPSI_TOTAL              "Totale:"
+    WPSI_ERROR              "Errore"
+
+    WPSI_INSTALLERROR       "WarpIN: Errore d'Installazione"
+    WPSI_WARPINERROR        "WarpIN: Errore"
+    WPSI_PROCESSCODEPAGE    "Usa codepage di processo (attualmente %u)"
+
+    WPSI_TRAPMESSAGE1       "\nMessaggio TRAP di WarpIN -- Data: %04d-%02d-%02d, Ora: %02d:%02d:%02d\n"
+    WPSI_TRAPMESSAGE2       "-------------------------------------------------------\n"
+                            "\nSi ä verificato un errore interno in WarpIN.\n"
+                            "Contattare l'autore in modo che l'errore possa essere rimosso\n"
+    WPSI_TRAPMESSAGE3       "nelle future versioni di WarpIN. L'indirizzo e-mail dell'autore\n"
+                            "si puï trovare nella Guida Utente di WarpIN. Allegare alla e-mail\n"
+                            "questo file (%s) e descrivere con pió precisione possibile\n"
+    WPSI_TRAPMESSAGE4       "le condizioni del sistema nel momento in cui si ä manifestato\n"
+                            "l'errore.\n"
+                            "\nVersione WarpIN in esecuzione: %s built %s\n"
+    WPSI_UNEXPECTEDEXCEPTION  "WARPIN.EXE: nel thread %d si ä verificata un'eccezione C++ inaspettata"
+    WPSI_THREADNAME           " (nome thread: %s)"
+    WPSI_UNSUPPORTEDCODEPAGE1 "Codepage %u non supportata. "
+                              "WarpIN non ä stato in grado di creare una tabella di conversione tra la codepage e Unicode. "
+    WPSI_UNSUPPORTEDCODEPAGE2 "Ciï probabilmente significa che l'attuale codepage di sistema (che ä %u) non ä supportata. "
+                              "Provare a sceglierne una tra quelle supportate, come ad esempio la 850 o la 1004."
+    WPSI_MAINEXCEPTION        "Si ä verificato un'eccezione nel thread principale."
+    WPSI_INTERNALERROR        "WarpIN: Errore Interno"
+
+END
+
+rcinclude "warpin.dlg"
+
+

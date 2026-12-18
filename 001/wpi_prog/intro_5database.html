@@ -1,0 +1,26 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        The Global Database
+    </TITLE>
+</HEAD>
+<BODY>
+WarpIN maintains a global database of all the installed packages. Because of
+this, WarpIN can easily de-install all packages that have ever been installed
+and check for the installation status of a certain package, if another package
+requires this package to be installed first.
+<P>The global database resides in the WarpIN directory so that it does not get
+deleted even if OS/2 should ever need to be re-installed.
+<P>For each package which was ever installed using WarpIN, the global database
+contains the following:
+<UL><LI>all the information specified with the
+<A HREF="sref_main_PCK.html">PCK</A> element in the install script (package name,
+install path, CONFIG.SYS changes, WPS classes etc.);
+<P><LI>a complete list of all the files as they were unpacked during the
+install process, including the original file dates as they were in the
+source archive;
+<P><LI>the install date of the package.
+</UL>
+</BODY>
+</HTML>
+

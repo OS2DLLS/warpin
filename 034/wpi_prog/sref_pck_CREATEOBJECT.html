@@ -1,0 +1,126 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;CREATEOBJECT /&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+Un elemento <CODE>CREATEOBJECT</CODE> especifica un objeto del Workplace Shell
+que crear cuando se seleccione un paquete para instalarlo.
+
+<P>S¢lo se puede especificar en un bloque
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> y establece que si el paquete
+en el que aparece el elemento <CODE>CREATEOBJECT</CODE> se selecciona para
+instalarlo, deber°a crearse el objeto especificado.
+
+<P>Este elemento es opcional, pero puede aparecer m†s de una vez por elemento
+<CODE>PCK</CODE> bloque. Si aparecen varios elementos
+<CODE>WRITEPROFILE</CODE>, se procesan en el orden en que se declaran.
+Esto le permite crear primero una carpeta y luego objetos en ella. Note tambiÇn
+que todos los elementos
+<A HREF="sref_pck_REGISTERCLASS.html"><CODE>REGISTERCLASS</CODE></A> se
+procesan antes que los <CODE>CREATEOBJECT</CODE>, de forma que puede
+crear objetos de una clase que se acaba de registrar.
+
+<P>Este elemento ofrece la misma funcionalidad que la funci¢n REXX
+<CODE>SysCreateObject</CODE>.
+
+<P>Si se ha seleccionado para instalar alg£n paquete con un elemento
+<CODE>CREATEOBJECT</CODE>, WarpIN mostrar† una casilla correspondiente en
+la p†gina ÆConfiguraci¢n de sistemaØ (consulte el elemento <A
+HREF="sref_main_PAGE.html">PAGE</A> para m†s detalles).
+
+<P><B>Sintaxis:</B>
+
+<PRE>&lt;CREATEOBJECT
+    CLASSNAME="<I>nombredelaclase</I>"
+    TITLE="<I>t°tulo</I>"
+    LOCATION="<I>ubicaci¢n</I>"
+    [SETUP="<I>configuraci¢n</I>"]
+    [REPLACE="{YES|NO}"]
+/&gt;
+</PRE>
+
+Este elemento no tiene contenido y por tanto debe cerrarse con un car†cter
+Æ<CODE>/</CODE>Ø.
+
+<P><B>Atributos:</B>
+
+<DL>
+<DT><CODE>CLASSNAME="<I>nombredelaclase</I>"</CODE>
+
+<DD>Obligatorio. La clase del WPS de la que crear un objeto. Por ejemplo,
+para crear una carpeta, use Æ<CODE>WPFolder</CODE>Ø. Para crear un objeto de
+programa, use Æ<CODE>WPProgram</CODE>Ø.
+
+<BR><DT><CODE>TITLE="<I>t°tulo</I>"</CODE>
+
+<DD>Obligatorio. El t°tulo del nuevo objeto.
+
+<BR><DT><CODE>LOCATION="<I>ubicaci¢n</I>"</CODE>
+
+<DD>Obligatorio. La ubicaci¢n donde crear el nuevo objeto. êsta puede ser
+una v°a de acceso completa o un ID de objeto del WPS. Note que los IDs de
+objeto del WPS deben ir entre corchetes angulares (p.e.
+<CODE>LOCATION="&lt;WP_DESKTOP&gt;"</CODE>).
+
+<P>Admite <A HREF="sref_0_macros.html">resoluci¢n de macros</A>.
+
+<BR><DT><CODE>SETUP="<I>configuraci¢n</I>"</CODE>
+
+<DD>Opcional, pero se recomienda encarecidamente. Una cadena de
+configuraci¢n espec°fica de clase para el nuevo objeto.
+
+<P>Por cada una de sus clases, el WPS define montones de cadenas de
+configuraci¢n, cada una de las cuales tiene un valor por omisi¢n seguro si no
+se especifica a la creaci¢n del objeto. Como resultado puede especificar una
+cadena de configuraci¢n, ninguna o varias con este atributo. Si especifica
+varias, sep†relas usando puntos y comas (Æ<CODE>;</CODE>Ø). Vea el ejemplo m†s
+abajo.
+
+<P>Admite <A HREF="sref_0_macros.html">resoluci¢n de macros</A>.
+
+<P><B>Nota:</B> aunque la subcadena <I>configuraci¢n</I> es opcional, se
+recomienda encarecidamente usar siempre una cadena de configuraci¢n de ID de
+objeto (como Æ<CODE>OBJECTID=&lt;APP_OBJECT&gt;</CODE>Ø), porque de otra
+forma WarpIN no podr† eliminar sus nuevos objetos del WPS en una posible
+desinstalaci¢n posterior.
+
+<P>Termine siempre la cadena de configuraci¢n completa (incluso la £ltima
+parte, si especifica varias) con un punto y coma porque de otra forma algunas
+versiones antiguas de OS/2 (sin fixpaks) pueden no interpretarla correctamente.
+Por el mismo motivo, la cadena de configuraci¢n <CODE>OBJECTID=</CODE>
+deber°a ser tambiÇn la £ltima.
+
+<BR><DT><CODE>REPLACE="{YES|NO}"</CODE>
+
+<DD>Opcional. Si se especifica <CODE>REPLACE="YES"</CODE>, se elimina un objeto
+existente con el mismo ID de objeto antes de crear el nuevo. Si se especifica
+<CODE>REPLACE="NO"</CODE> (el valor <B>por omisi¢n</B>), un objeto existente
+s¢lo se actualiza y permanecer† en su ubicaci¢n anterior.
+
+<P>Es lo mismo que el par†metro ÆRØ para SysCreateObject en REXX.
+
+</DL>
+
+<P><B>Ejemplo:</B> esto crear† una carpeta para ÆSuperWordØ en el Escritorio y
+un objeto de programa para el ejecutable Æsuprword.exeØ en esa nueva carpeta
+utilizando la v°a de acceso de destino especificada para este paquete.
+
+<PRE>
+&lt;PCK INDEX="2" ...&gt;
+&lt;CREATEOBJECT
+    CLASSNAME="WPFolder"
+    TITLE="Instalaci¢n de SuperWord"
+    LOCATION="&lt;WP_DESKTOP&gt;"
+    SETUP="OBJECTID=&lt;SUPERWORDFOLDER&gt;;" /&gt;
+&lt;CREATEOBJECT
+    CLASSNAME="WPProgram"
+    TITLE="SuperWord"
+    LOCATION="&lt;SUPERWORDFOLDER&gt;"
+    SETUP="EXENAME=$(1)\bin\suprword.exe;OBJECTID=&lt;SUPERWORD&gt;;" /&gt;
+...
+&lt;/PCK&gt;
+</PRE>
+</BODY>
+</HTML>

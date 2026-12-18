@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>&lt;REGISTERCLASS /&gt;</title>
+	</head>
+
+	<body>
+		Ein <tt>REGISTERCLASS</tt>-Element gibt eine Workplace-Shell-Klasse an, die registriert werden soll, wenn ein Paket fÅr die Installation ausgewÑhlt wird.
+		<p>Dies kann nur in einem <a href="sref_main_PCK.html"><code>PCK</code></a>-Block angegeben werden und legt fest, da· die angegebene WPS-Klasse registriert werden soll, wenn das Paket, fÅr die Installation ausgewÑhlt wird, in dem das <a href=""><tt>REGISTERCLASS</tt></a>-Element erscheint.</p>
+		<p>Dieses Element ist optional, kann aber mehr als einmal pro <tt>PCK</tt>-Block erscheinen. Wenn mehrere <tt>REGISTERCLASS</tt>-Elemente erscheinen, werden sie in der Reihenfolge ihrer Angabe verarbeitet.</p>
+		<p>Wenn ein Paket mit einem <tt>REGISTERCLASS</tt>-Element fÅr die Installation ausgewÑhlt wurde, zeigt WarpIN auf der Seite &quot;Systemkonfiguration&quot; ein entsprechendes KontrollkÑstchen an (siehe dazu das Element <a href="sref_main_PAGE.html">PAGE</a>).</p>
+		<p><b>Syntax:</b></p>
+		<pre>&lt;REGISTERCLASS
+    CLASSNAME=&quot;<i>Klassen-Name</i>&quot;
+    DLLPATH=&quot;<i>DLL-Pfad</i>&quot;
+/&gt;
+</pre>
+		<p>Dies ist ein leeres Element und mu· daher mit einem &quot;/&quot;-Zeichen abgeschlossen werden.</p>
+		<p><b>Attribute:</b></p>
+		<dl>
+			<dt><code>CLASSNAME=&quot;<i>Klassenname</i>&quot;</code>
+			<dd>Der Name der zu registrierenden WPS-Klasse. Beachten Sie, da· bei WPS-Klassennamen die Gro·-/Kleinschreibung beachtet wird: <tt>WPFOLDER</tt> ist nicht dasselbe wie <tt>WPFolder</tt>.<br>
+				<br>
+			<dt><code>DLLPATH=&quot;<i>DLL-Pfad</i>&quot;</code>
+			<dd>Der vollstÑndige Pfad der DLL, die die Klasse enthÑlt. Wenn sich diese DLL auf dem <tt>LIBPATH</tt> befindet, genÅgt die Angabe des Dateinamens. Wir empfehlen jedoch nicht, WPS-DLLs auf dem <tt>LIBPATH</tt> zu platzieren, da dies die Deinstallation erschwert.
+			<p>Der <code>&quot;<i>DLL-Pfad</i>&quot;-Unterstring unterstÅtzt die </code><a href="sref_0_macros.html">Makro-Auflîsung</a>.</p>
+		</dl>
+		<p><b>Ein Beispiel:</b></p>
+		<pre>
+&lt;PCK INDEX=&quot;2&quot; ...&gt;
+&lt;REGISTERCLASS
+    CLASSNAME=&quot;XFolder&quot;
+    DLLNAME=&quot;$(1)\bin\xfldr.dll&quot; /&gt;
+...
+&lt;/PCK&gt;
+</pre>
+		<br>
+	</body>
+
+</html>

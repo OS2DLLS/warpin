@@ -1,0 +1,116 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+  <TITLE>La base de datos global</TITLE>
+</HEAD>
+<BODY>
+Actualmente, la base de datos global es un archivo INI (binario) de OS/2,
+por lo que si dispone de un editor de archivos INI podr  abrirla con facilidad
+por su cuenta.
+
+<P>Se eligi¢ este enfoque en caso de que la base de datos se pudiera corromper
+(aunque esto no es probable), de modo que los usuarios experimentados pudiesen
+intentar repararla por s¡ mismos.
+
+<P>Las aplicaciones del archvo INI son los IDs de paquete en cinco partes tal
+como se especifican en los elementos <A
+HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> de la
+<A HREF="intro_3scripts.html">secuencia de instalaci¢n</A>.
+
+<P>Por cada ®Aplicaci¢n¯ (es decir, paquete instalado) visible en el archivo
+hay varias claves INI, no todas las cuales tienen que estar presentes
+(dependiendo del paquete).
+
+<P>A continuaci¢n encontrar  la lista de claves INI que se utilizan actualmente
+(por paquete). ®TC¯ se¤ala una cadena de texto terminada por un car cter 0x00.
+
+<UL><LI><B>"ClearPrfAttrs"</B> (TC): lo que se especific¢ en el elemento
+<A HREF="sref_pck_CLEARPROFILE.html"><CODE>CLEARPROFILE</CODE></A>.
+
+<P><LI><B>"Codepage"</B> (TC): lo que se especific¢ en el atributo
+<CODE>CODEPAGE</CODE> de la etiqueta <A HREF="sref_1_WARPIN.html">WARPIN</A>.
+
+<P><LI><B>"ConfigSysAttrs"</B> (TC): lo que se especific¢ en el elemento
+<A HREF="sref_pck_CONFIGSYS.html"><CODE>CONFIGSYS</CODE></A>.
+
+<P><LI><B>"ConfigSysDone"</B> (TC): una lista de las entradas que realmente se
+escribieron en el archivo CONFIG.SYS. Las primeras letras indican de forma un
+tanto cr¡ptica lo que pas¢ concretamente.
+
+<P><LI><B>"DeExecuteAttrs"</B> (TC): lo que se especific¢ en el elemento
+<A HREF="sref_pck_DEEXECUTE.html"><CODE>DEEXECUTE</CODE></A>.
+
+<P><LI><B>"DeExecuteResolved"</B> (TC): una lista de entradas que ejecutar al
+desinstalar, con las macros ya resueltas.
+
+<P><LI><B>"Description"</B> (TC): la descripci¢n del paquete de la etiqueta
+<A HREF="sref_pck_DESCRIPTION.html">PCK</A>.
+
+<P><LI><B>"DirsCreated"</B> (TC): una lista de los directorios creados durante
+la instalaci¢n.
+
+<P><LI><B>"ExecuteAttrs"</B> (TC): lo que se especific¢ en el elemento
+<A HREF="sref_pck_EXECUTE.html"><CODE>EXECUTE</CODE></A>.
+
+<!--
+<P><LI><B>"ExecuteDone"</B> (TC): lo que se ejecut¢ en realidad durante la
+instalaci¢n. Actualmente no se usa.
+-->
+
+<P><LI><B>"Files":</B> una lista de todos los archivos instalados; cada
+entrada, en formato binario, se desglosa as¡:
+
+<PRE>
+CHAR[]   BYTE  time_t  time_t  ULONG  BYTE
+archivo   0     modif  creado  tama¤o  0</PRE>
+
+Es decir, primero el nombre de archivo (TC), la fecha de £ltima modificaci¢n y
+luego la de creaci¢n. <CODE>time_t</CODE> es una estructura de cuatro bytes
+de la biblioteca en tiempo de ejecuci¢n de C (definida en <CODE>time.h</CODE>).
+A continuaci¢n, el tama¤o del archivo descomprimido (ULONG = cuatro bytes)
+y otro byte 0.
+
+<P><LI><B>"InstallDateTime"</B>: fecha y hora de instalaci¢n del paquete.
+
+<P><LI><B>"InstalledUsing"</B> (TC): la versi¢n de WarpIN usada para instalar
+el paquete.
+
+<P><LI><B>"KillProcessAttrs"</B> (TC): lo que se especific¢ en el elemento
+<A HREF="sref_pck_KILLPROCESS.html"><CODE>KILLPROCESS</CODE></A>.
+
+<P><LI><B>"RegisterAttrs"</B> (TC): lo que se especific¢ en el elemento
+<A HREF="sref_pck_REGISTERCLASS.html"><CODE>REGISTERCLASS</CODE></A>.
+
+<P><LI><B>"RegisterDone"</B> (TC): los nombres de las clases que se intentaron
+registrar realmente (incluso si fall¢ el registro).
+
+<P><LI><B>"ReplaceAttrs"</B> (TC): lo que se especific¢ en el elemento
+<A HREF="sref_pck_REPLACECLASS.html"><CODE>REPLACECLASS</CODE></A>.
+
+<P><LI><B>"ReplaceDone"</B> (TC): los nombres de las clases que se intentaron
+sustituir realmente (incluso si las sustituciones fallaron).
+
+<P><LI><B>"Requires"</B> (TC): un ID de paquete en cinco partes (elemento
+<A HREF="sref_pck_REQUIRES.html"><CODE>REQUIRES</CODE></A>).
+
+<P><LI><B>"TargetPath"</B> (TC): lo que el usuario introdujo como directorio
+destino para este paquete.
+
+<P><LI><B>"WIPackHeader":</B> una copia exacta de la cabecera del paquete
+hallada en el archivador original. Se trata de una estrutura binaria; consulte
+la definici¢n de <CODE>WIPackHeader</CODE> en <CODE>wiarchive.h</CODE>.
+
+<P><LI><B>"WPSObjectAttrs"</B> (TC): lo que se especific¢ en el elemento
+<A HREF="sref_pck_CREATEOBJECT.html"><CODE>CREATEOBJECT</CODE></A>.
+
+<P><LI><B>"WPSObjectDone"</B> (TC): los IDs de los objetos que se crearon
+realmente.
+
+<P><LI><B>"WritePrfAttrs"</B> (TC): lo que se especific¢ en el elemento
+<A HREF="sref_pck_WRITEPROFILE.html"><CODE>WRITEPROFILE</CODE></A>.
+
+<P><LI><B>"WritePrfDone"</B> (TC): una lista de las entradas que realmente se
+escribieron a los archivos INI.
+</UL>
+<BR>
+</BODY>
+</HTML>

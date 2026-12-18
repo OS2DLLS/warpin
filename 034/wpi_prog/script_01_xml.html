@@ -1,0 +1,115 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Introducci¢n a XML
+    </TITLE>
+</HEAD>
+<BODY>
+Desde WarpIN 0.9.6, las secuencias de instalaci¢n de WarpIN cumplen el est ndar
+XML. Si no sabe lo que es XML, se supone que esta secci¢n debe darle una
+corta introducci¢n.
+
+<P>XML significa ®eXtensible Markup Language¯: lenguaje de marcado extensible.
+Si conoce HTML, XML le parecer  muy similar al principio. Usa una sintaxis
+similar para sus etiquetas con corchetes angulares (ahora se llaman elementos),
+los elementos pueden tener atributos y ese tipo de cosas.
+
+<P>Si no conoce HTML, conform‚monos con decir que XML es una forma de
+estructurar documentos. Los documentos XML son archivos de texto simple, pero
+contienen ®mandatos¯ especiales, que se llaman <B>elementos</B>. Por
+definici¢n, todo el XML situado entre corchetes angulares (p.e.
+<CODE>&lt;MANDATO&gt;</CODE>) es un elemento.
+
+<P>Adem s, XML puede agrupar datos mediante <B>etiquetas de apertura y
+cierre</B>. La etiqueta de cierre es id‚ntica a la de apertura, excepto que
+comienza con una barra. Por ejemplo, sabiendo que el elemento para ®texto en
+negrita¯ es ®<CODE>B</CODE>¯, puede destacar un fragmento de texto englob ndolo
+as¡: <CODE>&lt;B&gt;texto en negrita&lt;/B&gt;</CODE>.
+
+<P>Sin embargo, comparado con HTML, XML es a la vez m s estricto y m s
+flexible.
+
+<P>Es m s estricto porque fuerza reglas sintaticas m s estrictas para evitar el
+caos actual de la sintaxis HTML. Entre otras cosas, XML impone los siguientes
+requisitos:
+
+<UL><LI>Todos los elementos deben tener etiquetas de cierre y apertura, p.e.
+<CODE>&lt;P&gt;...&lt;/P&gt;</CODE>.
+
+<P><LI>Si no las tienen (XML denomina ®sin contenido¯ a estos elementos, deben
+tener una barra al final, p.e. <CODE>&lt;HR WIDTH="100%" /&gt;</CODE>.
+
+<P><LI>Todos los atributos deben tener valores, y el valor debe estar
+entrecomillado con comillas simples o dobles, as¡:
+<CODE>ATRIBUTO="VALOR"</CODE>.
+
+<P><LI>XML distingue may£sculas y min£sculas. El elemento
+<CODE>&lt;P&gt;</CODE> no es lo mismo que el elemento <CODE>&lt;p&gt;</CODE>.
+
+</UL>
+
+Por otro lado, XML es mucho m s flexible que HTML porque puede definir los
+elementos por su cuenta. Esto se hace con una ®<B>declaraci¢n de tipo de
+documento</B>¯ (DTD: Document Type Definition) que declara qu‚ elementos y
+atributos se pueden usar en qu‚ contexto. La DTD puede residir bien en el
+propio documento u otro archivo axterno, normalmente con la extensi¢n
+<CODE>.dtd</CODE>. (La sintaxis de las DTDs es distinta de la del verdadero
+documento XML, y no entraremos en eso aqu¡.)
+
+<P>Como resultado, mientras que HTML s¢lo puede mostrar texto de forma
+predefinida, los documentos XML pueden conener cualquier cosa. Pueden
+utilizarse para texto, bases de datos, hojas de c lculo o lo que sea. Para ser
+precisos, ‚se es exactamente el prop¢sito de XML: definir una infraestructura
+para cualquier tipo de documento.
+
+<P>Aqu¡ tiene una ®bibliograf¡a¯ como ejemplo de documento XML. En XML s¢lo
+puede habar un elemento ®ra¡z¯, que en este caso habr¡amos definido como
+<CODE>&lt;bibliograf¡a&gt;</CODE>. (Es parecido a la etiqueta <CODE>HTML</CODE>
+en HTML.) Cada libro de la bibliograf¡a ser¡a un elemento
+<CODE>&lt;libro&gt;</CODE>, que a su vez contendr¡a elementos
+<CODE>&lt;autor&gt;</CODE> y
+<CODE>&lt;t¡tulo&gt;</CODE> entre sus datos.
+
+<PRE>
+&lt;?xml version="1.0"?&gt;
+&lt;bibliograf¡a&gt;
+&lt;libro&gt;
+    &lt;autor&gt;Ulrich M”ller&lt;autor&gt;
+    &lt;t¡tulo&gt;Gu¡a y Referencia de WarpIN para Programadores&lt;/t¡tulo&gt;
+&lt;/libro&gt;
+&lt;libro&gt;
+    &lt;autor&gt;Ulrich M”ller&lt;autor&gt;
+    &lt;t¡tulo&gt;Gu¡a y Referencia del Usuario de WarpIN&lt;/t¡tulo&gt;
+&lt;/libro&gt;
+&lt;/bibliograf¡a&gt;
+</PRE>
+
+La primera l¡nea es obligatoria para todos los documentos XML y define la
+versi¢n de XML (1.0 es la £nica hasta ahora) y algunas otras cosas que no vamos
+a describir aqu¡.
+
+<P>Como podr¡a imginar, un ®documento XML¯ por s¡ mismo no sirve de gran cosa.
+Puesto que un documento XML puede contener cualesquiera datos en cualquier
+estructura, mientras obedezca las reglas sint cticas de XML, se adhiere al
+est ndar. Para ser precisos, en realidad XML ni siquiera es un lenguaje, es m s
+bien un ®metalenguaje¯ que establece reglas sobre c¢mo definir cierto tipo de
+documentos. Sin embargo, c¢mo interpretar los datos depende de la aplicaci¢n
+que los lee.
+
+<P>Y entra WarpIN. El lenguaje de instalaci¢n descrito en este documento se
+adhiere al est ndar XML, pero WarpIN s¢lo reaccionar  a las secuencias de
+instalaci¢n de la forma que el usuario espera (es decir, mostrar p ginas,
+extraer archivos y dem s) Por otro lado, WarpIN no admitir  archivos XML que no
+obedezcan las convenciones de WarpIN.
+
+<P>Sin embargo, adherirse al est ndar XML tiene la ventaja de que cualquier
+analizador sint ctico de XML puede leer una secuencia de instalaci¢n de WarpIN,
+e incluso aunque no vaya a instalar un programa, puede mostrar los datos. Por
+ejemplo, puede cargar una en Mozilla (que tiene un analizador sint ctico de XML
+interno), y Mozilla puede mostrarla, as¡ como indicar errores en la sintaxis
+XML. A£n mejor, puesto que la DTD de WarpIN est  disponible en un archivo
+separado, Mozilla puede incluso comprobar la correcta ordenaci¢n de los
+elementos en sus secuencias de instalaci¢n.
+<BR>
+</BODY>
+</HTML>

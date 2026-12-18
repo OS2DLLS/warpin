@@ -1,0 +1,52 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Paket-IDs</title>
+	</head>
+
+	<body>
+		WarpIN verwendet Paket-IDs, um Pakete in der globalen Datenbank zu identifizieren. Dies unterscheidet sich von den Paketindizes in einem Archiv, die nicht irgendwo gespeichert sind, sondern nur verwendet werden, wenn ein Archiv geîffnet ist. Paket-IDs werden intern in WarpIN stÑndig verwendet, z.B. um AbhÑngigkeiten bei der Installation und Deinstallation zu prÅfen.
+		<p>Insbesondere mu· eine Paket-ID mit dem Attribut <code>PACKAGEID</code> zum <code><a href="sref_main_PCK.html">PCK</a></code>-Element angegeben werden.</p>
+		<p>Eine Paket-ID hat immer dieses Format:</p>
+		<pre>
+&quot;<i>Hersteller</i>\Anwendung\Paket\<i>Haupt</i>\<i>Neben</i>[\R<i>evision</i>]&quot;
+
+</pre>
+		Mit anderen Worten, die ID-Zeichenkette mu· aus genau fÅnf oder sechs Teilzeichenketten bestehen, getrennt durch Backslash (&quot;\&quot;) Zeichen. Die Teilzeichenketten sind:
+		<ol>
+			<li><code><i>Hersteller</i></code>: Ihr Unternehmen oder Ihr persînlicher Name. Dies wird dem Benutzer angezeigt.
+			<p></p>
+			<li><code><i>Anwendung</i></code>: Der Name der Anwendung, zu der dieses Paket gehîrt. Da in der globalen Datenbank nur Pakete, nicht Archive gespeichert sind, werden Anwendungen zusammengefa·t. Mit anderen Worten, Pakete kînnen die gleiche Anwendung angeben, obwohl sie aus verschiedenen physischen Archiven installiert wurden.
+			<p>Die Anwendung wird dem Benutzer nur im Datenbankmodus angezeigt.</p>
+			<p>Als Faustregel gilt: Wenn Sie mehrere Pakete im selben Archiv haben, sollten diese den gleichen Anwendungstitel tragen. Bitte verwenden Sie nicht mehrere Anwendungstitel, wenn Sie Ihre Software in mehrere Pakete aufteilen... verwenden Sie stattdessen mehrere Paketnamen mit derselben Anwendung, sonst erhÑlt der Benutzer eine kompliziertere Darstellung in der Datenbank.</p>
+			<p></p>
+			<li><code><i>Paket</i></code>: Name des Pakets. Diese wird nur in der globalen Datenbank gespeichert, um das Paket innerhalb der Anwendung zu identifizieren, und dem Benutzer nur im Datenbankmodus angezeigt. Im Installationsmodus sieht der Benutzer stattdessen, was mit dem Attribut <code>TITLE</code> fÅr das <code><a href="sref_main_PCK.html">PCK</a></code>-Element angegeben ist.
+			<p></p>
+			<li><code><i>Haupt</i></code>: Die Hauptversionsnummer des Pakets.
+			<p></p>
+			<li><code><i>Neben</i></code>: Die Neben-Versionsnummer des Pakets.
+			<p></p>
+			<li><code><i>Revision</i></code>: Die Versionsnummer der Revision des Pakets. Dies ist optional (wenn Sie es vorziehen, eine Linux-Ñhnliche Versionsnummerierung zu verwenden); Wenn die Revision nicht angegeben ist, wird diese als 0 angenommen.
+		</ol>
+		<br>
+		<br>
+		<b>Beispiel</b> (fÅr eine Anwendung &quot;Super Textverarbeitung&quot;, die zwei Unterpakete hat):
+		<pre>
+PACKAGEID=&quot;SuperSoft\Super Word Processor\Executables\1\0&quot;
+PACKAGEID=&quot;SuperSoft\Super Word Processor\SpellingDict\1\0&quot;
+
+</pre>
+		<b>Anmerkungen:</b>
+		<ol>
+			<li>WarpIN-Paket-IDs sind case-sensitive. <code>SUPERSOFT</code> ist nicht dasselbe wie <code>SuperSoft</code>.
+			<p></p>
+			<li>Wenn Sie ASCII-Zeichen Åber 127 verwenden (z.B. deutsche Umlaute), sollten Sie das Attribut <code>CODEPAGE</code> auf das Element <code><a href="sref_1_WARPIN.html">WARPIN</a></code> setzen, auch um sicherzustellen, da· diese Zeichenketten auf allen Computern mit allen Codepages funktionieren. Andernfalls kînnen die Zeichenkettenvergleiche von WarpIN spÑter fehlschlagen.
+			<p></p>
+			<li>Sie kînnen Leerzeichen in den Teilzeichenketten verwenden.
+		</ol>
+	</body>
+
+</html>

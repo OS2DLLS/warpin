@@ -1,0 +1,39 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Introduction
+    </TITLE>
+</HEAD>
+<BODY>
+This is the complete reference of elements that WarpIN will understand in installation
+scripts.
+See the <A HREF="intro_3scripts.html">"Installation Scripts"</A>
+page for an overview where the different
+elements should be placed in a script.
+
+<P>This list is complete. No other elements will be understood, so don't expect any
+standard HTML elements to work.
+
+<P>Some terminology:
+
+<UL><LI>A <B>"tag"</B> is another word for XML markup. This usually is
+in angle brackets.
+
+<P><LI>An <B>"element"</B> consists of at least one tag.
+
+<P><B>Non-empty elements</B> consist of an opening and a closing tag, e.g.
+<CODE>&lt;PAGE INDEX="1"&gt; ... <CODE>/PAGE</CODE></CODE>.
+
+<P>By contrast, with XML (unlike HTML), <B>empty elements</B>
+(with no matching closing tag) must be terminated with <CODE>" /"</CODE>
+(e.g. <CODE>&lt;CREATEOBJECT ... /&gt;</CODE>).
+
+<P><LI>An <B>"attribute"</B> is an additional parameter which comes after the actual
+tag; in the above example, this would be the <CODE>INDEX="1"</CODE> string.
+With XML, attributes can only appear in an opening tag (or in the tag of an
+empty element). Also, attributes must have a value, and the value must be in quotes.
+
+</UL>
+
+</BODY>
+</HTML>

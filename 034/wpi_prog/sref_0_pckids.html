@@ -1,0 +1,81 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        IDs de paquete
+    </TITLE>
+</HEAD>
+<BODY>
+WarpIN identifica los paquetes de la base de datos global mediante cadenas
+de texto que denominamos identificadores: IDs de paquete. Son diferentes de los
+°ndices dentro del archivador, que no se almacenan en ninguna parte y s¢lo se
+utilizan mientras el paquete est† abierto. WarpIN utiliza continuamente los IDs
+de paquete, por ejemplo para las dependencias al instalar o desinstalar.
+
+<P>M†s ostensiblemente, se debe especificar un ID de paquete en el atributo
+<CODE>PACKAGEID</CODE> de cada elemento <A
+HREF="sref_main_PCK.html"><CODE>PCK</CODE></A>.
+
+<P>Un ID de paquete siempre tiene este formato:
+
+<PRE>Æ<I>autor</I>\<I>aplicaci¢n</I>\<I>paquete</I>\<I>mayor</I>\<I>menor</I>[\<I>revisi¢n</I>]Ø
+</PRE>
+
+En otras palabras, la cadena o ID debe consistir exactamante en cinco o seis
+subcadenas separadas por contrabarras (Æ\Ø). Las subcadenas son:
+
+<OL><LI><CODE><I>autor</I></CODE>: nombre personal o de su compa§°a. Se
+muestra al usuario.
+
+<P><LI><CODE><I>aplicaci¢n</I></CODE>: el nombre de la aplicaci¢n a la que
+pertenece este paquete. Puesto que s¢lo se almacenan paquetes, y no
+archivos, en la base de datos gloabl, esto los agrupa por aplicaciones. En
+otras palabras, los paquetes pueden especificar la misma aplicaci¢n incluso
+aunque se instalaran desde archivos f°sicamente distintos.
+
+<P>La aplicaci¢n s¢lo se muestra al usuario en modo base de datos.
+
+<P>Como regla r†pida, si tiene varios paquetes en el mismo archivador,
+deber°an especificar la misma aplicaci¢n. Por favor, no use t°tulos de
+aplicaci¢n distintos si divide su programa en varios paquetes... en su
+lugar, utilice nombres de paquete distintos con el mismo nombre de aplicaci¢n,
+o complicar† la informaci¢n mostrada al usuario en la base de datos.
+
+<P><LI><CODE><I>paquete</I></CODE>: nombre del paquete. êste s¢lo se almacena
+en la base de datos global para identificar el paquete dentro de la aplicaci¢n
+y s¢lo se muestra al usuario en modo base de datos. En modo instalar, el
+usuario ve el valor especificado en el atributo <CODE>TITLE</CODE> de cada
+elemento <A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A>.
+
+<P><LI><CODE><I>mayor</I></CODE>: el n£mero principal de versi¢n del paquete.
+
+<P><LI><CODE><I>menor</I></CODE>: el n£mero menor de versi¢n del paquete.
+
+<P><LI><CODE><I>revisi¢n</I></CODE>: el n£mero de revisi¢n de la versi¢n del
+paquete. êste es opcional (si prefiere usar numeraci¢n de versi¢n de estilo
+Linux); si no se especifica la revisi¢n, se supone que es 0.
+
+</OL>
+
+<B>Ejemplo</B> (para una aplicaci¢n procesador de texto ÆSuper WordØ que se
+divide en dos paquetes):
+<PRE>
+PACKAGEID="SuperSoft\Super Word\Ejecutables\1\0"
+PACKAGEID="SuperSoft\Super Word\Diccionario\1\0"
+</PRE>
+<B>Notas:</B>
+
+<OL><LI>Los IDs de paquete de WarpIN distinguen may£sculas y min£sculas.
+<CODE>SUPERSOFT</CODE> no es lo mismo que <CODE>SuperSoft</CODE>.
+
+<P><LI>Si utiliza caracteres ASCII m†s all† del 127 (p.e. vocales acentuadas o
+e§es), tambiÇn deber°a establecer el atributo
+<CODE>CODEPAGE</CODE> del elemento <A
+HREF="sref_1_WARPIN.html"><CODE>WARPIN</CODE></A> para asegurarse de que la
+cadena funciona en todos los sistemas con todas las p†ginas de c¢digos. De lo
+contrario, las comparaciones de cadenas de WarpIN podr°an fallar m†s adelante.
+
+<P><LI>Pueden utilizarse espacios en las subcadenas.
+
+</OL>
+</BODY>
+</HTML>

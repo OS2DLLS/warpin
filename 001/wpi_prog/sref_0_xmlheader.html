@@ -1,0 +1,31 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        WarpIN XML Document Header
+    </TITLE>
+</HEAD>
+<BODY>
+With WarpIN scripts, the XML document header must exactly look like the following:
+
+<PRE>
+&lt;?xml version="1.0" encoding="iso-8859-1"?&gt;
+&lt;!DOCTYPE warpin SYSTEM "warpin.dtd"&gt;
+</PRE>
+
+This must appear before the <A HREF="sref_1_WARPIN.html">WARPIN</A> element,
+so we get the following:
+
+<PRE>
+&lt;?xml version="1.0" encoding="iso-8859-1"?&gt;
+&lt;!DOCTYPE warpin SYSTEM "warpin.dtd"&gt;
+<P>
+&lt;WARPIN VERSION="0.9.6"&gt;
+    ...     &lt;!-- all the other elements
+                    making up the script --&gt;
+&lt;/WARPIN ...&gt;
+</PRE>
+
+<BR>
+</BODY>
+</HTML>
+

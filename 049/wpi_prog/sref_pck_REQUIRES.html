@@ -1,0 +1,33 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>&lt;REQUIRES&gt; ... &lt;/REQUIRES&gt;</title>
+	</head>
+
+	<body>
+		Ein <tt>REQUIRES</tt>-Element spezifiziert eine <b>Paketabh„ngigkeit</b>.
+		<p>Diese kann nur in einem <a href="sref_main_PCK.html"><code>PCK</code></a>-Block angegeben werden und legt fest, daá das Paket, in dem das Element <tt>REQUIRES</tt> erscheint, von einem anderen zu installierenden Paket abh„ngt.</p>
+		<p>Dieses Element ist optional, kann aber mehr als einmal pro <tt>PCK</tt>-Block erscheinen. Dieses Element hat <b>keine Attribute</b>.</p>
+		<p>Eine Abh„ngigkeit hat unter anderem folgende Konsequenzen:</p>
+		<ul>
+			<li>W„hrend der Installation fragt WarpIN die <a href="intro_5database.html">globale Datenbank</a> des Benutzers fr das angegebene Paket ab. Wenn dieses Paket nicht installiert oder zu alt ist, gibt WarpIN dem Benutzer eine Warnmeldung.
+			<li>WarpIN wird sich weigern, ein Paket zu deinstallieren, von dem andere Pakete abh„ngen.
+		</ul>
+		Das Element <tt>REQUIRES</tt> gibt es in zwei Varianten:
+		<ul>
+			<li><code>&lt;REQUIRES&gt;<i>vendor</i>\<i>application</i>\<i>package</i>\<i>major</i>\<i>minor</i>[\<i>revision</i>]&lt;/REQUIRES&gt;</code>
+			<p>Wenn eine nicht-dezimale Zeichenkette angegeben wird, funktioniert dies wie im Attribut PACKAGEID (siehe <a href="sref_0_pckids.html">Package IDs</a>). Dies ist ntzlich, wenn ein Paket in Ihrem Produkt ein Add-on zu einer anderen Software ist, die ebenfalls im WarpIN-Archivformat verteilt wird. Natrlich setzt dies voraus, daá Sie die ID-Zeichenkette dieses Pakets kennen.</p>
+			<p>Beachten Sie, daá in diesem Zusammenhang die Versionsunterteilung (&quot;<tt>major\minor[\revision]</tt>&quot;) als die <i>Mindestversion</i> dieses Pakets verstanden wird, die fr die Funktionsf„higkeit Ihres Pakets erforderlich ist. Jede installierte h”here Version wird von WarpIN akzeptiert. (Wenn Sie keine bestimmte Version ben”tigen, geben Sie &quot;<tt>0\0\0</tt>&quot; an, da jede installierte Versionsnummer h”her sein wird.)<br>
+				<br>
+			</p>
+			<li><code>&lt;REQUIRES&gt;<i>index</i>&lt;/REQUIRES&gt;</code>
+			<p>Wenn nur eine Dezimalzahl angegeben wird, wird auf das Paket im aktuellen Archiv mit dem <i>Index</i> verwiesen, der existieren muá.</p>
+			<p>Intern speichert dies dann die <tt>PACKAGEID</tt> dieses Pakets als Anforderung, so daá dies nur eine Abkrzung ist, damit Sie diese Paket-IDs nicht st„ndig neu eingeben mssen. Sie k”nnen natrlich auch die Paket-ID eines anderen Pakets im Archiv angeben.</p>
+		</ul>
+		Im Gegensatz zum Attribut <code>SELECT=NODESELECT</code> zum <a href="sref_main_PCK.html"><code>PCK</code></a>-Element speichert das <tt>REQUIRES</tt>-Element eine Abh„ngigkeit in der Datenbank. Es ist daher wichtig, daá Sie diese immer fr die Spezifikation von Abh„ngigkeiten verwenden.<br>
+	</body>
+
+</html>

@@ -1,0 +1,85 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Getting Started
+    </TITLE>
+</HEAD>
+<BODY>
+Even though there are many WarpIN script elements (which are all listed
+in the <A HREF="050scriptref.html">"Script element reference"</A>), you
+will not need all of them.
+
+<P>The basic rules for WarpIN scripts are as follows:
+
+<OL><LI>Since WarpIN scripts are XML-compliant, they must start with a
+special XML header. See <A HREF="sref_0_xmlheader.html">WarpIN XML document header</A>
+for details.
+
+<P><LI>The entire rest of the script must be enclosed in <CODE>&lt;WARPIN&gt;</CODE>
+and <CODE>&lt;/WARPIN&gt;</CODE> tags. We will call that the <CODE>WARPIN</CODE>
+"element" or "block" from now. See the description for the
+<A HREF="sref_1_WARPIN.html"><CODE>WARPIN</CODE></A> element for details.
+
+<P><LI>Inside the <CODE>WARPIN</CODE> element, the <B>packages</B> in the archive
+are listed using <CODE>PCK</CODE> elements. For each package in the archive, you
+must write one <CODE>PCK</CODE> element. Since there must be at least one package
+in the archive, there must be at least one <CODE>PCK</CODE> element.
+
+<P>The <CODE>PCK</CODE> elements can become quite complex, but
+the basic syntax is simple. See the description for the
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> element for details.
+
+<P>You must specify:
+
+<BR><OL><LI>with the <CODE>INDEX</CODE> attribute, the decimal index of the package in
+the archive, which must be the same as the package index given to WIC.EXE when
+creating the archive;
+
+<P><LI>with the <CODE>PACKAGEID</CODE> attribute, a unique
+<A HREF="sref_0_pckids.html">package ID</A> for the
+package, which will be stored in the WarpIN database;
+
+<P><LI>with the <CODE>TITLE</CODE> attribute, a short title of the package,
+which is displayed to the user on the "Container" page and later in the
+database;
+
+<P><LI>with the <CODE>TARGETPATH</CODE> attribute, a proposed target directory
+for the package.
+
+</OL><BR>Inside the <CODE>&lt;PCK&gt; ... &lt;/PCK&gt;</CODE> tags, you must
+specify a <A HREF="sref_pck_DESCRIPTION.html"><CODE>DESCRIPTION</CODE></A>
+block with a more detailed description of the package. This appears in a tooltip
+control ("fly-over help") when the user moves the mouse over the package title.
+
+<P><LI>Still within the <CODE>WARPIN</CODE> block, the <B>pages</B> to be displayed
+to the user must be described using
+<A HREF="sref_main_PAGE.html"><CODE>PAGE</CODE></A> elements.
+
+<P>The pages have decimal indices as well (even though, as opposed to packages,
+these have no representation in the archive).
+This is needed to navigate through the pages with the "Next" and "Back" buttons
+which are displayed by WarpIN.
+
+<P>There are several <B>types of pages.</B> You define the type of a page with the
+<CODE>TYPE</CODE> attribute to the <CODE>PAGE</CODE> element.
+"Text" and "Readme" pages allow you to
+display a welcome message and licence agreements. The "Container" page displays
+all packages in the archive to the user and will usually allow the user to change the
+target directories where files are later unpacked to. The "Configure" page allows
+the user to select which changes should be made to his system and to create a
+response file for future installations.
+
+<P>See the description for the <A HREF="sref_main_PAGE.html"><CODE>PAGE</CODE></A>
+element for details.
+
+<P>On the last page, if the "Next" button is pressed once more, WarpIN's installation
+routines will take over and process files and system configuration according to
+the data which was collected from the script and the user.
+
+</OL>A <B>minimal sample script</B> with a single package and the usual page
+descriptions can be found <A HREF="splscr_1simple.html">here.</A>
+
+<BR>
+</BODY>
+</HTML>
+

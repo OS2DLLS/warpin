@@ -1,0 +1,88 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;WRITEPROFILE /&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+Un elemento <CODE>WRITEPROFILE</CODE> especifica datos que deber¡an a¤adirse
+a un perfil (archivo INI) del sistema al instalar un archivo.
+
+<P>S¢lo se puede especificar en un bloque
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> y establece que si el paquete
+en el aparece el elemento <CODE>WRITEPROFILE</CODE> se selecciona para
+instalarlo, los datos especificados deben a¤adirse al perfil.
+
+<P>Este elemento es opcional, pero puede aparecer m s de una vez por elemento
+<CODE>PCK</CODE>. Si aparecen varios elementos <CODE>WRITEPROFILE</CODE>, se
+procesan en el orden en que se declaran.
+
+<P>Los datos se eliminan de nuevo autom ticamente al desinstalar el paquete.
+Como resultado, no necesita a¤adir un elemento
+<A HREF="sref_pck_CLEARPROFILE.html"><CODE>CLEARPROFILE</CODE></A> separado
+para los datos a¤adidos con <CODE>WRITEPROFILE</CODE>. En otras palabras,
+<CODE>WRITEPROFILE</CODE> incluye <CODE>CLEARPROFILE</CODE>.
+
+<P><B>Sintaxis:</B>
+
+<PRE>&lt;WRITEPROFILE
+    PROFILE="<I>archivo</I>"
+    APPLICATION="<I>aplicaci¢n</I>"
+    KEY="<I>clave</I>"
+    DATA="<I>cadena</I>"
+/&gt;
+</PRE>
+
+Este elemento no tiene contenido y por tanto debe cerrarse con un car cter
+®<CODE>/</CODE>¯.
+
+<P><B>Atributos:</B>
+
+<DL>
+<DT><CODE>PROFILE="<I>archivo</I>"</CODE>
+
+<DD>Obligatorio. El archivo de perfil (INI) en el que operar. Puede ser
+®<CODE>USER</CODE>¯ o ®<CODE>SYSTEM</CODE>¯ para los perfiles de usuario o
+sistema (normalmente <CODE>OS2.INI</CODE> y <CODE>OS2SYS.INI</CODE>) o una
+especificaci¢n expl¡cita de v¡a de acceso completa a un archivo INI.
+
+<P>Admite <A HREF="sref_0_macros.html">resoluci¢n de macros</A>.
+
+<BR><DT><CODE>APPLICATION="<I>aplicaci¢n</I>"</CODE>
+
+<DD>Obligatorio. La aplicaci¢n a la que a¤adir datos en <CODE><I>archivo</I></CODE>.
+
+<BR><DT><CODE>KEY="<I>clave</I>"</CODE>
+
+<DD>Obligatorio. La clave de <CODE><I>aplicaci¢n</I></CODE> a la que a¤adir los
+datos en <CODE><I>archivo</I></CODE>.
+
+<BR><DT><CODE>DATA="<I>cadena</I>"</CODE>
+
+<DD>Obligatorio. La cadena de datos que escribir en la clave especificada.
+Si la clave ya existe, se sobreescribe su contenido. Si no, se a¤ade la clave a
+<I>aplicaci¢n</I> en <I>archivo</I>.
+
+<P>WarpIN s¢lo soporta escribir cadenas de datos a los archivos INI. Si
+necesita introducir datos binarios, su aplicaci¢n debe hacerlo por s¡ misma, o
+especifique un programa usando el atributo <CODE>EXECUTE</CODE>, que hace esto
+en la instalaci¢n.
+
+<P>WarpIN siempre a¤ade un byte 0 de terminaci¢n a la cadena.
+
+<P>Admite <A HREF="sref_0_macros.html">resoluci¢n de macros</A>.
+
+</DL>
+
+<P><B>Ejemplo:</B> esto almacenar  la v¡a de acceso donde se instal¢ el paquete
+1 en una entrada en el perfil de usuario (normalmente <CODE>OS2.INI</CODE>).
+
+<PRE>&lt;WRITEPROFILE
+    PROFILE="USER"
+    APPLICATION="SuperWord"
+    KEY="DirInstalaci¢n"
+    DATA="$(1)"
+/&gt;
+</PRE>
+</BODY>
+</HTML>

@@ -1,0 +1,54 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        The Global Database
+    </TITLE>
+</HEAD>
+<BODY>
+When installing software, WarpIN keeps track of all changes made to the system
+in a global database.
+<P>
+The information in the global database includes:
+<UL><LI>the target path of the installed files and a list of all copied files,
+including their file dates as they were recorded in the archive so that WarpIN
+can find out whether they have been overwritten after installation;
+<P><LI>the date of the installation;
+<P><LI>all the changes that were made to <CODE>CONFIG.SYS</CODE>;
+<P><LI>all the changes that were made to the system INI files (which are
+<CODE>OS2.INI</CODE> and <CODE>OS2SYS.INI</CODE> by default);
+<P><LI>the WPS objects that were created;
+<P><LI>the WPS classes that were installed and/or replaced.
+</UL>
+Of course, not all this information applies to every software that was installed.
+
+<P>To <B>access the global database,</B> simply start WarpIN without an archive (that is,
+double click on the WarpIN program object or on the <CODE>WARPIN.EXE</CODE> file,
+or type <CODE>WARPIN.EXE</CODE> at the command line).
+
+<P>WarpIN will then show you all packages that have ever been installed in a
+split window. On the left, you can see all packages which have ever been installed.
+By clicking on a package, you will see additional package information on the bottom
+and in the right half of the window.
+
+<P><IMG SRC="database.gif">
+
+<P>You can <B>right-click</B> on any of the items in the left window or on the
+window whitespace to get a context menu which has the database functions.
+The available functions are:
+<UL><LI><B>Verification:</B> This compares the data that was stored in the database
+with the actual files on disk. Any differences (missing files, changed file dates,
+missing <CODE>CONFIG.SYS</CODE> entries etc.) are listed and can be saved as
+a text file. This might help to find out why an application is no longer working.
+<P><LI><B>De-installation:</B> This will attempt to undo all the changes made to
+the system (that is, delete all the files that were written, undo <CODE>CONFIG.SYS</CODE>
+changes, deregister WPS classes etc.).
+<P><LI><B>Removal from database:</B> this will simply remove all the information
+for a certain package from the global database. This might be useful if you have
+deleted files yourself and the database contains useless data. However, by removing
+the database information WarpIN will no longer be able to perform the above functions
+for that package, so use this with care.
+</UL>
+<BR>
+</BODY>
+</HTML>
+

@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Die globale Datenbank</title>
+	</head>
+
+	<body>
+		Bei der Installation von Software verfolgt WarpIN alle nderungen am System in einer globalen Datenbank.
+		<p>Zu den Informationen in der globalen Datenbank geh”ren:</p>
+		<ul>
+			<li>der Zielpfad der installierten Dateien und eine Liste aller kopierten Dateien, einschlieálich ihrer Dateidaten, wie sie im Archiv gespeichert wurden, damit WarpIN feststellen kann, ob sie nach der Installation berschrieben wurden;<br>
+				<br>
+			<li>das Datum der Installation;<br>
+				<br>
+			<li>alle nderungen, die an der <code>CONFIG.SYS</code> vorgenommen wurden;<br>
+				<br>
+			<li>alle nderungen, die an den System INI-Dateien vorgenommen wurden (standardm„áig <code>OS2.INI</code> und <code>OS2SYS.INI</code>);<br>
+				<br>
+			<li>die WPS-Objekte, die angelegt wurden;<br>
+				<br>
+			<li>die WPS-Klassen, die installiert und/oder ersetzt wurden.
+		</ul>
+		<br>
+		Natrlich gelten nicht alle diese Informationen fr jede installierte Software.
+		<p>Um auf die <b>globale Datenbank</b> zuzugreifen, starten Sie WarpIN einfach ohne Archiv (d.h. doppelklicken Sie auf das Programmobjekt WarpIN oder auf die Datei <code>WARPIN.EXE</code> oder geben Sie <code>WARPIN.EXE</code> auf der Kommandozeile ein).</p>
+		<p>WarpIN zeigt Ihnen dann alle Pakete, die jemals in einem geteilten Fenster installiert wurden. Auf der linken Seite sehen Sie alle Pakete, die jemals installiert wurden. Wenn Sie auf ein Paket klicken, sehen Sie unten und in der rechten H„lfte des Fensters zus„tzliche Paketinformationen.</p>
+		<p><img src="database.gif"></p>
+		<p>Sie k”nnen mit der <b>rechten Maustaste</b> auf einen der Eintr„ge im linken Fenster oder im Fensterwhitespace klicken, um ein Kontextmen mit den Datenbankfunktionen zu erhalten. Die verfgbaren Funktionen sind:</p>
+		<ul>
+			<li><b>Verifizierung</b>: Dabei werden die in der Datenbank gespeicherten Daten mit den tats„chlichen Dateien auf der Festplatte verglichen. Unterschiede (fehlende Dateien, ge„nderte Dateidaten, fehlende <code>CONFIG.SYS</code>-Eintr„ge etc.) werden aufgelistet und k”nnen als Textdatei gespeichert werden. Dies kann helfen, herauszufinden, warum eine Anwendung nicht mehr funktioniert.<br>
+				<br>
+			<li><b>Deinstallation</b>: Dadurch wird versucht, alle am System vorgenommenen nderungen rckg„ngig zu machen (d.h. alle geschriebenen Dateien zu l”schen, <code>CONFIG.SYS</code>-nderungen rckg„ngig zu machen, WPS-Klassen deregistrieren usw.).<br>
+				<br>
+			<li><b>Entfernen aus der Datenbank</b>: Dadurch werden einfach alle Informationen zu einem bestimmten Paket aus der globalen Datenbank entfernt. Dies kann ntzlich sein, wenn Sie selbst Dateien gel”scht haben und die Datenbank nutzlose Daten enth„lt. Durch das Entfernen der Datenbankinformationen wird WarpIN jedoch nicht mehr in der Lage sein, die oben genannten Funktionen fr dieses Paket auszufhren, also verwenden Sie diese mit Vorsicht.
+		</ul>
+		<br>
+	</body>
+
+</html>

@@ -1,0 +1,99 @@
+<HTML NOSUBLINKS="0" NOSUBLINKS="_">
+<HEAD>
+    <TITLE>
+        Glosario: P†ginas de c¢digos y Unicode
+    </TITLE>
+</HEAD>
+<BODY>
+Una <B>p†gina de c¢digos</B> es una tabla que relaciona posiciones de c¢digo
+con <B>glifos</B>. Una posici¢n de c¢digo es el °ndice numÇrico dentro de la
+p†gina de c¢digos, mientras que el glifo es una imagen del car†cter que se
+muestra. Como resultado, cualquier aplicaci¢n que muestre texto tradicionalmente
+necesita especificar al sistema operativo tanto la posici¢n de c¢digo como
+la p†gina de c¢digos para mostrar cada glifo correctamente.
+
+<P>Las p†ginas de c¢digos de byte simple (que se utilizan en pa°ses de Europa
+occidental o AmÇrica) asignan las posiciones de c¢digo de 0 a 255, mientras que
+las p†ginas de c¢digos multi-byte que se utilizan principalmente en pa°ses
+asi†ticos pueden asignar posiciones de c¢digo muy por encima para dar soporte
+a los muchos caracteres que se utilizan en los idiomas asi†ticos.
+
+<P>Hist¢ricamente, todas las p†ginas de c¢digos se basan en el C¢digo Americano
+Est†ndar para el Intercambio de Informaci¢n (ASCII: American Standard Code for
+Information Interchange). Este est†ndar asigna s¢lo las posiciones de c¢digo
+entre 0x20 y 0x7F (32--127). Como resultado, estas posiciones son las mismas en
+todas las p†ginas de c¢digos, lo que significa que los textos en inglÇs que no
+contengan ning£n car†cter especial se mostrar†n correctamente bajo cualquier
+p†gina de c¢digos. Por ejemplo, el car†cter ASCII 0x41 (65) siempre ser† una A
+may£scula y el 0x20 (32) siempre ser† un espacio.
+
+<P>Sin embargo, hay gran variedad en las asignaciones para las posiciones de
+c¢digo por encima de 127. êsta es la causa de que algunos caracteres resulten
+distorsionados si se utiliza una p†gina de c¢digos equivocada. Por ejemplo, la
+p†gina de c¢digos 850 asigna el car†cter alem†n ÆîØ (o con diÇresis) a la
+posici¢n 0x94 (148), pero la p†gina de c¢digos 1004 utiliza 0xF6 (246) en su
+lugar. Las cosas se vuelven incluso m†s complicadas con los idiomas asi†ticos
+que tienen demasiados caracteres para poder asignarlos todos con un solo byte.
+
+<P>Para superar esta estupidez hist¢rica que ha llevado a tanta confusi¢n y
+correos electr¢nicos distorsionados, se estableci¢ el est†ndar <B>Unicode</B>
+que ya no se apoya en valores de un byte, sino que asigna posiciones de c¢digo
+hasta las decenas de miles. En 2002, Unicode 3.1 define 94.140 posiciones de
+c¢digo para casi cualquier idioma y pa°s en el que pueda pensar (consulte
+<A HREF="http://www.unicode.org/">www.unicode.org</A> para m†s detalles).
+Como resultado, si una aplicaci¢n soporta Unicode, ya no necesita preocuparse
+de p†ginas de c¢digos. Para mostrar un glifo, s¢lo necesita la posici¢n de
+c¢digo Unicode.
+
+<P>Por definici¢n, Unicode ya no tiene un valor m†ximo de posici¢n de c¢digo
+como lo tienen las p†ginas de c¢digo. Esencialmente, las posiciones de c¢digo
+Unicode pueden tener cualquier valor y por tanto deben ser codificadas. WarpIN
+utiliza UTF-8 internamente, que es una definici¢n de c¢mo codificar valores
+multi-byte en bytes simples. Esto tiene la ventaja de que, desde el punto de
+vista de un programador, la mayor°a del procesado tradicional de caracteres
+contin£a funcionando.
+
+<P>En OS/2, la p†gina de c¢digos por omisi¢n se establece mediante la directiva
+<A HREF="cmdref.inf#codepage"><CODE>CODEPAGE</CODE></A> en el archivo
+<CODE>CONFIG.SYS</CODE>. En EE.UU. y los pa°ses de Europa occidental, las
+p†ginas de c¢digos usadas m†s com£nmente son:
+
+<UL><LI><B>437:</B> Es la p†gina de c¢digos tradicional y anglocÇntrica del
+PC original de IBM. Ya no puede recomendarse su uso porque le faltan muchos
+caracteres internacionales. Tampoco tiene soporte para el car†cter del Euro.
+
+<P><LI><B>850:</B> Es la p†gina de c¢digos internacional tradicionalmente
+utilizada por OS/2. Comparada con la 437, tiene m†s caracteres internacionales
+y por tanto es la p†gina de c¢digos est†ndar de OS/2 para muchos pa°ses. Funciona
+bastante bien mientras no tenga que tratar con archivos de otros sistemas
+operativos (consulte m†s abajo).
+
+<P><LI><B>819 (ISO/IEC 8859-1:1998 -- Latin-1):</B> Es la p†gina de c¢digos
+utilizada en la mayor°a de sistemas Unix y es el est†ndar internacional Æde
+factoØ adoptado por la ISO. Sin embargo, con esta p†gina de c¢digos, las
+posiciones entre 0x80 y 0x9F (128--159) se utilizan para mandatos de control
+en vez de glifos. La mayor°a de caracteres internacionales son completamente
+diferentes de la p†gina de c¢digos 850, as° que la mayor°a de textos no
+ingleses codificados en Latin-1 se distorsionar†n al mostrarlos en p†gina de
+c¢digos 850.
+
+<P>Note que las posiciones de c¢digo Unicode entre 0 y 0xFF (255) son las
+mismas que bajo Latin-1.
+
+<P><LI><B>1004, 1252 (Windows Latin-1):</B> Estas dos p†ginas de c¢digos las
+utilizan Windows 3.x y versiones m†s recientes. Esencialmente son lo mismo que
+la ISO Latin-1, excepto que las posiciones de c¢digo entre 0x80 y 0x9F (128--159)
+no se utilizan para mandatos de control. En su lugar, Microsoft les asign¢ glifos
+£tiles para una composici¢n tipogr†fica decente (tales como los puntos suspensivos
+o verdaderas comillas dobles con apertura y cierre). Las p†ginas de c¢digos 1004 y
+1252 s¢lo difieren en la asignaci¢n de la posici¢n de c¢digo 0xAF (175).
+No estoy seguro de quÇ p†gina de c¢digos se utiliza realmente en Windows.
+</UL>
+Para una lista de las p†ginas de c¢digos por omisi¢n para muchos pa°ses que OS/2
+soporta, consulte <A HREF="cmdref.inf#country"><CODE>COUNTRY</CODE></A> en la
+Referencia de mandatos de OS/2.
+
+<BR>
+</BODY>
+</HTML>
+

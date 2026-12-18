@@ -1,0 +1,36 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;MSG&gt; ... &lt;/MSG&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+El bloque opcional <CODE>MSG</CODE> especifica un <b>mensaje de aviso</b> para
+cuando se abra el archivador.
+
+<P>S¢lo puede especificarse en el nivel ra¡z de la secuencia, es decir, en el
+bloque <A HREF="sref_1_WARPIN.html"><CODE>WARPIN</CODE></A>. Consulte el panel
+®<A HREF="intro_3scripts.html">Secuencias de instalaci¢n</A>¯ para una visi¢n
+general de d¢nde deber¡a colocarse este elemento.
+
+<P>Estos elementos s¢lo son £tiles si un archivador dado no contiene paquetes
+que se deban instalar desde ‚l, sino que s¢lo son referenciados externamente
+por la secuencia de instalaci¢n de otro archivador. En este caso puede crear
+una secuencia de instalaci¢n que s¢lo contenga el bloque <CODE>MSG</CODE> en la
+cabecera, pero sin informaci¢n de paquetes. WarpIN mostrar  este mensaje cuando
+el usuario abra el archivador y se cerrar  sin instalar nada.
+
+<P>Con este mensaje puede, por ejemplo, comunicar al usuario que debe descargar
+el archivador ®principal¯ que hace referencia a ‚ste, en vez de intentar
+instalarlo de forma aut¢noma.
+
+<P>Debe escribir el texto tal como deber¡a mostrarlo WarpIN en un cuadro de
+di logo est ndar de OS/2 <B>entre</B> las etiquetas <CODE>&lt;MSG&gt;</CODE> y
+<CODE>&lt;/MSG&gt;</CODE>.
+
+<P>Tras mostrar el mensaje, WarpIN se cerrar .
+
+<P>La etiqueta de inicio <CODE>&lt;MSG&gt;</CODE> <B>no tiene atributos</B>.
+<BR>
+</BODY>
+</HTML>

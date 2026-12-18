@@ -1,0 +1,159 @@
+/*
+ * wicpm.rc
+ *  Recourse file for wicpm.
+ *
+ *  This file contains declarations wich are platform-specific, in
+ *  this case specific to OS/2 Presentation Manager (PM).
+ *
+ *  Copyright (C) 1998-2000 Teemu Ahola.
+ *
+ */
+#include <os2.h>
+#include "wicpm\wicpmres.h"
+
+ICON IDM_MAIN wicpm.ico
+
+MENU IDM_MAIN
+BEGIN
+    SUBMENU     "~File",                        IDM_MAIN_FILE
+    BEGIN
+        MENUITEM    "~Open...",                 IDM_MAIN_FILE_OPEN
+        MENUITEM    "~Save as...",              IDM_MAIN_FILE_SAVEAS
+        MENUITEM    SEPARATOR
+        MENUITEM    "S~ave script as...",       IDM_MAIN_FILE_SAVESCRIPT
+        MENUITEM    SEPARATOR
+        MENUITEM    "~Exit",                    IDM_MAIN_FILE_EXIT
+    END
+    SUBMENU     "~Edit",                        IDM_MAIN_EDIT
+    BEGIN
+        SUBMENU     "~Add package/file",        IDM_MAIN_EDIT_ADD
+        BEGIN
+            MENUITEM    "~Package...",          IDM_MAIN_EDIT_ADD_PCK
+            MENUITEM    "~File...",             IDM_MAIN_EDIT_ADD_FILE_FILEDLG
+        END
+        SUBMENU     "~Remove package/file",     IDM_MAIN_EDIT_REMOVE
+        BEGIN
+            MENUITEM    "~Package",             IDM_MAIN_EDIT_REMOVE_PCK
+            MENUITEM    "~File",                IDM_MAIN_EDIT_REMOVE_FILE
+        END
+        MENUITEM    "A~dd script...",           IDM_MAIN_EDIT_EDITSCRIPT
+    END
+    SUBMENU     "~Help", IDM_MAIN_HELP
+    BEGIN
+        MENUITEM    "~Product information...",  IDM_MAIN_HELP_INFO
+    END
+END
+
+/* Package container popup menu */
+MENU IDM_PCKCONTAINER_MENU
+BEGIN
+    MENUITEM        "~Add package...",          IDM_PCKCONTAINER_ADD
+    MENUITEM        "~Remove package",          IDM_PCKCONTAINER_REMOVE
+    MENUITEM        "~Edit package...",         IDM_PCKCONTAINER_EDIT
+END
+
+/* File container popup menu */
+MENU IDM_FILECONTAINER_MENU
+BEGIN
+    MENUITEM        "~Add files...",            IDM_FILECONTAINER_ADD_FILEDLG
+    MENUITEM        "~Remove file",             IDM_FILECONTAINER_REMOVE
+    MENUITEM        "~Edit install path...",    IDM_FILECONTAINER_EDITINSTALLPATH
+END
+
+MENU IDM_PAGE_MENU
+BEGIN
+    MENUITEM        "Add ~text page...",        IDM_PAGE_ADDTEXT
+    MENUITEM        "Add ~readme page...",      IDM_PAGE_ADDREADME
+    MENUITEM        "Add ~container page...",   IDM_PAGE_ADDCONTAINER
+    MENUITEM        "Add c~onfigure page...",   IDM_PAGE_ADDCONFIGURE
+    MENUITEM        "~Edit page...",            IDM_PAGE_EDITPAGE
+END
+
+MENU IDM_GROUP_MENU
+BEGIN
+    MENUITEM        "~Add GROUP tag",           IDM_GROUP_ADDTAG
+    MENUITEM        "~Remove GROUP tag",        IDM_GROUP_REMOVETAG
+END
+
+STRINGTABLE
+BEGIN
+    WPMSI_MAINWND_TITLE             "WarpIN Archive Creator"
+    WPMSI_MAINWND_PACKAGES          "Packages"
+    WPMSI_MAINWND_FILES             "Files"
+    WPMSI_TITLE_GENERAL             "General package info (1/3)"
+    WPMSI_TAB_GENERAL               "~General"
+    WPMSI_TITLE_DESCR               "General description (2/3)"
+    WPMSI_TAB_DESCR                 "~Description"
+    WPMSI_TITLE_KEYWORDS            "General keywords (3/3)"
+    WPMSI_TAB_KEYWORDS              "~Keywords"
+    WPMSI_TITLE_CONFIGSYS           "Config.sys options"
+    WPMSI_TAB_CONFIGSYS             "~Config.sys"
+    WPMSI_TITLE_OBJECT              "Object managing"
+    WPMSI_TAB_OBJECT                "~Object"
+    WPMSI_TITLE_CLASSREG            "Register WPS class (1/2)"
+    WPMSI_TAB_CLASSREG              "~WPS class"
+    WPMSI_TITLE_CLASSREPL           "Replace WPS class (2/2)"
+    WPMSI_TAB_CLASSREPL             "WPS class"
+    WPMSI_TITLE_REQUIRES            "Required packages"
+    WPMSI_TAB_REQUIRES              "~Requires"
+    WPMSI_TITLE_EXECUTE             "Execute program"
+    WPMSI_TAB_EXECUTE               "~Execute"
+    WPMSI_TITLE_PRFCLEAR            "Clear profile (1/2)"
+    WPMSI_TAB_PRFCLEAR              "~Profile"
+    WPMSI_TITLE_PRFWRITE            "Write profile (2/2)"
+    WPMSI_TAB_PRWWRITE              "Profile"
+    WPMSI_TITLE_BROWSER             "Script browser"
+    WPMSI_TAB_BROWSER               "~Browser"
+    WPMSI_OPENFILE                  "Open file"
+    WPMSI_TITLE_WARPIN              "WARPIN tag"
+    WPMSI_TITLE_HEAD                "HEAD tag"
+    WPMSI_TITLE_GROUP               "GROUP tag"
+    WPMSI_TITLE_BODY                "BODY tag"
+    WPMSI_TITLE_PAGE                "PAGE tag"
+
+    WPMSI_CNR_PACKAGE               "Package"
+    WPMSI_CNR_PACKAGEID             "Package ID"
+    WPMSI_CNR_APPNAME               "Application name"
+    WPMSI_CNR_AUTHOR                "Author"
+    WPMSI_CNR_VERSION               "Version"
+    WPMSI_CNR_TARGETPATH            "Target path"
+    WPMSI_CNR_FILES                 "Files"
+    WPMSI_CNR_TOTALSIZE             "Total size"
+    WPMSI_CNR_TITLE_PACKAGES        "Packages"
+    WPMSI_CNR_FILENAME              "Filename"
+    WPMSI_CNR_FILEPATH              "File path"
+    WPMSI_CNR_INSTALLPATH           "File install path"
+    WPMSI_CNR_FILESIZE              "File size"
+    WPMSI_CNR_TITLE_FILES           "Files"
+    WPMSI_CNR_PAGEINDEX             "Page index"
+    WPMSI_CNR_PAGETYPE              "Page type"
+
+    WPMSI_PATH_NAME_ERROR           "Path name error."
+    WPMSI_PATH_NAME_ERROR_MSG       "You cannot store absolute drive specifications in "
+                                    "an archive because this would require the user to "
+                                    "have the same drive letters."
+    WPMSI_WRITE_ERROR               "Write error"
+    WPMSI_WRITE_ERROR_SCRIPT        "Error occurred writing the script."
+    WPMSI_READY                     "Ready"
+    WPMSI_COMPRESSING_FILES         "Compressing files"
+    WPMSI_PROCESS_PACKAGE           "Process package: %s\n\t- %u file(s).\n\t- %u bytes total size.\n"
+    WPMSI_FILE_COMPRESSED           "File %s has been compressed.\n\t-> %u%% compression ratio.\n"
+    WPMSI_ADD_FILE                  "Add file: %s%s\n"
+    WPMSI_GENERATE_SCRIPT           "Generate and add the WarpIN script.\n\t- The script size is %u bytes.\n"
+    WPMSI_SCRIPT_MESSAGE1           "Message value: %u"
+    WPMSI_SCRIPT_MESSAGE2           "at line: %u"
+
+    WPMSI_TRAPMESSAGE1      "\nWicPM trap message -- Date: %04d-%02d-%02d, Time: %02d:%02d:%02d\n"
+    WPMSI_TRAPMESSAGE2      "-------------------------------------------------------\n"
+                            "\nAn internal error occurred in WicPM.\n"
+                            "Please contact the author so that this error may be removed\n"
+    WPMSI_TRAPMESSAGE3      "in future WarpIN versions. The author's e-mail address may\n"
+                            "be obtained from the WicPM User Guide. Please supply this\n"
+                            "file (%s) with your e-mail and describe as\n"
+    WPMSI_TRAPMESSAGE4      "precisely as possible the conditions under which the error\n"
+                            "occurred.\n"
+                            "\nRunning WicPM version: %s built %s\n"
+END
+
+rcinclude "..\..\001\wicpm\wicpm.dlg"
+

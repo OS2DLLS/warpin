@@ -1,0 +1,37 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;DESCRIPTION&gt; ... &lt;/DESCRIPTION&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+The <CODE>DESCRIPTION</CODE> element is required exactly once for each
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> element.
+This should give a more detailed
+description of the package than <CODE>TITLE</CODE> attribute.
+
+<!-- @@new -->
+<P>The description should be detailed enough to give the person installing
+the archive enough information to decide whether to install the package.
+As a result, it is not terribly helpful to set the description to the same
+as the package title. As a rule of thumb, the description should be two to
+ten lines in length.
+
+<P>While the value of the <CODE>TITLE</CODE> attribute is shown in the
+package list on the container page, the content of the <CODE>DESCRIPTION</CODE>
+element appears in a tooltip control ("fly-over help") when the user moves
+the mouse over the package title in the container.
+
+<P><B>In between</B> the <CODE>&lt;DESCRIPTION&gt;</CODE> and
+<CODE>&lt;/DESCRIPTION&gt;</CODE> tags, you must specify the
+package description that should be displayed.
+
+<P>Example:
+
+<P><CODE>&lt;DESCRIPTION&gt;This package contains the main executables and cannot be deselected.&lt;/DESCRIPTION&gt; </CODE>
+
+<P>The opening <CODE>&lt;DESCRIPTION&gt;</CODE> tag has <B>no attributes.</B>
+<BR>
+</BODY>
+</HTML>
+

@@ -1,0 +1,88 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Paquetes
+    </TITLE>
+</HEAD>
+<BODY>
+Se puede describir un paquete como una colecci¢n de archivos que siempre se
+instalan juntos y no deber°an separarse. Como tales, los paquetes se pueden
+comparar con los archivadores ZIP normales que probablemente ya conozca.
+
+<P>Sin embargo, puesto que los paquetes siempre residen en un archivador, no
+son visibles como archivos separados. S¢lo son un medio de agrupaci¢n l¢gica de
+archivos dentro de un archivador para permitir lo siguiente:
+
+<OL>
+<LI>instalar selectivamente s¢lo partes de una instalaci¢n;
+
+<LI>adjuntar informaci¢n de configuraci¢n al proceso de instalaci¢n (es decir,
+cambios a CONFIG.SYS y clases del WPS que haya que registrar);
+
+<LI>mantener la base de datos global de WarpIN.
+
+</OL>
+
+Puesto que el formato archivador de WarpIN permite que varios paquetes residan
+en un solo archivo, el usuario que quiera instalar su aplicaci¢n puede
+seleccionar quÇ partes de la aplicaci¢n deber°an instalarse.
+
+<P>Por tanto es posible dividir una aplicaci¢n en varios m¢dulos que se pueden
+instalar selectivamente. Por ejemplo, si su aplicaci¢n tiene soporte de
+idiomas, puede poner la parte independiente de idioma en un paquete y permitir
+al usuario instalar paquetes separados con el soporte de cada idioma.
+
+<P>Te¢ricamente tambiÇn es posible actualizar s¢lo un paquete sin tocar los
+dem†s.
+
+<P>TambiÇn se puede ÆincluirØ paquetes desde otros archivos de instalaci¢n.
+Por tanto es posible referenciar un paquete externo desde el archivador
+ÆprincipalØ, para que el usuario s¢lo tenga que descargar los paquetes que
+realmente necesita en su sistema.
+
+<P>Son paquetes, y no los archivos de instalaci¢n, lo que se registra en la
+base de datos global de WarpIN. Como resultado, tampoco se almacena all° la
+secuencia de instalaci¢n, puesto que s¢lo describe el archivador.
+
+<P>Para clarificar:
+
+<UL>
+
+<LI>Un archivador de instalaci¢n es un archivo grande que contiene otros
+archivos (los que se instalar†n utilizando paquetes, m†s la secuencia de
+instalaci¢n).
+
+<LI>Un paquete no es en s° mismo un archivo, sino s¢lo una lista l¢gica de
+archivos, que a su vez residen dentro de un archivador.
+
+<LI>Cada archivador contiene al menos un paquete.
+
+<LI>La base de datos global registra paquetes, no archivadores.
+
+</UL>
+
+Este concepto permite una administraci¢n de paquetes muy flexible.
+
+<P>Aqu° tiene un <B>ejemplo</B> de instalaci¢n t°pico de un procesador de
+textos. êste podr°a estar dividido en varios paquetes:
+
+<OL>
+<LI>un paquete ÆbaseØ que lista el ejecutable y los archivos necesarios
+adicionales (y por tanto no se puede deseleccionar);
+
+<LI>varios archivos de soporte de idiomas, de los cuales el usuario deber°a
+seleccionar uno;
+
+<LI>m¢dulos adicionales, como un diccionario ortogr†fico, que no son necesarios
+para que funcione el procesador de textos.
+
+</OL>
+
+Todos estos paquetes residir†n en el mismo archivo de instalaci¢n. Sin embargo,
+para reducir el tiempo de descarga, el desarrollador podr°a decidir tambiÇn
+crear archivos separados para cada paquete. WarpIN ser°a capaz entonces de
+abrir de forma autom†tica los archivadores de instalaci¢n ÆdependientesØ.
+<BR>
+</BODY>
+</HTML>
+

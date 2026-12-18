@@ -1,0 +1,72 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;EXECUTE /&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+An <CODE>EXECUTE</CODE> element specifies an external program to be
+executed for post-install setup.
+This will execute a program after a package has been installed.
+This might be useful if you need to have additional configuration performed which
+is not supported by WarpIN keywords directly.
+
+<P>This can only be specified in a
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> block and defines that if
+the package in which the <CODE>EXECUTE</CODE> element appears is selected
+for installation, the specified executable will be run.
+
+<P>This element is optional, but can appear more than once per <CODE>PCK</CODE> block.
+If several <CODE>EXECUTE</CODE> elements appear, they are processed in the
+order in which they are specified.
+
+<P><B>Syntax:</B>
+
+<PRE>&lt;EXECUTE
+    EXECFILE="<I>execfile</I>"
+    [PARAMETERS="<I>params</I>"]
+    [CONDITION="{ALWAYS|CONFIGSYS|REGISTERCLASS|CREATEOBJECT}"]
+/&gt;
+</PRE>
+
+This is an empty element and must therefore be terminated with a <CODE>"/"</CODE>
+character.
+
+<P><B>Attributes:</B>
+
+<DL>
+<DT><CODE>EXECFILE="<I>execfile</I>"</CODE>
+<DD>Required. The full path of the executable which is to be run. If the
+executable is on the <CODE>PATH</CODE>, the full path can be ommitted.
+
+<P><CODE><I>execfile</I></CODE> will
+be started in a separate session using
+<CODE>"CMD.EXE /C <I>execfile</I> <I>params</I>"</CODE> so that you can also
+start a REXX script. This attribute gets processed after
+all files have been unpacked, so you can specify a program here which is part
+of the package that was just unpacked.
+
+This supports <A HREF="sref_0_macros.html">macro resolution.</A>
+
+<BR><DT><CODE>PARAMETERS="<I>params</I>"</CODE>
+<DD>Optional. Parameters to the executable.
+
+<BR><DT><CODE>CONDITION="{ALWAYS|CONFIGSYS|REGISTERCLASS|CREATEOBJECT}"</CODE>
+<DD>Optional. Specifies the additional condition on which the the executable will be
+started if the package is selected.
+According to this setting, the respective checkboxes
+on the "Configure" page will be set
+(see the <A HREF="sref_main_PAGE.html">PAGE</A> element for more on that).
+If the user disables the corresponding checkbox, the
+program does not get called.
+<BR><UL><LI><CODE>CONDITION="ALWAYS"</CODE>: no check box will be set, and the program
+will always run if the package is selected. This is the <B>default.</B>
+<LI><CODE>CONDITION="CONFIGSYS"</CODE>: the program modifies the CONFIG.SYS file.
+<LI><CODE>CONDITION="REGISTERCLASS"</CODE>: the program modifies the WPS class list
+(by registering and/or replacing classes).
+<LI><CODE>CONDITION="CREATEOBJECT"</CODE>: the program creates WPS objects.
+</UL>
+</DL>
+</BODY>
+</HTML>
+

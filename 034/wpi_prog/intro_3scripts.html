@@ -1,0 +1,38 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Secuencias de instalaci¢n
+    </TITLE>
+</HEAD>
+<BODY>
+Cada archivador deber¡a contener exactamente una secuencia de instalaci¢n. De
+lo contrario, WarpIN informar  de ello cuando se inicie con este archivo como
+par metro.
+
+<P>Una secuencia de instalaci¢n es un archivo de texto simple con una sintaxis
+parecida al HTML que describe el archivador (y los paquetes que contiene).
+Cuando WarpIN se inicia con un archivo como par metro, primero lee la secuencia
+de instalaci¢n del archivador para recabar informaci¢n sobre ‚l. Lo que se
+muestre en los di logos de WarpIN depende de esta secuencia.
+
+<P>La secuencia le permite especificar los t¡tulos de los paquetes,
+dependencias entre ellos, los paquetes que deben encontrarse ya instalados,
+informaci¢n de versi¢n, informaci¢n de desinstalaci¢n, cambios a CONFIG.SYS,
+clases del WPS que se registrar n, etc.
+
+<P>El creador de archivos WarpIN, <A HREF="040wicexe.html">WIC.EXE</A>, no
+sabe nada del formato de las secuencias de instalaci¢n de WarpIN. Aceptar 
+cualquier archivo de texto y lo a¤adir  al archivador si se lo indica.
+
+<P>Sin embargo, el instalador WarpIN propiamente dicho (WARPIN.EXE), s¡
+verifica la secuencia, tanto en t‚rminos de ser XML v lido como de otros
+problemas que pueda encontrar (por ejemplo, referenciar paquetes ausentes y
+dem s).
+
+<P>Las secuencias de instalaci¢n de WarpIN se adhieren a la especificaci¢n
+XML. Para una introducci¢n a XML y tutoriales sobre c¢mo crear secuencias de
+instalaci¢n de WarpIN, por favor, consulte el cap¡tulo
+®<A HREF="045scripts.html">Escribir secuencias de instalaci¢n</A>¯.
+<BR>
+</BODY>
+</HTML>

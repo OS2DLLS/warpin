@@ -1,0 +1,77 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;EXECUTE /&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+Un elemento <CODE>EXECUTE</CODE> especifica un programa externo que
+ejecutar para realizar configuraci¢n post-instalaci¢n, tras instalar un
+paquete. Podr¡a resultar £til si necesita realizar configuraci¢n adicional no
+soportada directamente por las directivas de WarpIN.
+
+<P>S¢lo puede estar contenido en un bloque
+<A HREF="sref_main_PCK.html"><CODE>PCK</CODE></A> y el ejecutable definido en
+el elemento <CODE>EXECUTE</CODE> se iniciar  si se selecciona para instalar su
+elemento <CODE>PCK</CODE> padre.
+
+<P>Este elemento es opcional, pero puede aparecer m s de una vez por bloque
+<CODE>PCK</CODE>. Si aparecen varios elementos <CODE>EXECUTE</CODE>, se
+procesan en el orden en que se declaran.
+
+<P><B>Sintaxis:</B>
+
+<PRE>&lt;EXECUTE
+    EXECFILE="<I>programa</I>"
+    [PARAMETERS="<I>p rametros</I>"]
+    [CONDITION="{ALWAYS|CONFIGSYS|REGISTERCLASS|CREATEOBJECT}"]
+/&gt;
+</PRE>
+
+Este elemento no tiene contenido y por tanto debe cerrarse con un car cter
+®<CODE>/</CODE>¯.
+
+<P><B>Atributos:</B>
+
+<DL>
+<DT><CODE>EXECFILE="<I>programa</I>"</CODE>
+
+<DD>Obligatorio. La v¡a de acceso completa al programa que se va a ejecutar. Si
+est  en la lista <CODE>PATH</CODE>, se puede omitir la v¡a de acceso completa.
+
+<P><CODE><I>programa</I></CODE> se iniciar  en una sesi¢n separada usando
+®<CODE>CMD.EXE /C <I>programa</I> <I>par metros</I></CODE>¯ de modo que tambi‚n
+se puede iniciar un programa REXX. El atributo se procesa despu‚s de haberse
+descomprimido todos los archivos, por lo que tambi‚n se puede especificar aqu¡
+un programa que sea parte del paquete que se acaba de descomprimir.
+
+<P>Admite <A HREF="sref_0_macros.html">resoluci¢n de macros</A>.
+
+<BR><DT><CODE>PARAMETERS="<I>par metros</I>"</CODE>
+
+<DD>Opcional. Par metros del programa.
+
+<BR><DT><CODE>CONDITION="{ALWAYS|CONFIGSYS|REGISTERCLASS|CREATEOBJECT}"</CODE>
+
+<DD>Opcional. Especifica una condici¢n adicional para la ejecuci¢n del programa
+si se selecciona el paquete. De acuerdo con esta opci¢n se incorporar n las
+correspondientes casillas en la p gina ®Configurar¯ (consulte el elemento
+<A HREF="sref_main_PAGE.html">PAGE</A> para m s informaci¢n). Si el
+usuario desmarca la casilla, no se invoca el programa.
+<BR>
+<UL><LI><CODE>CONDITION="ALWAYS"</CODE>: no se presenta una casilla que
+desmarcar, por lo que el programa se ejecuta siempre si se selecciona el
+paquete. <B>Es el valor por omisi¢n.</B>
+
+<LI><CODE>CONDITION="CONFIGSYS"</CODE>: el programa modifica el archivo
+CONFIG.SYS.
+
+<LI><CODE>CONDITION="REGISTERCLASS"</CODE>: el programa modifica la lista de
+clases del WPS (registrando y/o sustituyendo clases).
+
+<LI><CODE>CONDITION="CREATEOBJECT"</CODE>: el programa crea objetos en el WPS.
+
+</UL>
+</DL>
+</BODY>
+</HTML>

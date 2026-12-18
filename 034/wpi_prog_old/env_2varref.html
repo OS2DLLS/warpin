@@ -1,0 +1,71 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Lista de variables de automatizaci¢n
+    </TITLE>
+</HEAD>
+<BODY>
+Esta p†gina lista variables de entorno adicionales reconocidas por WarpIN para
+automatizar el proceso de instalaci¢n para un paquete dado.
+
+<P>Estas variables se denominan Æde automatizaci¢nØ porque WarpIN no las
+modifica, sino que s¢lo las reconoce si est†n establecidas cuando se inicia
+WarpIN. Como resultado, si establece cualquiera de estas variables antes de
+iniciar WarpIN, Çste alterar† su comportamiento durante la instalaci¢n.
+<BR>Estas variables tambiÇn se pueden utilizar con WIC.
+
+<P>Actualmente hay definidas las siguientes variables de entorno de
+automatizaci¢n:
+
+<DL><DT><CODE>SET WARPIN_IFSAMEDATE={PROMPT|SKIP|OVERWRITE}</CODE>
+<CODE>SET WARPIN_IFEXISTINGOLDER={PROMPT|SKIP|OVERWRITE}</CODE><BR>
+<CODE>SET WARPIN_IFEXISTINGNEWER={PROMPT|SKIP|OVERWRITE}</CODE><BR>
+<CODE>SET WARPIN_IFLOCKED={PROMPT|SKIP|UNLOCK}</CODE>
+
+<DD>Las primeras tres variables especifican el comportamiento de WarpIN si un
+archivo ya existe, especialmente si WarpIN debe solicitar una respuesta del
+usuario con el cuadro de di†logo ÆEl archivo ya existeØ. Antes de escribir un
+archivo a disco, WarpIN comprueba si ya existe. En ese caso, se comparan las
+fechas de £ltima escritura del archivo del disco y el que se va a instalar.
+Dependiendo del resultado, resulta aplicable una de las tres variables.
+
+<P>Para cada una de ellas, las opciones significan lo siguiente:
+
+<UL><LI><CODE>PROMPT</CODE>: mostrar el cuadro de di†logo ÆEl archivo ya
+existeØ para que el usuario decida quÇ hacer con este archivo.
+
+<LI><CODE>SKIP</CODE>: saltar el archivo, no preguntar.
+
+<LI><CODE>OVERWRITE</CODE>: sobreescribir el archivo, no preguntar.
+</UL>
+
+<P>La cuarta variable especifica quÇ ocurre si el archivo que se va a
+sobreescribir est† bloqueado (abierto).
+
+<P>Los valores por omisi¢n son:
+
+<PRE>SET WARPIN_IFSAMEDATE=OVERWRITE
+SET WARPIN_IFEXISTINGOLDER=OVERWRITE
+SET WARPIN_IFEXISTINGNEWER=PROMPT
+SET WARPIN_IFLOCKED=PROMPT</PRE>
+Con WIC, el valor por omisi¢n es para WARPIN_IFEXISTINGNEWER y
+WARPIN_IFLOCKED es OVERWITE.
+
+<P>
+êstos pueden cambiarse en el di†logo de WarpIN ÆConfirmacionesØ. Sin
+embargo, especificar estas variables de entorno soslayar† las opciones
+seleccionadas all°.
+<BR>
+
+<DT><CODE>SET WARPIN_LOGFILEPATH=<I>v°a de acceso</I></CODE>
+
+<DD>Sustituye el nombre y ubicaci¢n asignados al archivo de registro de
+instalaci¢n de WarpIN en el di†logo ÆPreferenciasØ. <CODE><I>V°a de
+acceso</I></CODE> debe ser un nombre de archivo completo con su v°a de
+acceso (por ejemplo, <CODE>C:\OS2\INSTALL\WARPIN.LOG</CODE>). Se crea el
+archivo si no existe. Si existe, se le anexan las nuevas entradas de
+instalaci¢n al final.
+
+</DL>
+</BODY>
+</HTML>

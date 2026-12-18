@@ -1,0 +1,217 @@
+<HTML SUBLINKS="sref_pck_" WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;PCK&gt; ... &lt;/PCK&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+El bloque <CODE>PCK</CODE> describe un £nico
+<A HREF="intro_3packages.html">package</A> en un <A
+HREF="intro_2archives.html">archivo de instalaci¢n</A>, ya sea el abierto
+actualmente u otro externo.
+
+<P>S¢lo se puede especificar en el nivel ra°z de la secuencia, es decir, el
+bloque <A HREF="sref_1_WARPIN.html"><CODE>WARPIN</CODE></A>. La £nica excepci¢n
+es que los elementos <code>PCK</code> pueden aparecer dentro de
+elementos <A HREF="sref_main_GROUP.html"><CODE>GROUP</CODE></A> que los agrupen
+juntos.
+
+Consulte el panel Æ<A HREF="intro_3scripts.html">Secuencias de instalaci¢n</A>Ø
+para una visi¢n general de d¢nde deber°a colocarse este elemento. Consulte
+Æ<a href="splscr_1simple.html">Secuencia m°nima para un paquete</a>Ø para una
+secuencia de ejemplo con un elemento <CODE>PCK</CODE> simple.
+
+<P>Debe especificar al menos un bloque <CODE>PCK</CODE> en la secuencia de
+instalaci¢n, pero puede especificar m†s de uno. Los bloques <CODE>PCK</CODE> de
+la secuencia deben coincidir con los paquetes f°sicos del archivo de
+instalaci¢n (el archivo WPI creado con
+<A HREF="040wicexe.html"><CODE>WIC.EXE</CODE></A>).
+
+<P><B>Sintaxis:</B>
+
+<PRE>&lt;PCK INDEX="<I>x</I>"
+     PACKAGEID="<I>autor</I>\<I>aplicaci¢n</I>\<I>paquete</I>\<I>mayor</I>\<I>menor</I>[\<I>revisi¢n</I>]"
+     TITLE="<I>t°tulo</I>"
+     [SELECT="{YES|NO|NODESELECT}"]
+     TARGET="<I>v°a de acceso</I>"
+     [BASEPATH="{YES|NO}"]
+     [FIXEDPATH="{YES|NO}"]
+     [EXTERNAL="<I>archivo WPI</I>"]
+     [REQUIRED="{YES|NO}"]
+&gt;
+    <A HREF="sref_pck_DESCRIPTION.html">&lt;DESCRIPTION&gt; ... &lt;/DESCRIPTION&gt;</A>
+    [<A HREF="sref_pck_CLEARPROFILE.html">&lt;CLEARPROFILE ... /&gt;</A>]
+    [<A HREF="sref_pck_CONFIGSYS.html">&lt;CONFIGSYS ... /&gt;</A>]
+    [<A HREF="sref_pck_CREATEOBJECT.html">&lt;CREATEOBJECT ... /&gt;</A>]
+    [<A HREF="sref_pck_DEEXECUTE.html">&lt;DEEXECUTE ... /&gt;</A>]
+    [<A HREF="sref_pck_EXECUTE.html">&lt;EXECUTE ... /&gt;</A>]
+    [<A HREF="sref_pck_KILLPROCESS.html">&lt;KILLPROCESS ... /&gt;</A>]
+    [<A HREF="sref_pck_REGISTERCLASS.html">&lt;REGISTERCLASS ... /&gt;</A>]
+    [<A HREF="sref_pck_REPLACECLASS.html">&lt;REPLACECLASS ... /&gt;</A>]
+    [<A HREF="sref_pck_REQUIRES.html">&lt;REQUIRES&gt; ... &lt;/REQUIRES&gt;</A>]
+    [<A HREF="sref_pck_WRITEPROFILE.html">&lt;WRITEPROFILE ... /&gt;</A>]
+&lt;/PCK&gt;
+</PRE>
+
+<i>Debe</i> situar un elemento <A
+HREF="sref_pck_DESCRIPTION.html"><CODE>DESCRIPTION</CODE></A> <b>entre</b> las
+etiquetas <CODE>&lt;PCK&gt;</CODE> y <CODE>&lt;/PCK&gt;</CODE>. Todos los
+dem†s elementos son opcionales.
+
+<P><B>Atributos:</B>
+
+<DL>
+<BR><DT><CODE>INDEX="<I>i</I>"</CODE>
+
+<DD>Obligatorio. Especifica el °ndice del paquete en el archivador actual
+(un n£mero decimal). Puesto que los paquetes se referencian por n£mero en
+el archivo, WarpIN no puede encontrar un paquete si no especifica este
+n£mero, y se cerrar† con un mensaje de error.
+
+<P>Debe ser 1 o mayor; no se admite un °ndice de 0. Especifique el mismo n£mero
+aqu° que en la lista de par†metros para <A
+HREF="040wicexe.html"><CODE>WIC.EXE</CODE></A> al crear el archivador.
+
+<P>Note que este °ndice s¢lo tiene que ser £nico dentro del archivador al que
+pertenece la secuencia de instalaci¢n. No se almacena en la base de datos
+global y s¢lo se usa mientras WarpIN tiene abierto el archivador para la
+instalaci¢n. Para identificar el paquete tras la instalaci¢n, WarpIN usar† el
+atributo <CODE>PACKAGEID</CODE> (m†s abajo).
+
+<BR><DT><CODE>PACKAGEID="<I>autor</I>\<I>aplicaci¢n</I>\<I>paquete</I>\<I>mayor</I>\<I>menor</I>[\<I>revisi¢n</I>]"</CODE>
+
+<DD>Obligatorio. Identifica el paquete para la
+<A HREF="intro_5database.html">base de datos global</A>. A partir de esta
+cadena identificativa, WarpIN determina si el paquete ya est† instalado en el
+sistema y, si es as°, si es m†s reciente o antiguo que el que hay en el
+achivador que se est† instalando.
+
+<P>Consulte Æ<A HREF="sref_0_pckids.html">IDs de paquete</A>Ø para m†s
+detalles.
+
+<BR><DT><CODE>TITLE="<I>t°tulo</I>"</CODE>
+
+<DD>Obligatorio. Especifica lo que se mostrar† en la p†gina ÆContenedorØ de
+WarpIN. Puede pero no tiene que ser lo mismo que la subcadena Æ<I>paquete</I>Ø
+en el atributo <CODE>PACKAGEID</CODE>.
+
+<P>TambiÇn se almacena en la base de datos global y se vuelve a mostrar durante
+la desinstalaci¢n. Sin embargo, esto es puramente informativo y no se usa
+para identificar el paquete. En el <b>ejemplo</b> anterior, probablemente se
+deber°a especificar <CODE>TITLE="Diccionario ortogr†fico"</CODE>.
+
+<BR><DT><CODE>SELECT="{YES|NO|NODESELECT}"</CODE>
+
+<DD>Opcional. Especifica las posibilidades de selecci¢n del paquete.
+
+<UL><LI><CODE>SELECT="YES"</CODE> deja el paquete seleccionado inicialmente
+para su instalaci¢n.
+
+<LI><CODE>SELECT="NO"</CODE> deselecciona el paquete al inicio. Es el
+<B>valor por omisi¢n</B>.
+
+<LI><CODE>SELECT="NODESELECT"</CODE> selecciona el paquete inicialmente y
+adem†s no se puede deseleccionar. Ètil para paquetes ÆbaseØ de los que dependen
+otros.
+
+<P>Nota: SELECT no hace que se almacenen dependencias en la base de datos. Para
+las verdaderas dependencias, m†s complicadas, deber°a usar el elemento
+<A HREF="sref_pck_REQUIRES.html"><CODE>REQUIRES</CODE></A>.
+</UL>
+
+<DT><CODE>TARGET="<I>v°a de acceso</I>"</CODE>
+
+<DD>Obligatorio. Especifica la v°a de acceso completa (p.e.
+Æ<CODE>C:\PRUEBA</CODE>Ø) que propondr† inicialmente WarpIN al usuario como
+directorio destino para el paquete. Normalmente, el usuario puede cambiarla
+a continuaci¢n, a no ser que tambiÇn especifique el atributo
+<CODE>FIXEDPATH="YES"</CODE> (m†s abajo).
+
+<P>Admite <A HREF="sref_0_macros.html">resoluci¢n de macros</A>.
+
+<P><B>Note:</B> para ahorrar al usuario tener que cambiar el directorio
+destino para cada paquete que se instala, WarpIN admite dos variables de
+entorno predefinidas llamadas <CODE>WARPIN_DEFAULTAPPSPATH</CODE> y
+<CODE>WARPIN_DEFAULTTOOLSPATH</CODE>. Se recomienda encarecidamente a los
+creadores de archivos de instalaci¢n que utilicen una de estas dos variables en
+el atributo <CODE>TARGET</CODE>. Consulte Æ<A HREF="env_2script.html">Variables
+de la secuencia</A>Ø para m†s detalles.
+
+<P><B>Ejemplo:</B>
+
+<PRE>TARGET="$(WARPIN_DEFAULTAPPSPATH)\SuperWord"
+TARGET="$(WARPIN_DEFAULTTOOLSPATH)\SuperUtilidad"
+TARGET="?:\OS2\DLL"
+TARGET="$(MMBASE)\DLL"</PRE>
+
+<DT><CODE>BASEPATH="{YES|NO|NEVER}"</CODE>
+
+<DD>Opcional. Si especifica <CODE>BASEPATH="YES"</CODE>, se considera que la
+v°a de acceso de los dem†s paquetes depende de Çsta. Es decir, si el usuario
+cambia la v°a de acceso de este paquete en la p†gina contenedor de WarpIN, Çste
+recorre las v°as de acceso de los otros paquetes y tambiÇn las actualiza
+autom†ticamente si encuentra la v°a de acceso anterior de este paquete en las
+de los dem†s.<BR>
+Si especifica <CODE>BASEPATH="NEVER"</CODE>, la v°a de acceso del paquete es
+inalterable frente a cambios resultado de que alg£n otro paquete tenga
+<CODE>BASEPATH="YES"</CODE>.
+
+<P>El valor <B>por omisi¢n</B> es <CODE>BASEPATH="NO"</CODE>.
+
+<P>Ejemplo:
+
+<PRE>&lt;PCK INDEX="1" ... TARGET="C:\PRUEBA" BASEPATH="YES"&gt;Paquete 1&lt;/PCK&gt;
+&lt;PCK INDEX="2" ... TARGET="C:\PRUEBA\SUBDIR"&gt;Paquete 2&lt;/PCK&gt;
+&lt;PCK INDEX="3" ... TARGET="D:\OTRO"&gt;Paquete 3&lt;/PCK&gt;</PRE>
+
+Si el usuario cambia la v°a de acceso del paquete base (°ndice 1), p.e. a
+Æ<CODE>D:\PRUEBA2</CODE>Ø, la v°a de acceso del paquete 2 cambiar†
+autom†ticamente a Æ<CODE>D:\PRUEBA2\SUBDIR</CODE>Ø. Sin embargo, el paquete 3
+no se ver† afectado, puesto que su v°a de acceso no contiene la cadena
+Æ<CODE>C:\PRUEBA</CODE>Ø.
+
+<BR><DT><CODE>FIXEDPATH="{YES|NO}"</CODE>
+
+<DD>Opcional. Si especifica <CODE>FIXEDPATH="YES"</CODE>, el usuario no puede
+cambiar la v°a de acceso de este paquete especificada en el atributo
+<CODE>TARGET</CODE>. Es £til para archivos que deben situarse en los
+directorios de sistema de OS/2. En otro caso (<CODE>FIXEDPATH="NO"</CODE>), el
+usuario puede cambiarla en la p†gina contenedor de WarpIN. êste es el
+<B>valor por omisi¢n</B>.
+
+<BR><DT><CODE>EXTERNAL="<I>archivo.wpi</I>"</CODE>
+
+<DD>Opcional. Designa un paquete como ÆexternoØ, lo que significa que este
+paquete no est† contenido en el archivador que alberga la secuencia de
+instalaci¢n, sino en <CODE><I>archivo.wpi</I></CODE> en su lugar.
+
+<P>WarpIN s¢lo busca archivos en un directorio, el mismo donde reside el
+archivador original (con el que se inici¢ WarpIN y cuya secuencia de
+instalaci¢n se est† usando).
+
+<P>Si no se encuentra el archivo, el atributo <CODE>REQUIRED</CODE> (m†s abajo)
+determina el comportamiento de WarpIN.
+
+<P>No se analiza la secuencia de <CODE><I>archivo.wpi</I></CODE>; WarpIN
+simplemente comprueba si <CODE><I>archivo.wpi</I></CODE> contiene o no un
+paquete con el °ndice especificado por <i>esta</i> etiqueta <CODE>PCK</CODE>.
+Puede usar el mismo <CODE><I>archivo.wpi</I></CODE> externo para m†s de un
+paquete (con °ndices distintos, por supuesto).
+
+<P>En otras palabras, si usa archivos externos, los °ndices de paquete deben
+ser £nicos entre todos los archivos.
+
+<BR><DT><CODE>REQUIRED="{YES|NO}"</CODE>
+
+<DD>Opcional. Especifica si el paquete es necesario para funcionar, es
+decir, si WarpIN deber°a cerrarse no estando presente el paquete.
+
+<P>Esto tiene sentido mayoritariamente en conjunci¢n con el atributo
+<CODE>EXTERNAL</CODE>. Si no se encuentra el archivo externo y se especifica
+<CODE>REQUIRED="YES"</CODE>, WarpIN mostrar† un mensaje de error. De otra
+forma (<CODE>REQUIRED="NO"</CODE>, que es el <B>valor por omisi¢n</B>), WarpIN
+simplemente no mostrar† el paquete en la p†gina ÆContenedorØ y continuar†.
+</DL>
+<BR>
+</BODY>
+</HTML>

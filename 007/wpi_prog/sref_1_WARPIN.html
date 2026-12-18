@@ -1,0 +1,80 @@
+<HTML SUBLINKS="sref_main_" WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;WARPIN&gt; ... &lt;/WARPIN&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+<P>In XML, a document may contain only one "root" element after the
+document header. For WarpIN, this
+is defined to be the <CODE>WARPIN</CODE> element.
+
+<P>So all other elements in the install script (except the XML header)
+must be enclosed in
+<CODE>&lt;WARPIN&gt;</CODE> and <CODE>&lt;/WARPIN&gt;</CODE> tags
+(similar to the <CODE>&lt;HTML&gt; ... &lt;/HTML&gt;</CODE> tags
+with "real" HTML files).
+See the <A HREF="intro_3scripts.html">"Installation Scripts"</A>
+page for an overview where this element should be placed.
+
+<P>The only valid subelements of this element are
+<A HREF="sref_main_GROUP.html">GROUP</A>,
+<A HREF="sref_main_MSG.html">MSG</A>,
+<A HREF="sref_main_PAGE.html">PAGE</A>,
+<A HREF="sref_main_PCK.html">PCK</A>,
+<A HREF="sref_main_REXX.html">REXX</A>,
+<A HREF="sref_main_TITLE.html">TITLE</A>,
+and <A HREF="sref_main_VARPROMPT.html">VARPROMPT</A>.
+
+<P><B>Attributes:</B>
+<DL>
+<BR><DT><CODE>VERSION="<I>major.minor[.revision]</I>"</CODE>
+<DD>Optional. This specifies the minimum version of WarpIN which must be
+installed.
+This is useful if the install script uses elements that require a certain
+WarpIN version.
+<P><CODE>"<I>major.minor</I>"</CODE> must have the major and minor
+version codes for WarpIN
+(e.g. "0.9"). Optionally, you can specify the revision level (the third
+part of the WarpIN version number). If the third part is missing, "0" is
+assumed.
+<P>If the <CODE>VERSION</CODE> attribute is missing, the version of the
+running WarpIN is assumed, i.e. the script will run on any WarpIN version.
+<P><B>Notes:</B>
+<P>Since the WarpIN script language changed with V0.9.6, you should
+always specify <CODE>VERSION="0.9.6"</CODE> or higher to give the user
+a meaningful error message when the script is run on an old WarpIN. The old
+parser will be able to parse a new-style script as far as this <CODE>WARPIN</CODE>
+tag is concerned.
+
+<DT><CODE>OS="<I>operating_system</I>"</CODE>
+<DD>Optional. This specifies the target operating system on which this archive
+can be installed. <CODE>"<I>operating_system</I>"</CODE> can be one of the following:
+<UL><LI>"OS2_2x" for OS/2 Version 2.x or higher. This is the default.
+<LI>"OS2_3x" for OS/2 Warp Version 3.x or higher.
+<LI>"OS2_4x" for OS/2 Warp Version 4.x or higher.
+</UL>This is useful to make sure that your product will not be installed on
+operating systems on which it will not run.
+If the specified requirements are not met on the user's system, installation is
+aborted.
+
+<BR><DT><CODE>CODEPAGE="<I>codepage</I>"</CODE>
+<DD>Optional. This specifies the (decimal) codepage that the script is written in.
+This is useful for languages which need special characters to be displayed, such as
+Russian or Asian languages.
+<P>If this is specified, WarpIN will attempt to switch to the specified codepage
+if the user's codepage (on whose computer the script is parsed) is different from the
+script's codepage. If that fails, WarpIN will attempt to translate the script to
+the user's codepage. If that fails also, WarpIN will show a warning message and
+probably display garbage.
+<P>If this is not specified, WarpIN defaults to <CODE>CODEPAGE="850"</CODE>,
+which is the one
+holding most international characters. You should only specify this if you have
+a good reason to do so, for example because you are sure that only Korean users
+will use your archive.
+<P>See <A HREF="nls_7cp.html">"Codepage Support"</A> for details.
+
+</DL>
+</BODY>
+</HTML>
+

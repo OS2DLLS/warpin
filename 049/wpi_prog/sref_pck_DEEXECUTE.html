@@ -1,0 +1,32 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>&lt;DEEXECUTE /&gt;</title>
+	</head>
+
+	<body>
+		Ein <tt>DEEXECUTE</tt>-Element gibt ein externes Programm an, das bei der Deinstallation ausgefhrt werden soll. Dadurch wird ein Programm ausgefhrt, nachdem ein Paket deinstalliert wurde. Dies kann ntzlich sein, wenn Sie eine zus„tzliche Bereinigung durchfhren lassen mssen, die von WarpIN-Keywords nicht direkt untersttzt wird.
+		<p>Dies kann nur in einem <a href="sref_main_PCK.html"><code>PCK</code></a>-Block angegeben werden und legt fest, daá, wenn das Paket, in dem das <tt>DEEXECUTE</tt>-Element erscheint, zur Deinstallation ausgew„hlt wird, die angegebene ausfhrbare Datei ausgefhrt wird.</p>
+		<p>Dieses Element ist optional, kann aber mehr als einmal pro <a href="sref_main_PCK.html"><code>PCK</code></a>-Block erscheinen. Wenn mehrere <tt>DEEXECUTE</tt>-Elemente erscheinen, werden sie in der Reihenfolge ihrer Angabe verarbeitet.</p>
+		<p><b>Syntax:</b></p>
+		<pre>&lt;DEEXECUTE
+    EXECFILE=&quot;<i>execfile</i>&quot;
+    [PARAMETERS=&quot;<i>params</i>&quot;]
+/&gt;
+</pre>
+		Dies ist ein leeres Element und muá daher mit einem &quot;/&quot;-Zeichen abgeschlossen werden.
+		<p><b>Attribute:</b></p>
+		<dl>
+			<dt><code>DEEXECFILE=&quot;<i>execfile</i>&quot;</code>
+			<dd>Erforderlich. Der vollst„ndige Pfad der ausfhrbaren Datei, die ausgefhrt werden soll. Wenn sich die ausfhrbare Datei auf dem <tt>PATH</tt> befindet, kann der vollst„ndige Pfad weggelassen werden.
+			<p><code><i>execfile</i></code> wird in einer separaten Sitzung mit &quot;CMD.EXE /C <i>execfile params</i>&quot; gestartet, so daá Sie auch ein REXX-Skript starten k”nnen. Dies untersttzt <a href="sref_0_macros.html">Makroaufl”sung.</a><br>
+			</p>
+			<dt><code>PARAMETERS=&quot;<i>params</i>&quot;</code>
+			<dd>Optional. Parameter fr die ausfhrbare Datei.
+		</dl>
+	</body>
+
+</html>

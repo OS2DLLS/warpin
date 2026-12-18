@@ -1,0 +1,39 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Archives
+    </TITLE>
+</HEAD>
+<BODY>
+A WarpIN archive is a compressed file which WarpIN will open to install
+an application. Unless it is a
+<A HREF="intro_2selfarchives.html">self-installing executable,</A>
+a WarpIN archive will have the <CODE>.WPI</CODE> file extension.
+
+<P>A WarpIN archive is somewhat similar to other archive formats (such as <CODE>.ZIP</CODE>
+files). It uses the bzlib compression engine internally which is also used by the <CODE>bzip2</CODE>
+compressors, but it is not binary compatible with any of the existing archive formats because
+we had to add additional features which are needed for system configuration and package
+maintenance.
+
+<P>Each archive contains:
+
+<OL><LI>One or more <A HREF="intro_3packages.html">packages.</A>
+
+<P><LI>An <A HREF="intro_3scripts.html">installation script.</A>
+
+</OL>When WarpIN is initially installed on a user's system, it associates itself
+with WarpIN archives (<CODE>.WPI</CODE> files). You can therefore simply
+double-click on an archive to have WarpIN install it.
+
+<P>WarpIN must be installed <B>separately</B> from the archives. It resides
+in a separate directory on the hard disk to be able to keep track of the
+packages which were installed already and to be able to find out whether
+neccessary preconditions are met for a package which is about to be installed,
+e.g. if a new package requires another package to be present. Because of this,
+WarpIN can also remove (de-install) installed packages and do version checks
+for packages.
+
+<BR>
+</BODY>
+</HTML>

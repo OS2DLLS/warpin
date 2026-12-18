@@ -1,0 +1,37 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Predefined Entities
+    </TITLE>
+</HEAD>
+<BODY>
+XML predefines the following internal entities:
+
+<UL><LI><CODE>&amp;amp;</CODE> gives you the ampersand character (<CODE>&amp;</CODE>),
+which cannot be used because it is used for introducing
+<A HREF="xml_ent_internal.html">internal entities.</A>
+
+<P><LI><CODE>&amp;lt;</CODE> gives you the "less than" character (<CODE>&lt;</CODE>),
+which otherwise introduces tags.
+
+<P><LI><CODE>&amp;gt;</CODE> gives you the "greater than" character (<CODE>&gt;</CODE>),
+which otherwise termiantes tags.
+
+<P><LI><CODE>&amp;quot;</CODE> gives you the double quote (<CODE>"</CODE>).
+
+<P><LI><CODE>&amp;apos;</CODE> gives you the single quote (apostrophy, <CODE>'</CODE>).
+These two are especially useful when you have to use quotes in the value of an
+<A HREF="xml_05_attribs.html">attribute.</A>
+
+<P><LI><CODE>&amp;#xxx;</CODE>, which <CODE>xxx</CODE> being a decimal number,
+gives you a 16-bit ISO/IEC 10646 character. This is also called a "character reference".
+
+</UL>
+
+You can define your own <A HREF="xml_05_ent_internal.html">internal entities</A>
+in the document header.
+
+<BR>
+</BODY>
+</HTML>
+

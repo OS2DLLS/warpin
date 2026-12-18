@@ -1,0 +1,31 @@
+; $Id: wicpm.tmf 557 2020-08-09 12:53:53Z pr $
+
+;       wicpm.tmf:
+;           text message file for WICPM.EXE national
+;           language support (NLS).
+
+;
+;      This file Copyright (C) 2000 Teemu Ahola.
+;      This program is free software; you can redistribute it and/or modify
+;      it under the terms of the GNU General Public License as published by
+;      the Free Software Foundation, in version 2 as it comes in the COPYING
+;      file of this distribution.
+;      This program is distributed in the hope that it will be useful,
+;      but WITHOUT ANY WARRANTY; without even the implied warranty of
+;      MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+;      GNU General Public License for more details.
+;
+WPM
+WPM0100I: WicPM
+WPM0101W: Archive Error.
+WPM0102W: There has to be at least one package in the archive.
+WPM0103I: Script file selected.
+WPM0104I: You have selected "%1" file for the script.
+         This file should contain both package and archive related scripts
+         in text format.
+WPM0105W: Path name error.
+WPM0106W: You cannot store absolute drive specifications in an archive
+         because this would require the user to have the same drive letters.
+WPM0107W: Archive error.
+WPM0108W: Creation of the archive has been cancelled by the user.
+

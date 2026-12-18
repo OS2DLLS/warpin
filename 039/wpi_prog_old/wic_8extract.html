@@ -1,0 +1,39 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        "Extract" Mode
+    </TITLE>
+</HEAD>
+<!-- V0.9.14 -->
+<BODY>
+"Extract" mode is enabled by using the <CODE>-x</CODE> or
+<CODE>-X</CODE> options. This will extract a complete archive,
+or specific files from specific packages in the archive, or
+the install script.
+
+<P>As opposed to the "Add" or "Script" modes, the archive
+is not modified.
+
+<UL><LI><CODE>wic <I>arc</I> -x {[<I>pckno</I>] [<I>filemask</I>]}...</CODE>
+will extract files from the specified archive <CODE><I>arc</I></CODE>.
+
+<P>Note that this will <I>only</I> extract files. This is not the same
+as a full install using <CODE>WARPIN.EXE</CODE>, since the database
+is not modified, and no system configuration is performed.
+
+<P>If <CODE><I>pckno</I></CODE> (a decimal number) is specified,
+this will restrict extraction to the specified package number(s). If
+no package number is specified, all packages will be extracted.
+
+<P>If <CODE><I>filemask</I></CODE> is specified, this will restrict extraction
+to the specified file mask.
+This supports the <CODE>?</CODE> and <CODE>*</CODE> wildcards and
+defaults to <CODE>*</CODE> (i.e. all files).
+
+<P><LI><CODE>wic <I>arc</I> -X</CODE> will extract the install script
+from the archive.
+
+</UL>"Extract" mode cannot be combined with the other modes.
+</BODY>
+</HTML>
+

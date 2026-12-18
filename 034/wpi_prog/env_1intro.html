@@ -1,0 +1,49 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Introducci¢n
+    </TITLE>
+</HEAD>
+<BODY>
+El proceso de instalaci¢n de WarpIN puede ser completamente guiado mediante
+variables de entorno. Esto permite hacer dos cosas:
+
+<UL><LI>Para empezar, se pueden utilizar variables de entorno desde los
+<B>elementos de las secuencias de instalaci¢n</B> que soportan
+<A HREF="sref_0_macros.html">sustituci¢n de macros</A>.
+
+<P>Mientras WarpIN procesa una secuencia de instalaci¢n, garantiza que ciertas
+variables estÇn definidas. êstas se denominan
+Æ<A HREF="env_2script.html">variables de la secuencia</A>Ø.
+
+<P>Adem†s, puesto que WarpIN lo solicita al usuario si se referencia una
+variable que no tiene asignado actualmente un valor, como creador de un
+archivo de instalaci¢n puede vd. forzar a WarpIN a pedir al usuario informaci¢n
+adicional. Consulte el elemento
+<A HREF="sref_main_VARPROMPT.html"><CODE>VARPROMPT</CODE></A> para m†s
+detalles.
+
+<P><LI>En segundo lugar, se puede <B>automatizar</B> el proceso de
+instalaci¢n. Esto es £til si tiene que instalar lo mismo en varios equipos
+y no quiere recorrer todas las p†ginas de instalaci¢n cada vez. Esto se hace
+mediante un segundo conjunto de variables de entorno denominadas
+Æ<A HREF="env_2varref.html">variables de automatizaci¢n</A>Ø.
+
+<P>WarpIN tiene un bot¢n en la p†gina ÆConfiguraci¢nØ, justo antes de que
+comience la instalaci¢n, que permite generar un programa REXX que establece
+todas las variables de entorno de automatizaci¢n de acuerdo con las selecciones
+realizadas a lo largo de la instalaci¢n. Inicie este programa REXX antes de
+WarpIN (con el archivador como par†metro) y WarpIN utilizar† autom†ticamente la
+informaci¢n de las variables de entorno de automatizaci¢n.
+
+<P>Por supuesto, tambiÇn puede establacer todas estas variables de entorno
+manualmente. Sin embargo, esto es m†s proclive a errores.
+
+</UL>
+
+Las siguientes p†ginas listan las variables de entorno que reconoce WarpIN.
+Los nombres de todas ellas empiezan por <CODE>WARPIN_</CODE>.
+<BR>
+</BODY>
+</HTML>
+

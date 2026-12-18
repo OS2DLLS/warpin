@@ -1,0 +1,33 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>EinfÅhrung zu REXX</title>
+	</head>
+
+	<body>
+		In einem WarpIN-Installationsskript wird ein beliebiger REXX-Code aufgerufen, <b>bevor das Skript-Segment interpretiert wird</b>. Alle REXX-Aufrufe im Skript werden durch den RÅckgabewert der aufgerufenen Funktion ersetzt oder aus dem Skript gelîscht, wenn kein Wert zurÅckgegeben wird.
+		<p>Mit der REXX-UnterstÅtzung von WarpIN kînnen Sie daher den Inhalt eines Installationsskripts dynamisch Ñndern. Wenn Sie mit JavaScript vertraut sind: Dies kann die FunktionalitÑt der Methode <code>document.write()</code> simulieren, aber dies kann auch verwendet werden, um jeden anderen REXX-Code auszufÅhren.</p>
+		<p>Um die REXX-UnterstÅtzung von WarpIN zu nutzen, mÅssen Sie in Ihrem Skript zwei Dinge tun:</p>
+		<ol>
+			<li>REXX-Funktionen <b>definieren</b>, die optional eine Zeichenkette zurÅckgeben kînnen, die in einem WarpIN-Installationsskript sinnvoll ist.
+			<p>REXX-Code wird durch <code><a href="sref_main_REXX.html">REXX</a></code>-Blîcke <b>definiert</b>.</p>
+			<p></p>
+			<li><b>Rufen</b> Sie die Funktionen an der Stelle <b>auf</b>, an der die dynamische Zeichenkette eingefÅgt werden soll. Dies geschieht mit der folgenden <b>Syntax</b>:
+			<p><code>=(&quot;<i>Funktionsname</i> [<i>Parameter</i>]&quot;)</code></p>
+			<p>wobei <i>Funktionsname</i> mit dem Funktionsnamen eines vorhandenen <code><a href="sref_main_REXX.html">REXX</a></code>-Elements Åbereinstimmen muss. Die <i>Parameter</i> sind optional und kînnen im REXX-Code mit der Standard-REXX-Parse-Funktion analysiert werden.</p>
+		</ol>
+		Wenn im Skript <code>REXX</code>-Elemente gefunden werden, geht WarpIN wie folgt vor:
+		<ol>
+			<li>Beim Lesen eines Skripts speichert WarpIN die REXX-Codeabschnitte intern mit dem im Attribut NAME des <code>REXX</code>-Elements angegebenen Funktionsnamen.
+			<p></p>
+			<li>Ruft alle REXX-Funktionsaufrufe auf, die sich im Skript befinden. Alle REXX-Funktionsaufrufe werden durch die RÅckgabewerte der jeweils aufgerufenen REXX-Funktion ersetzt. Wenn die REXX-Funktion nichts zurÅckgibt, wird der Funktionsaufruf einfach entfernt.
+			<p></p>
+			<li>Das modifizierte Skript wird dann ein zweites Mal analysiert.
+		</ol>
+		Mit anderen Worten, Sie kînnen sich die =(....) Abschnitte als variable Teile des Skripts vorstellen, die erst kurz vor der Interpretation des Skriptcodes ausgefÅllt werden.<br>
+	</body>
+
+</html>

@@ -1,0 +1,34 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;MSG&gt; ... &lt;/MSG&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+The optional <CODE>MSG</CODE> block specifies a
+<B>warning message</B> for when this archive is opened.
+This can only be specified in the
+<A HREF="tags_5HEAD.html"><CODE>HEAD</CODE></A> block.
+See the <A HREF="intro_3scripts.html">"Installation Scripts"</A>
+page for an overview where this tag should be placed.
+
+<P>These tags are only useful
+if a certain archive does not contain any packages which should
+be installed from this archive, but are only referenced externally by another archive's
+install script. In this case, you can create an installation script which only contains
+the <CODE>MSG</CODE> block in the header, but no package information.
+WarpIN will display this message when the archive is opened by the user and then
+terminate without installing anything.
+<P>You can, for example, instruct the user to download the "main" archive which
+references this archive instead of installing this archive.
+
+<P><B>In between</B> the <CODE>&lt;MSG&gt;</CODE> and <CODE>&lt;/MSG&gt;</CODE> tags,
+you must specifiy the text as it should be displayed by WarpIN in a standard OS/2
+message box.
+<P>After displaying the message, WarpIN will exit.
+
+<P>The opening <CODE>&lt;MSG&gt;</CODE> tag has <B>no attributes.</B>
+<BR>
+</BODY>
+</HTML>
+

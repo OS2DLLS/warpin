@@ -1,0 +1,82 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;REXX&gt; ... &lt;/REXX&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+A <CODE>REXX</CODE> block contains a piece of REXX code for dynamic script
+manipulation. This piece of code is assigned a name in order to reference
+(call) it later on as part  of other blocks.
+
+<P>WarpIN REXX support was added to allow for dynamic scripts. To support
+this, you must define a <CODE>REXX</CODE> block (and give it a function name)
+and call that function from some other part of the script which is supposed
+to be dynamic. The script part which called the function will then be dynamically
+be replaced with the return value of the REXX function.
+See <A HREF="050x1rexx.html">"REXX Support Reference"</A>
+for an introduction to WarpIN's REXX support.
+
+<P>This can only be specified at the root level in the script, i.e. in the
+<A HREF="sref_1_WARPIN.html"><CODE>WARPIN</CODE></A> block.
+
+<P><B>Syntax:</B>
+<PRE>
+&lt;REXX NAME="<I>functionname</I>"&gt;
+&lt;![CDATA[
+    <I>rexx code</I>
+]]&gt;
+&lt;/REXX&gt;
+</PRE>
+
+with:
+
+<DL>
+<DT><CODE>NAME="<I>functionname</I>"</CODE>
+<DD>Required. The name of the REXX function, which must be unique in the
+WarpIN script. This must be used to call the REXX function from another part of the
+script. See <A HREF="rexx_1intro.html">"REXX Introduction"</A>
+for more information.
+
+<BR><DT><CODE><I>rexx code</I></CODE>
+<DD>This can be any standard REXX code.
+
+<P>This must be enclosed in an additional
+<CODE>&lt;![CDATA[ ... ]]&gt;</CODE> block, which is XML-speak for a block of
+text which should not be parsed for markup. This is needed because otherwise angle
+brackets (especially "less than" and "greater than" comparisons in REXX code)
+would be interpreted as XML elements.
+
+<P>In the <CODE><I>rexx code</I></CODE>, you can make use of external
+libraries (e.g. load REXXUTIL), separate several commands within one line
+using a semicolon (<CODE>";"</CODE>, but not needing this separator at line ends),
+or continue commands on the next line with the line continuation comma (<CODE>","</CODE>).
+
+<P>Besides, WarpIN exports a number of built-in <B>REXX functions</B> that
+may be called from within any REXX code without loading them first.
+See <A HREF="rexx_3functions.html">"Exported REXX functions"</A> for details.
+
+<P><B>Function parameters</B> can be evaluated with the regular <CODE>parse</CODE>
+function. See <A HREF="rexx_2examples.html">"REXX Examples"</A> about how to pass
+parameters.
+
+<P>A value may be <B>returned.</B> This replaces the piece of dynamic XML code
+which called the function. See <A HREF="rexx_1intro.html">"REXX Introduction"</A>
+for more information.
+</DL>
+
+<P><B>Example:</B>
+<PRE>
+&lt;REXX NAME="MyREXXCode"&gt;
+&lt;![CDATA[
+  rc=rxFuncAdd('SysLoadFuncs',,
+               'REXXUTIL','SysLoadFuncs'); rc=SysLoadFuncs();
+  parse arg parameter . /* comments may be placed in the code */
+  result='ABC'||parameter||'XYZ'
+  return result
+]]&gt;
+&lt;/REXX&gt;
+</PRE>
+</BODY>
+</HTML>
+

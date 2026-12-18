@@ -1,0 +1,24 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Codepage-UnterstÅtzung</title>
+	</head>
+
+	<body>
+		WarpIN ist in der Lage, Anwendungsdaten in mehreren Codepages zu unterstÅtzen, obwohl wir empfehlen, die Standard-Codepage von WarpIN von 850 nicht zu Ñndern.
+		<p>Die Codepage-UnterstÅtzung von WarpIN ist in drei Ebenen unterteilt:</p>
+		<ol>
+			<li>Das Backend (d.h. die Kompressionsmaschine) arbeitet immer mit der Standard-Codepage, mit der der WarpIN-Prozess gestartet wurde. Dies ist normalerweise die erste Codepage, die mit der CODEPAGE-Einstellung in der CONFIG.SYS angegeben wurde, die auf den meisten Systemen 850 entspricht. Dadurch wird sichergestellt, da· alle Dateinamen usw. immer mit der Standard-Codepage des Benutzers verarbeitet werden.
+			<p>Um jedoch <i>sicherzustellen</i>, da· die Dateioperationen von WarpIN auch dann funktionieren, wenn der Benutzer seine Standard-Codepage Ñndert (zwischen Paketinstallation und Deinstallation), sollten Sie in den Dateinamen Ihres Pakets niemals Sonderzeichen (Åber ASCII 127) verwenden. Andernfalls kann die Dateiverifizierung und Deinstallation von WarpIN fehlschlagen.</p>
+			<p></p>
+			<li>Im Modus &quot;Install&quot; kann das WarpIN-Frontend auf eine andere Codepage wechseln, wenn das Skript des Archivs dies mit dem <a href="sref_1_WARPIN.html"><code>WARPIN</code>-Element</a> angegeben hat. Das hei·t, das gesamte PM-Fenstering wird mit dieser Codepage angezeigt (Installationsseiten, Paketbeschreibungen, etc.).
+			<p>Wenn dies nicht angegeben ist, wird die Standardeinstellung 850 verwendet. Auch wenn Ihre Systemstandard-Codepage nicht 850 ist, wechselt WarpIN im &quot;Install&quot;-Modus auf die Codepage 850. Im Modus &quot;Install&quot; speichert WarpIN die Daten in der Datenbank zusammen mit der Codepage-Nummer, in der diese Daten angezeigt werden sollen.</p>
+			<p></p>
+			<li>Im &quot;Datenbank&quot;-Modus arbeitet das WarpIN-Frontend immer mit der Standard-Codepage (aus CONFIG.SYS) und Åbersetzt Zeichen aus der Datenbank, wenn dort ein Paket mit einer anderen Codepage gespeichert ist.
+		</ol>
+	</body>
+
+</html>

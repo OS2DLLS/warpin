@@ -1,0 +1,31 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Introducci¢n
+    </TITLE>
+</HEAD>
+<BODY>
+WarpIN consiste b sicamente en dos partes:
+
+<OL><LI>El <B>c¢digo ®no visto¯</B>, que es portable (es decir, no espec¡fico
+de/para OS/2) y consiste en una clase de C++ llamada <CODE>WIArchive</CODE>,
+que lo hace irritantemente f cil de usar. Para m s detalles, por favor consulte
+el <A HREF="impl_9rebuild.html">c¢digo fuente de WarpIN</A>.
+
+<P><LI>El <B>c¢digo ®visto¯</B> contiene todo lo espec¡fico del sistema
+operativo. Esto incluye todas las ventanas PM que se muestran, la base de datos
+global, la configuraci¢n del sistema (CONFIG.SYS, objetos y clases del WPS),
+gesti¢n de secuencias de instalaci¢n y tal. Esta parte la desarrollo yo, Ulrich
+M”ller. En realidad actualmente este c¢digo tambi‚n se divide en dos partes,
+ambas cuales interact£an con el no visto:
+
+<P><OL><LI>WIC.EXE, el ®<A HREF="040wicexe.html">Creador de Archivos de
+WarpIN</A>¯. Utilza el c¢digo no visto para crear los archivadores.
+
+<P><LI>WARPIN.EXE es el verdadero instalador. Utiliza el c¢digo no visto para
+extraer el contenido de los archivadores, leer la secuencia de instalaci¢n y
+actuar en consonancia.
+</OL>
+</OL>
+</BODY>
+</HTML>

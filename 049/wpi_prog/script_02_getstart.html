@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Erste Schritte</title>
+	</head>
+
+	<body>
+		Obwohl es viele WarpIN-Skriptelemente gibt (die alle in der &quot;<a href="050scriptref.html">Script-Element-Referenz</a>&quot; aufgefÅhrt sind), werden Sie nicht alle benîtigen.
+		<p>Die Grundregeln fÅr WarpIN-Skripte lauten wie folgt:</p>
+		<ol>
+			<li>Da WarpIN-Skripte XML-konform sind, mÅssen sie mit einem speziellen XML-Header beginnen. Weitere Informationen finden Sie im <a href="sref_0_xmlheader.html">WarpIN XML-Dokumentenkopf</a>.
+			<p></p>
+			<li>Der gesamte Rest des Skripts mu· in <code>&lt;WARPIN&gt;</code> und <code>&lt;/WARPIN&gt;</code> Tags eingeschlossen sein. Wir werden das <code>WARPIN</code> von nun an &quot;Element&quot; oder &quot;Block&quot; nennen. Weitere Informationen finden Sie in der Beschreibung des <code><a href="sref_1_WARPIN.html">WARPIN</a></code>-Elements.
+			<p></p>
+			<li>Innerhalb des <code>WARPIN</code>-Elements werden die <b>Pakete</b> im Archiv Åber <code>PCK</code>-Elemente aufgelistet. FÅr jedes Paket im Archiv mÅssen Sie ein <code>PCK</code>-Element schreiben. Da es im Archiv mindestens ein Paket geben muss, muss es mindestens ein <code>PCK</code>-Element geben.
+			<p>Die <code>PCK</code>-Elemente kînnen recht komplex werden, aber die grundlegende Syntax ist einfach. Weitere Informationen finden Sie in der <a href="sref_main_PCK.html">Beschreibung</a> des <code>PCK</code>-Elements.</p>
+			<p>Sie mÅssen Folgendes angeben:<br>
+			</p>
+			<ol>
+				<li>Das Attribut <code>INDEX</code>, dem Dezimalindex des Pakets im Archiv, der mit dem Paketindex Åbereinstimmen mu·, der WIC.EXE beim Erstellen des Archivs Åbergeben wurde;
+				<p></p>
+				<li>Das Attribut <code>PACKAGEID</code>, eine eindeutige <a href="sref_0_pckids.html">Paket-ID</a> fÅr das Paket, die in der WarpIN-Datenbank gespeichert wird;
+				<p></p>
+				<li>Das Attribut <code>TITLE</code>, einem kurzen Titel des Pakets, der dem Benutzer auf der Seite &quot;Container&quot; und spÑter in der Datenbank angezeigt wird;
+				<p></p>
+				<li>Das Attribut <code>TARGETPATH</code>, einem vorgeschlagenen Zielverzeichnis fÅr das Paket.
+			</ol>
+			<br>
+			Innerhalb des <code>&lt;PCK&gt; .... &lt;/PCK&gt;</code>-Tags mu· ein <code><a href="sref_pck_DESCRIPTION.html">DESCRIPTION</a></code>-Block mit einer detaillierteren Beschreibung des Pakets angegeben werden. Dies erscheint in einem Tooltip-Control (&quot;Flyover-Hilfe&quot;), wenn der Benutzer die Maus Åber den Pakettitel bewegt.
+			<p></p>
+			<li>Noch innerhalb des <code>WARPIN</code>-Blocks mÅssen die <b>Seiten</b>, die dem Benutzer angezeigt werden sollen, durch <code><a href="sref_main_PAGE.html">PAGE</a></code>-Elemente beschrieben werden.
+			<p>Die Seiten haben auch Dezimalindizes (obwohl diese im Gegensatz zu Paketen keine Bedeutung im Archiv haben). Dies ist erforderlich, um durch die Seiten mit den SchaltflÑchen &quot;Weiter&quot; und &quot;ZurÅck&quot; zu navigieren, die von WarpIN angezeigt werden.</p>
+			<p>Es gibt verschiedene <b>Arten von Seiten</b>. Sie definieren den Typ einer Seite mit dem Attribut <code>TYPE</code> zum Element <code>PAGE</code>. Die Seiten &quot;Text&quot; und &quot;Readme&quot; ermîglichen es Ihnen, eine Willkommensnachricht und Lizenzvereinbarungen anzuzeigen. Die Seite &quot;Container&quot; zeigt dem Benutzer alle Pakete im Archiv an und ermîglicht es ihm in der Regel, die Zielverzeichnisse zu Ñndern, in die die Dateien spÑter entpackt werden. Auf der Seite &quot;Konfigurieren&quot; kann der Benutzer auswÑhlen, welche énderungen an seinem System vorgenommen werden sollen und eine Antwortdatei fÅr zukÅnftige Installationen erstellen.</p>
+			<p>Weitere Informationen finden Sie in der Beschreibung des Elements <code><a href="sref_main_PAGE.html">PAGE</a></code>.</p>
+			<p>Wenn auf der letzten Seite die SchaltflÑche &quot;Weiter&quot; erneut gedrÅckt wird, Åbernehmen und verarbeiten die Installationsroutinen von WarpIN Dateien und Systemkonfigurationen entsprechend den Daten, die vom Skript und vom Benutzer gesammelt wurden.</p>
+		</ol>
+		Ein <b>minimales Beispielskript</b> mit einem einzelnen Paket und den Åblichen Seitenbeschreibungen finden Sie <a href="splscr_1simple.html">hier</a>.<br>
+	</body>
+
+</html>

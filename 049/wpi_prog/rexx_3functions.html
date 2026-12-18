@@ -1,0 +1,79 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Exportierte REXX-Funktionen</title>
+	</head>
+
+	<body>
+		WarpIN exportiert eine Reihe von <b>REXX-Funktionen</b>, die von allen REXX-Makros verwendet werden kînnen:
+		<dl>
+			<dt><code>rc=WirexxPutEnv(<i>Name</i>, <i>Wert</i>)</code>
+			<dd>Setzt temporÑr eine Umgebungsvariable innerhalb des WarpIN-Prozesses. Auf diese kann dann entweder mit WarpIN oder einem anderen REXX-Code zugegriffen werden, so dass ein Informationsaustausch mîglich ist. Beachten Sie, da· REXX-Code zwar auch Umgebungsvariablen auf andere Weise setzen kann, diese Werte aber fÅr WarpIN nicht verfÅgbar sind, soda· Sie diese Funktion immer zum Setzen von Umgebungsvariablen verwenden sollten. Siehe Bemerkungen unten.
+			<p>rc ist 0 wenn die Funktion erfolgreich terminiert, andernfalls 1.<br>
+				<br>
+			</p>
+			<p></p>
+			<dt><code>Wert=WirexxGetEnv(<i>Name</i>)</code>
+			<dd>Liefert den Wert einer Umgebungsvariablen. Das Lesen von Umgebungsvariablen kann mit REXX auch auf andere Weise erreicht werden, aber wenn die Variable von WarpIN gesetzt wurde, ist sie nur zugÑnglich, wenn Sie <code>WirexxGetEnv</code> verwenden. Eine solche Variable ist <code>WI_ARCHIVE_PATH</code>, die den aktuellen Pfad enthÑlt, in dem WarpIN nach externen Archiven sucht (der immer der Pfad ist, in dem das erste Archiv von WarpIN gelesen wurde). Da die WarpIN-Umgebung auch alle anderen Umgebungsvariablen enthÑlt, die vom Åbergeordneten Proze· oder der Datei CONFIG.SYS Åbernommen wurden, sollten Sie <code>WirexxGetEnv</code> immer verwenden, um Umgebungsvariablen abzurufen.<br>
+				<br>
+			<dd>
+			<dt><code>Wert=WirexxVarPrompt(<i>Name</i>)</code>
+			<dd>Wie bei <code>WirexxGetEnv</code>, jedoch wird nach einem Wert fÅr name gefragt, wenn die Umgebungsvariable nicht bereits existiert. Die Eingabeaufforderung verwendet die Einstellungen eines <code><a href="sref_main_VARPROMPT.html">VARPROMPT</a></code>-Elements, wenn eines fÅr Name existiert.<br>
+				<br>
+			<dd>
+			<dt><code>rc=WirexxShowMessage(<i>Titel</i>, <i>Nachricht</i>, <i>Flags</i>)</code>
+			<dd>Diese Funktion zeigt ein Nachrichtenfeld mit dem angegebenen <i>Titel</i> und der <i>Nachricht</i>. <i>Flags</i> ist ein numerischer Wert, der durch ODER-VerknÅpfung eines jeden Elements aus jeder Gruppe der folgenden numerischen Codes berechnet werden kann:
+			<pre>
+0x0000 Das Nachrichtenfeld enthÑlt eine OK-SchaltflÑche.
+0x0001 Das Nachrichtenfeld enthÑlt sowohl die OK- als auch die ABBRUCH-Taste.
+0x0002 Das Nachrichtenfeld enthÑlt sowohl die WIEDERHOLEN- als auch die ABBRUCH-Taste.
+0x0003 Das Nachrichtenfeld enthÑlt die Tasten Abbruch, Erneut versuchen und IGNORIEREN.
+0x0004 Das Nachrichtenfeld enthÑlt sowohl JA- als auch NEIN-Tasten.
+0x0005 Das Nachrichtenfeld enthÑlt die Tasten JA, NEIN und ABBRUCH.
+0x0006 Das Nachrichtenfeld enthÑlt eine ABBRUCH-Taste.
+0x0007 Das Nachrichtenfeld enthÑlt eine ENTER-Taste.
+0x0008 Das Nachrichtenfeld enthÑlt sowohl die ENTER- als auch die ABBRUCH-Taste.<br>
+				
+				
+				
+0x0010 Das Nachrichtenfeld enthÑlt ein Fragezeichen (?) Symbol.
+0x0020 Das Nachrichtenfeld enthÑlt ein Ausrufezeichen (!).
+0x0030 Das Nachrichtenfeld enthÑlt ein Informationssymbol (i).<br>
+				
+				
+				
+0x0040 Das Nachrichtenfeld enthÑlt einen kleinen roten Kreis mit einer roten Linie darÅber.
+0x0100 Die zweite Taste ist die Standardauswahl. Standard ist die erste SchaltflÑche.
+0x0200 Die dritte SchaltflÑche ist die Standardauswahl.
+0x1000 Das Nachrichtenfeld ist system-modal. StandardmÑ·ig ist die Anwendung modal.
+0x4000 Das Nachrichtenfeld ist beweglich.<br>
+				
+				
+				
+Der Wert von rc gibt an, mit welcher SchaltflÑche das Nachrichtenfeld geschlossen wurde:</pre>
+			<pre>
+1     OK
+2     ABBRECHEN (Cancel)
+3     ABBRECHEN (Abort)
+4     WIEDERHOLEN (Retry)
+5     IGNORIEREN (Ignore)
+6     JA
+7     NEIN
+9     ENTER
+65535 Function not successful; an error occurred.
+</pre>
+			<dt><code>rc=WirexxExtract(<i>Index</i>,[<i>Dateimaske</i>],<i>Verzeichnis</i>)</code>
+			<dd>Diese Funktion extrahiert die mit <i>Dateimaske</i> angegebenen Dateien aus dem mit <i>index</i> angegebenen Paketindex in das <i>Verzeichnis</i>.<br>
+				Wenn die <code>Dateimaske</code> nicht angegeben wird, wird &quot;*&quot; angenommen.<br>
+				Das Ausgabeverzeichnis mu· bereits vorhanden sein und das REXX-Skript ist fÅr die Bereinigung der dabei erstellten Dateien und Verzeichnisse verantwortlich.
+			<p><code>rc</code> ist 0 wenn die Funktion erfolgreich terminiert, andernfalls 1.<br>
+			</p>
+			<dt><code>call WirexxCancel</code>
+			<dd>Diese Funktion veranlasst WarpIN, die Installation abzubrechen und zu beenden.
+		</dl>
+	</body>
+
+</html>

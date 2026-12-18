@@ -1,0 +1,130 @@
+
+#
+# config.in:
+#       this is included from setup.in only (and thus
+#       indirectly by every makefile in this project).
+#
+#       The macros in this file replace the external
+#       environment variables which were required
+#       before V0.9.12.
+#
+#       The following variables MUST be set to match
+#       your system. After this, WarpIN should compile
+#       properly.
+#
+#       Note: You can still comment out everything in
+#       this file and define all these variables
+#       externally before calling nmake, since nmake
+#       converts the entire environment to macros on
+#       startup.
+#
+
+# SVN DIRECTORY SETUP
+# -------------------
+
+# SVN_WORK_ROOT: the root of your SVN tree
+# (the parent dir of "warpin" and "xwphelpers")
+!ifndef SVN_WORK_ROOT
+SVN_WORK_ROOT = D:\projects\R_svn
+!endif
+
+# WPIDIR: name of the directory this file resides in
+# (subdirectory of SVN_WORK_ROOT).
+# This will usually be xworkplace (the SVN repository
+# name), unless you chose a different name.
+!ifndef WPIDIR
+WPIDIR = warpin
+!endif
+
+# XWPHELPERSDIR: name of the directory the xwphelpers
+# resides in (subdirectory of SVN_WORK_ROOT).
+# This will usually be xwphelpers (the SVN repository
+# name), unless you chose a different name.
+!ifndef XWPHELPERSDIR
+XWPHELPERSDIR = xwphelpers
+!endif
+
+# INCLUDE AND LIB SETUP
+# ---------------------
+
+# Starting with V0.9.12, we no longer use the default
+# INCLUDE and LIB paths. Instead, we specify all
+# directories directly on the command lines, so we
+# need to know where your toolkit and compiler things
+# are.
+
+# TKBASE: the main Toolkit directory.
+# This must be the parent of the "h" and "lib"
+# directories with the include files and libraries.
+!ifndef TKBASE
+TKBASE = D:\develop\Toolkit45
+!endif
+
+# VACBASE: the main directory of your IBM
+# VisualAge C++ installation. Only 3.0.8 has
+# been tested so far.
+# This must be the parent of the "include" and "lib"
+# directories with the include files and libraries.
+!ifndef VACBASE
+VACBASE = D:\develop\vac3
+!endif
+
+# ACPITKBASE: your ACPI toolkit "base" directory.
+# @@added V1.0.20 (2014-08-30) [pr]:
+!ifndef ACPITKBASE
+ACPITKBASE = D:\develop\acpi
+!endif
+
+# DDKBASE: your DDK "base" directory.
+# Not used by the regular makefiles, unless you
+# want to build XWorkplace Security.
+# DDKBASE = K:\libs\DDK\base
+
+# SESBASE: your SES "base" directory.
+# Not used by the regular makefiles, unless you
+# want to build XWorkplace Security.
+# SESBASE = K:\libs\security
+
+# DEBUG CODE
+# ----------
+
+# WPI_DEBUG: set to YES if you want debug code;
+# set to nothing if not.
+# With the debug build, you will also need the PMPRINTF
+# package by Dennis Bareis. Last time I checked (Nov 22,
+# 2004), this was at
+# http://www.labyrinth.net.au/~dbareis/zips_fw/pmf96179.zip
+# You will need to put the DLLs from PMPRINTF on your LIBPATH.
+
+# WPI_DEBUG = YES
+
+# NATIONAL LANGUAGE SUPPORT (added (UM 99-10-24))
+# -----------------------------------------------
+
+# The following defines the language code for national
+# language support (NLS). Note that if this is changed,
+# you better make sure a corresponding subdirectory of
+# the main directory exists, because the main makefile
+# recurse into the directory specified with this macro.
+
+# This way you can build NLS versions of WarpIN.
+
+# 001 is for US-English.
+
+!ifndef WPI_NLS_CODE
+WPI_NLS_CODE=001
+!endif
+
+# WPI_PROG_DIR: must specify the source directory
+# name for the WarpIN programming reference.
+!ifndef WPI_PROG_DIR
+WPI_PROG_DIR=wpi_prog_old
+!endif
+
+# LXLITEPATH: path to the lxLite utility.
+!ifndef LXLITEPATH
+# LXLITEPATH=
+!endif
+
+# TEMP: temp. path for pre-compiled header files etc.
+# TEMP=

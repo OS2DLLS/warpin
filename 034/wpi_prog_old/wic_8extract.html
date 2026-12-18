@@ -1,0 +1,40 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Modo ®Extraer¯
+    </TITLE>
+</HEAD>
+<!-- V0.9.14 -->
+<BODY>
+El modo ®Extraer¯ se habilita usando las opciones <CODE>-x</CODE> o
+<CODE>-X</CODE>. Esto extraer  el contenido completo de un archivo de
+instalaci¢n, archivos espec¡ficos o la secuencia de instalaci¢n.
+
+<P>Al contrario que con los modos ®a¤adir¯ o ®(incluir) secuencia¯, no se
+modifica el archivo.
+
+<UL><LI><CODE>wic <I>arc</I> -x {[<I>n§paquete</I>] [<I>filtro</I>]}...</CODE>
+extraer  archivos del archivo de instalaci¢n <CODE><I>arc</I></CODE>
+especificado.
+
+<P>Note que esto <I>s¢lo</I> extraer  archivos. No es lo mismo que uns
+instalaci¢n completa usando <CODE>WARPIN.EXE</CODE>, puesto que no se modifica
+la base de datos, ni se realiza configuraci¢n del sistema.
+
+<P>Si se especifica <CODE><I>n§paquete</I></CODE> (un n£mero decimal), se
+restringir  la extracci¢n al (los) n£mero(s) de paquete especificado(s). Si no
+se especifica un n£mero de paquete, se extraer n todos ellos.
+
+<P>Si se especifica <CODE><I>filtro</I></CODE>, se restringir  a ‚ste la
+extracci¢n. Admite los comodines
+<CODE>?</CODE> y
+<CODE>*</CODE> y por omisi¢n es <CODE>*</CODE> (es decir, todos los archivos).
+
+<P><LI><CODE>wic <I>arc</I> -X</CODE> extraer  la secuencia de instalaci¢n
+del archivo.
+
+</UL>
+El modo ®Extraer¯ no puede combinarse con los otros.
+</BODY>
+</HTML>
+

@@ -1,0 +1,64 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Ejemplos
+    </TITLE>
+</HEAD>
+<BODY>
+Para ver algunos ejemplos de uso de <CODE>WIC.EXE</CODE>, escriba <CODE>wic
+-ha</CODE> en el indicador de mandatos.
+
+<P>Esta p†gina le mostrar† c¢mo usar las opciones de ejecuci¢n avanzadas de
+<CODE>WIC.EXE</CODE>, cuyo uso podr°a no ser obvio. Suponga que desea crear un
+archivo de instalaci¢n que contiene dos paquetes, uno llamado ÆProgramaØ (para
+la parte independiente del idioma) y otro llamado ÆSoporte de espa§olØ, que
+contendr°a la parte dependiente del idioma (NLS, <i>National Language
+Support</i>: recursos y documentaci¢n). Contin£e suponiendo que el programa se
+llama <CODE>PROGRAMA.EXE</CODE> y al inicio carga una DLL para el NLS, que
+contendr°a recursos PM dependientes del idioma.
+
+<P>La forma m†s f†cil de hacer esto es crear dos directorios temporales en
+disco, uno por programa, llamados, digamos, <CODE>PROGRAMA</CODE> e
+<CODE>IDIOMA</CODE>. Coloque en cada directorio los archivos del programa tal
+como se descomprimir°an luego al instalarlo (incluso aunque los directorios de
+destino de ambos paquetes fuesen el mismo). Ejemplo:
+
+<PRE>
+ TEMP
+   +-- PROGRAMA (paquete independiente del idioma, °ndice 1)
+   |     +-- BIN    (Archivos: PROGRAM.EXE)
+   |     +-- CONFIG (Archivos: PROGRAM.CFG, configuraci¢n en archivo de texto)
+   |
+   +-- IDIOMA (Paquete del soporte de idiomas, °ndice 2)
+         |         (Archivos: LêAME.TXT)
+         +-- BIN   (Archivos: PROG034.DLL -- recursos NLS del PM)
+         +-- HELP  (Archivos: PROG034.INF, PROG034.HLP)
+</PRE>
+
+Ahora coloque la secuencia de instalaci¢n (llamada, digamos
+<CODE>PROGRAMA.WIS</CODE>) en el directorio padre (<CODE>TEMP</CODE>). Para
+crear un archivador llamado <CODE>PROGRAMA.WPI</CODE>, vaya al directorio
+<CODE>TEMP</CODE> y escriba:
+
+<P><CODE>wic -a programa.wpi 1 -cprograma -r * 2 -cidioma -r * -s programa.wis</CODE>
+
+<P>Esto crear† los dos paquetes en <CODE>PROGRAMA.WPI</CODE>, cambiando a
+<CODE>PROGRAMA</CODE> e <CODE>IDIOMA</CODE> respectivamente antes de comprimir
+los archivos, y recorriendo los subdirectorios. En la secuencia de
+instalaci¢n deber°a especificar el mismo directorio de destino para los dos
+paquetes y establecer el mismo atributo <CODE>BASE</CODE> para la
+etiqueta <A HREF="tags_5PCK.html"><CODE>PCK</CODE>,</A> de modo que ambos
+paquetes estÇn siempre en el mismo directorio de destino. As° el usuario
+tendr† tres subdirectorios en el directorio destino, llamados <CODE>BIN</CODE>,
+<CODE>CONFIG</CODE> y <CODE>HELP</CODE>, y el archivo <CODE>LêAME.TXT</CODE>
+estar°a en el propio directorio destino.
+
+<P>As° es b†sicamente como creo yo el archivo de destribuci¢n de XWorkplace,
+por ejemplo. Para automatizar el proceso he creado unos pocos archivos por
+lotes que crean autom†ticamente esos directorios temporales, copian los
+archivos que se han vuelto a compilar a los lugares adecuados e invocan a
+<CODE>WIC.EXE</CODE>, para no olvidarme accidentalmente ning£n archivo dentro
+del archivador.
+<BR>
+</BODY>
+</HTML>

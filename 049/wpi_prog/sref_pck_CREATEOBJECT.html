@@ -1,0 +1,65 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>&lt;CREATEOBJECT /&gt;</title>
+	</head>
+
+	<body>
+		Ein <tt>CREATEOBJECT</tt>-Element bezeichnet ein Workplace-Shell-Objekt, das benîtigt wird, wenn ein Paket fÅr die Installation ausgewÑhlt wird.
+		<p>Das kann nur in einem <a href="sref_main_PCK.html"><code>PCK</code></a>-Block angegeben werden. Damit wird festgelegt, da· das angegebene WPS-Objekt angelegt werden soll, wenn das Paket, in dem das <a href=""><tt>CREATEOBJECT</tt></a>-Element erscheint, fÅr die Installation ausgewÑhlt wird.</p>
+		<p>Dieses Element ist optional, kann aber mehr als einmal pro <a href="sref_main_PCK.html"><code>PCK</code></a>-Block erscheinen. Wenn mehrere <a href=""><tt>CREATEOBJECT</tt></a>-Elemente verwendet werden, werden sie in der Reihenfolge ihrer Angabe verarbeitet. Auf diese Weise kînnen Sie zuerst ein Verzeichnis und dann Objekte in dem Verzeichnis erstellen. Beachten Sie auch, da· alle <a href="sref_pck_REGISTERCLASS.html"><code>REGISTERCLASS</code></a>-Elemente vor den <code>CREATEOBJECT</code>-Elementen verarbeitet werden, damit Sie Objekte einer gerade registrierten Klasse anlegen kînnen.</p>
+		<p>Dieses Element bietet die gleiche FunktionalitÑt wie die REXX-Funktion <tt>SysCreateObject</tt>.</p>
+		<p>Wenn ein Paket mit einem <code>CREATEOBJECT</code>-Element fÅr die Installation ausgewÑhlt wurde, zeigt WarpIN auf der Seite &quot;Systemkonfiguration&quot; ein entsprechendes KontrollkÑstchen an (siehe dazu das Element <a href="sref_main_PAGE.html">PAGE</a>).</p>
+		<p><b>Syntax:</b></p>
+		<pre>&lt;CREATEOBJECT
+    CLASSNAME=&quot;<i>classname</i>&quot;
+    TITLE=&quot;<i>Titel</i>&quot;
+    LOCATION=&quot;L<i>ocation</i>&quot;
+    [SETUP=&quot;<i>setupstring</i>&quot;]
+    [REPLACE=&quot;{YES|NO}&quot;]
+/&gt;
+</pre>
+		Dies ist ein leeres Element und mu· daher mit einem &quot;/&quot;-Zeichen abgeschlossen werden.
+		<p><b>Attribute:</b></p>
+		<dl>
+			<dt><code>CLASSNAME=&quot;<i>classname</i>&quot;</code>
+			<dd>Erforderlich. Die WPS-Klasse, in der ein Objekt angelegt werden soll. Um beispielsweise ein Verzeichnis zu erstellen, verwenden Sie &quot;<tt>WPFolder</tt>&quot;. Um ein Programmobjekt zu erstellen, verwenden Sie &quot;<tt>WPProgram</tt>&quot;.<br>
+			<dt><code>TITLE=&quot;<i>Titel</i>&quot;</code>
+			<dd>Erforderlich. Der Titel des neuen Objekts.<br>
+			<dt><code>LOCATION=&quot;<i>Location</i>&quot;</code>
+			<dd>Erforderlich. Der Ort, an dem das neue Objekt erstellt werden soll. Dies kann entweder eine vollstÑndige Pfadangabe oder eine WPS-Objekt-ID sein. Beachten Sie, dass WPS-Objekt-IDs in spitzen Klammern stehen mÅssen (z.B. LOCATION=&quot;&lt;<tt>WP_DESKTOP</tt>&gt;&quot;).
+			<p>HierfÅr wird die <a href="sref_0_macros.html">Makroauflîsung</a> unterstÅtzt.<br>
+			</p>
+			<dt><code>SETUP=&quot;<i>setupstring</i>&quot;</code>
+			<dd>Optional, aber dringend empfohlen. Hierbei handelt es sich um einen klassenspezifischen Setup-String fÅr das neue Objekt.
+			<p>FÅr jede seiner Klassen definiert der WPS eine Vielzahl von Setup-Strings, von denen jeder einen sicheren Standardwert hat, falls dieser bei der Objekterstellung nicht angegeben wird. Daher kînnen Sie mit diesem Attribut keinen Setup-String, einen Setup-String oder mehrere Setup-Strings angeben. Wenn Sie mehrere angeben, trennen Sie diese mit Semikola (&quot;;&quot;). Siehe das folgende Beispiel.</p>
+			<p>HierfÅr wird die <a href="sref_0_macros.html">Makroauflîsung</a> unterstÅtzt.</p>
+			<p><b>Hinweis</b>: Auch wenn der Teilstring der <i>Konfiguration</i> optional ist, wird dringend empfohlen, immer eine Objekt-ID-Setup-Zeichenkette zu verwenden (z.B. &quot;<tt>OBJECTID=&lt;APP_OBJECT&gt;</tt>&quot;), da WarpIN sonst Ihre WPS-Objekte bei der Deinstallation nicht lîschen kann.</p>
+			<p>Beenden Sie immer den gesamten Setup-String (auch den letzten Teil, wenn Sie mehrere angeben) mit einem Semikolon, da einige Ñltere Versionen von OS/2 (ohne Fixpaks) sonst durcheinander kommen. Au·erdem sollte der <tt>OBJECTID=</tt> Setup-String aus dem gleichen Grund immer der letzte Setup-String sein.<br>
+			</p>
+			<dt><code>REPLACE=&quot;{YES|NO}&quot;</code>
+			<dd>Optional. Wenn <tt>REPLACE=&quot;YES&quot;</tt> angegeben ist, wird ein bestehendes Objekt mit der gleichen Objekt-ID gelîscht, bevor das neue Objekt angelegt wird. Wenn <tt>REPLACE=&quot;NO&quot;</tt> angegeben wird (was der <b>Standard</b> ist), wird ein bestehendes Objekt nur aktualisiert, bleibt aber an seinem alten Speicherort.
+			<p>Dies ist das Gleiche wie der Parameter &quot;R&quot; fÅr REXX SysCreateObject.</p>
+		</dl>
+		<p><b>Beispiel</b>: Dadurch wird ein Ordner &quot;SuperWord&quot; auf dem Desktop und ein Programmobjekt fÅr die ausfÅhrbare Datei &quot;suprword.exe&quot; in diesem neuen Ordner erstellt, wobei der mit diesem Paket angegebene Zielpfad verwendet wird.</p>
+		<pre>
+&lt;PCK INDEX=&quot;2&quot; ...&gt;
+&lt;CREATEOBJECT
+    CLASSNAME=&quot;WPFolder&quot;
+    TITLE=&quot;SuperWord Installation&quot;
+    LOCATION=&quot;&lt;WP_DESKTOP&gt;&quot;
+    SETUP=&quot;OBJECTID=&lt;SUPERWORDFOLDER&gt;;&quot; /&gt;
+&lt;CREATEOBJECT
+    CLASSNAME=&quot;WPProgram&quot;
+    TITLE=&quot;SuperWord&quot;
+    LOCATION=&quot;&lt;SUPERWORDFOLDER&gt;&quot;
+    SETUP=&quot;EXENAME=$(1)\bin\suprword.exe;OBJECTID=&lt;SUPERWORD&gt;;&quot; /&gt;
+...
+&lt;/PCK&gt;
+</pre>
+	</body>
+
+</html>

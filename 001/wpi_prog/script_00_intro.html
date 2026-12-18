@@ -1,0 +1,42 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Introduction
+    </TITLE>
+</HEAD>
+<BODY>
+As said on the <A HREF="intro_3scripts.html">"Installation Scripts"</A> page
+in the introduction section, WarpIN requires installation scripts to receive
+additional information about the binary data in an archive. Scripts are
+stored in compressed form in the archive themselves and read when WarpIN
+attempts to open an archive on install.
+
+<P>Installation scripts basically contain two things:
+
+<OL><LI>Information about the packages in the archive. This in turn falls
+into two categories: package information that is displayed to the user during
+install only and information that is stored in the
+<A HREF="intro_5database.html">global database</A> on successful install.
+
+<P><LI>In addition, the scripts contain instructions for WarpIN about the
+pages in the WarpIN window that the user will go through during the install
+process (before files are actually unpacked).
+
+</OL>WarpIN scripts are XML-compliant. If you don't know what XML is, don't
+worry... you don't have to buy a 500-page book and read it before you can
+use WarpIN. This documentation contains all you need to know.
+
+<P>Please see the <A HREF="047xml.html">"About XML"</A> section in this
+book to learn more about XML in general and why we chose to make WarpIN
+XML-compliant.
+
+<P>See <A HREF="script_00_whatsnew.html">"Changes..."</A> if you have
+used WarpIN's old script language before and want to know what has changed.
+
+<P>Otherwise see <A HREF="script_02_getstart.html">"Getting started"</A>
+to learn how you can write your own installation scripts.
+
+<BR>
+</BODY>
+</HTML>
+

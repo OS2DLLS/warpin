@@ -1,0 +1,47 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Einfhrung in XML</title>
+	</head>
+
+	<body>
+		Seit WarpIN 0.9.6 sind WarpIN-Skripte XML-konform. Wenn Sie nicht wissen, was XML ist, wird Ihnen dieser Abschnitt eine kurze Einfhrung geben.<br>
+		<p>XML steht fr &quot;eXtensible Markup Language&quot;. Wenn Sie HTML kennen, wird XML zun„chst sehr „hnlich aussehen. Es verwendet eine „hnliche Syntax fr seine Tags (sie werden jetzt Elemente genannt) in spitzen Klammern, Elemente k”nnen Attribute haben, und so weiter.<br>
+		</p>
+		<p>Wenn Sie HTML nicht beherrschen, sagen wir einfach, daá XML eine M”glichkeit ist, Dokumente zu strukturieren. XML-Dokumente sind reine Textdateien, enthalten aber spezielle &quot;Befehle&quot;, die als <b>Elemente</b> bezeichnet werden. Per Definition wird alles in XML, was in spitzen Klammern steht (z.B. <code>&lt;COMMAND&gt;</code>), als Element betrachtet.</p>
+		<p>Darber hinaus kann XML Daten gruppieren, indem es <b>™ffnungs- und Schlieáelemente</b> einfhrt. Das schlieáende Tag sieht aus wie das ”ffnende Tag, nur dass es mit einem Schr„gstrich beginnt. Wenn das Element fr &quot;fetter Text&quot; beispielsweise &quot;<code>B</code>&quot; ist, k”nnen Sie ein Stck fetten Text wie diesen einfgen: <code>&lt;B&gt;Fetter Text.&lt;/B&gt;</code> --&gt; <b>Fetter Text</b></p>
+		<p>Im Vergleich zu HTML ist XML jedoch strenger aber doch flexibler zur gleichen Zeit.</p>
+		<p>Es ist strenger, weil es strengere Syntaxregeln durchsetzt, um das gegenw„rtige Chaos in der HTML-Syntax zu beseitigen. Im Vergleich zu HTML stellt XML beispielsweise folgende Anforderungen:</p>
+		<ul>
+			<li>Alle Elemente mssen Abschluss- und Endtags haben: z.B. <code>&lt;P&gt;...&lt;/P&gt;</code>.
+			<li>Wenn nicht (XML nennt diese &quot;leere&quot; Elemente), mssen sie einen nachlaufenden Schr„gstrich haben: z.B. <code>&lt;HR WIDTH=&quot;100%&quot;. /&gt;</code>.
+			<li>Alle Attribute mssen Werte haben, und der Wert muss entweder in einfache oder doppelte Anfhrungszeichen eingeschlossen sein, so wie hier: <code>ATTRIBUT=&quot;WERT&quot;</code>.
+			<li>Bei XML wird zwischen Groá- und Kleinschreibung unterschieden. Das Element <code>&lt;P&gt;</code> ist nicht dasselbe wie das Element <code>&lt;p&gt;</code>.
+		</ul>
+		Andererseits ist XML viel flexibler als HTML, da Sie die Elemente selbst definieren k”nnen. Dies geschieht mit einer &quot;<b>Document Type Definition</b>&quot; (DTD), die angibt, welche Elemente und Attribute in welchem Kontext verwendet werden drfen. Die DTD kann sich entweder im Dokument selbst oder in einer externen Datei befinden, in der Regel mit der Erweiterung .dtd. (Die Syntax fr DTDs unterscheidet sich von der des eigentlichen XML-Dokuments. Wir werden hier nicht weiter darauf eingehen.)
+		<p>W„hrend HTML nur Text in einer vordefinierten Weise anzeigen kann, k”nnen XML-Dokumente daher alles enthalten. Sie k”nnen sie fr Texte, fr Datenbanken, fr Tabellenkalkulationen oder „hnliches verwenden. Um genau zu sein, das ist der genaue Zweck von XML: Definieren Sie eine Infrastruktur fr jede Art von Dokument.</p>
+		<p>Hier ist ein Beispiel fr ein XML-Dokument fr eine Bibliographie. Mit XML kann es nur ein &quot;root&quot;-Element geben, das wir in diesem Fall als <code>&lt;bibliography&gt;</code> definieren. (Das ist „hnlich wie der <code>HTML</code>-Tag in HTML.) Jedes Buch in der Bibliographie befindet sich in einem <code>&lt;book&gt;</code>-Element, das wiederum die <code>&lt;author&gt;</code> und <code>&lt;title&gt;</code>-Elemente mit den eigentlichen Daten enth„lt.</p>
+		<pre>
+&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;bibliography&gt;
+&lt;book&gt;
+    &lt;author&gt;Ulrich M”ller&lt;author&gt;
+    &lt;title&gt;WarpIN Programmierhandbuch und Referenz&lt;/title&gt;
+&lt;/book&gt;
+&lt;book&gt;
+    &lt;author&gt;Ulrich M”ller&lt;author&gt;
+    &lt;title&gt;WarpIN Benutzerhandbuch und Referenz&lt;/title&gt;
+&lt;/book&gt;
+&lt;/bibliography&gt;
+</pre>
+		Die erste Zeile wird fr jedes XML-Dokument ben”tigt und definiert die XML-Version (1.0 ist die einzige an dieser Stelle) und einige andere Dinge, die wir hier nicht beschreiben.
+		<p>Wie Sie sich vorstellen k”nnen, ist ein &quot;XML-Dokument&quot; an sich nicht sehr hilfreich. Da ein XML-Dokument beliebige Daten in jeder Struktur enthalten kann, ist es XML-konform, solange die XML-Syntaxregeln eingehalten werden. Um genau zu sein, ist XML nicht einmal wirklich eine Sprache - es ist eher eine &quot;Metasprache&quot;, die Regeln festlegt, wie man einen bestimmten Dokumenttyp definiert. Wie die Daten verstanden werden, h„ngt jedoch von der Anwendung ab, die die Daten liest.</p>
+		<p>Und jetzt im Fall von WarpIN: Die in diesem Buch beschriebene Skriptsprache ist XML-konform, aber nur WarpIN reagiert auf WarpIN-Skripte so, wie Sie es erwarten (d.h. Seiten anzeigen, Archive extrahieren usw.). Andererseits wird WarpIN die Annahme von XML-Dateien ablehnen, die nicht den WarpIN-Konventionen entsprechen.</p>
+		<p>XML-konform zu sein, hat jedoch den Vorteil, daá jeder XML-Parser ein WarpIN-Skript lesen kann, und selbst wenn er dann kein Archiv installiert, kann er die Daten anzeigen. Beispielsweise k”nnen Sie ein WarpIN-Skript in Mozilla (das ber einen integrierten XML-Parser verfgt) einlesen, und Mozilla zeigt Ihnen das Skript an und kann Fehler in der XML-Syntax melden. Noch besser, da die WarpIN-DTD in einer separaten Datei vorliegt, kann Mozilla sogar die korrekte Reihenfolge der Elemente in Ihren WarpIN-Skripten berprfen.<br>
+		</p>
+	</body>
+
+</html>

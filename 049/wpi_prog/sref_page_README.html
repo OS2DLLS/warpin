@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>&lt;README&gt; ... &lt;/README&gt;</title>
+	</head>
+
+	<body>
+		Der <tt>README</tt>-Block gibt den zusÑtzlichen Text an, der in einem speziellen <b>Text-View-Control</b> angezeigt werden soll.
+		<p>Dies kann nur in einem <a href="sref_main_PAGE.html"><code>PAGE</code></a>-Block auf einer Seite mit dem Attribut <tt>TYPE=README</tt> angegeben werden. Auf der Seite &quot;<a href="intro_3scripts.html">Installationsskripte</a>&quot; finden Sie eine öbersicht, wo dieses Element platziert werden sollte.</p>
+		<p>Zwischen den Tags <tt>&lt;README&gt;</tt> und <tt>&lt;/README&gt;</tt> mÅssen Sie den Text so angeben, wie er im mehrzeiligen Eingabefeld angezeigt werden soll. Der Text kann entsprechend dem Attribut <tt>FORMAT</tt> formatiert werden (siehe unten).</p>
+		<p><b>Attribute:</b></p>
+		<dl>
+			<br>
+			<dt><code>FORMAT=&quot;{PLAIN|FLOW|HTML}&quot;</code>
+			<dd>Optional. Hiermit wird festgelegt, wie der Readme-Text formatiert werden soll. Die unterstÅtzten Formate sind:
+			<ul>
+				<br>
+				<li><code>PLAIN</code>: der Text wird &quot;wie gesehen&quot; angezeigt. Es erfolgt keine Formatierung, nicht einmal ein Zeilenumbruch. Das bedeutet, da· der Text alle 50-60 Zeichen pro Zeile einen korrekten Zeilenumbruch haben mu·, sonst ist er im README-Fenster schwer zu lesen. Dies ist die Voreinstellung.<br>
+					<br>
+				<li><code>FLOW</code>: einzelne ZeilenumbrÅche werden entfernt und der Zeilenumbruch aktiviert. Da Sie nie sicher sein kînnen, wo die Textansichtssteuerung von WarpIN ZeilenumbrÅche durchfÅhrt, kînnen Sie diesen Stil so festlegen, dass WarpIN alle einzelnen ZeilenumbrÅche entfernt, so da· AbsÑtze als Flie·text erscheinen. Wenn es doppelte ZeilenumbrÅche im Text gibt (d.h. eine leere Zeile zwischen zwei Zeilen existiert), betrachtet WarpIN dies als Absatz und fÅgt auch einen Zeilenumbruch in das MLE ein.<br>
+					<br>
+				<li><code>HTML</code>: der Text wird als HTML-Code betrachtet und entsprechend formatiert.
+				<p>WarpIN kann eine begrenzte Teilmenge von HTML-Tags Åbersetzen. Sie mÅssen jedoch sicherstellen, da· der HTML-Text XML-konform ist, da sonst der XML-Parser von WarpIN Fehler meldet. Am wichtigsten ist, da· alle HTML-Tags als îffnende/schlie·ende XML-Elemente erscheinen mÅssen, oder da· sie als leere Elemente mit einem nachlaufenden &quot; /&quot; markiert werden. Siehe die folgende Liste. Au·erdem mÅssen Sie verschachtelte HTML-Tags in der gleichen Reihenfolge schlie·en, in der sie geîffnet wurden (z.B. <tt>&lt;B&gt;&lt;I&gt;Text&lt;/I&gt;&lt;/B&gt;</tt>).</p>
+				<p>Es werden nur die folgenden HTML-Tags unterstÅtzt (keine Attribute):</p>
+				<ul>
+					<li><code>&lt;P /&gt;</code> beginnt einen neuen Absatz. Erforderlich fÅr das EinfÅgen von ZeilenumbrÅchen. Beachten Sie die Markierung &quot;leeres Element&quot;.
+					<li><code>&lt;BR /&gt;</code> beginnt eine neue Zeile innerhalb desselben Absatzes. Beachten Sie die Markierung &quot;leeres Element&quot;.
+					<li><code>&lt;PRE&gt; ... &lt;/PRE&gt;</code> enthÑlt einen Block von vorformatiertem Text mit einer <tt>monospaced</tt> Schriftart, wobei ZeilenumbrÅche erhalten bleiben.
+					<li><code>&lt;UL&gt; ... &lt;LI /&gt; ... &lt;/UL&gt;</code> beschreibt eine ungeordnete Liste. Beachten Sie die Markierung &quot;leeres Element&quot;.
+					<li><code>&lt;OL&gt; ... &lt;LI /&gt; ... &lt;/OL&gt;</code> beschreibt eine geordnete Liste. Beachten Sie die Markierung &quot;leeres Element&quot;.
+					<li><code>&lt;DL&gt; ... &lt;DD /&gt; ... &lt;DT&gt; &lt;/DL&gt;</code> beschreibt eine Definitionsliste. Beachten Sie die Markierung &quot;leeres Element&quot;.
+					<li><code>&lt;B&gt; ... &lt;/B&gt;</code> schreibt <b>fetten</b> Text
+					<li><code>&lt;I&gt; ... &lt;/I&gt;</code> schreibt <i>kursiven</i> Text.
+					<li><code>&lt;U&gt; ... &lt;/U&gt;</code> <u>unterstreicht</u> text.
+					<li><code>&lt;CODE&gt; ... &lt;/CODE&gt;</code> schreibt den Text in <code>Monospace</code>.
+				</ul>
+			</ul>
+		</dl>
+	</body>
+
+</html>

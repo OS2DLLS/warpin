@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Pakete</title>
+	</head>
+
+	<body>
+		Ein Paket kann als eine Sammlung von Dateien beschrieben werden, die immer zusammen installiert werden und nicht getrennt werden sollten. Als solches k”nnen Pakete mit den regul„ren ZIP-Archiven verglichen werden, die Sie wahrscheinlich kennen.
+		<p>Da sich Pakete jedoch immer im <a href="intro_2archives.html">Archiv</a> befinden, sind sie nicht als separate Dateien sichtbar. Sie sind nur ein Mittel, um Dateien innerhalb eines Archivs logisch zu gruppieren, um Folgendes zu erm”glichen:</p>
+		<ol>
+			<li>Installieren lediglich ausgew„hlter Teile einer Anwendung;
+			<li>Anh„ngen von Konfigurationsinformationen an den Installationsprozess (z.B. CONFIG.SYS-nderungen und zu registrierende WPS-Klassen);
+			<li>Pflege der <a href="intro_5database.html">globalen WarpIN-Datenkbank</a>.
+		</ol>
+		Das WarpIN-Archivformat erm”glicht, daá sich mehrere Pakete in einem einzigen Archiv befinden. Somit kann die Installation der Teile der Anwendung selektiv erfolgen.
+		<p>Es ist daher m”glich, eine Anwendung in mehrere Module aufzuteilen, die selektiv installiert werden k”nnen. Wenn Ihre Anwendung beispielsweise ber einen nationalen Sprachsupport verfgt, k”nnen Sie den sprachunabh„ngigen Teil Ihrer Anwendung in einem Paket zusammenfassen und dem Benutzer die Installation eines separaten Pakets fr den Sprachsupport erm”glichen.</p>
+		<p>Es ist theoretisch auch m”glich, nur ein Paket zu aktualisieren, ohne die anderen Pakete zu tangieren.</p>
+		<p>Pakete k”nnen auch aus anderen Archiven &quot;eingebunden&quot; werden. Es ist daher m”glich, auf ein externes Paket aus dem &quot;Hauptarchiv&quot; zu verweisen, so dass der Benutzer nur die Pakete herunterladen muss, die er wirklich fr sein System ben”tigt.</p>
+		<p>Es sind Pakete, nicht Archive, die in der globalen Datenbank von WarpIN gespeichert sind. Daher wird auch das Installationsskript dort nicht gespeichert, da es nur ein Archiv beschreibt.</p>
+		<p>Zur Klarstellung:</p>
+		<ul>
+			<li>Ein Archiv ist eine groáe Datei, die andere Dateien enth„lt (die Dateien, die ber Pakete installiert werden sollen, sowie das Installationsskript).
+			<li>Ein Paket ist keine Datei selbst, sondern nur eine logische Liste von Dateien, die sich wiederum in einem Archiv befinden mssen.
+			<li>Jedes Archiv enth„lt mindestens ein Paket und ein Installationsskript, das das/die Paket(e) beschreibt.
+			<li>Die globale Datenbank verwaltet Pakete, nicht Archive.
+		</ul>
+		Dieses Konzept erm”glicht eine h”chst flexible Paketverwaltung.
+		<p>Hier ist <b>ein Beispiel</b> fr die Installation einer typischen Textverarbeitung. Dies kann in mehreren Paketen erfolgen:</p>
+		<ol>
+			<li>Ein &quot;Basis&quot;-Paket, das die ausfhrbaren und zus„tzlich ben”tigten Dateien auflistet (und daher nicht abgew„hlt werden kann);
+			<li>Mehrere National Language Support (NLS) Pakete, aus denen der Benutzer eines ausw„hlen sollte;
+			<li>Zus„tzliche Funktionen, wie z.B. ein Rechtschreibw”rterbuch, die fr die Ausfhrung der Textverarbeitung nicht erforderlich sind.
+		</ol>
+		Alle diese Pakete befinden sich in der gleichen Archivdatei. Um die Downloadzeit fr die Archivdatei zu verkrzen, kann der Entwickler jedoch auch separate Archivdateien fr jedes Paket erstellen. WarpIN kann dann die &quot;abh„ngigen&quot; Archivdateien automatisch ”ffnen.<br>
+	</body>
+
+</html>

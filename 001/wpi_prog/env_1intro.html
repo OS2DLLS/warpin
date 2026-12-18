@@ -1,0 +1,44 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Introduction
+    </TITLE>
+</HEAD>
+<BODY>
+WarpIN's install process can completely be directed by environment variables.
+This allows for doing two things:
+
+<UL><LI>For one, you can use environment variables from <B>script elements</B>
+which support <A HREF="sref_0_macros.html">macro substitution</A>.
+
+<P>A number of environment variables are guaranteed to be defined while a
+script is being processed by WarpIN. These are called
+<A HREF="env_2script.html">"script variables"</A>.
+
+<P>In addition, since WarpIN prompts the user if a variable is referenced, but has
+currently no value, as an archive creator, you can also force WarpIN to prompt the user
+for additional information. See the
+<A HREF="sref_main_VARPROMPT.html"><CODE>VARPROMPT</CODE></A> element for details.
+
+<P><LI>Secondly, you can <B>automate</B> the install process. This is useful
+if you need to install the same thing on multiple machines and don't want to
+go through all the installation pages every time. This is done through a second
+set of environment variables which are called
+<A HREF="env_2varref.html">"automation variables".</A>
+
+<P>WarpIN has a button on the "Configure" page just before installation starts
+which allows you to create a REXX script which sets all the automation environment
+variables according to the selections you have made.
+Start this REXX script before WarpIN
+(with the archive name), and WarpIN will use the information from the automation
+environment variables automatically.
+
+<P>Of course, you can also set all these environment variables manually. This
+is more error-prone though.
+
+</UL>The following pages list the environment variables which WarpIN will recognize.
+All those variable names start with <CODE>WARPIN_</CODE>.
+<BR>
+</BODY>
+</HTML>
+

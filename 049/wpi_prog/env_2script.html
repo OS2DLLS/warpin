@@ -1,0 +1,27 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Liste der Script-Variablen</title>
+	</head>
+
+	<body>
+		Diese Seite listet Umgebungsvariablen auf, die beim Start von WarpIN intern gesetzt werden, bevor Skripte verarbeitet werden.
+		<p>Diese Variablen werden &quot;Skriptvariablen&quot; genannt, da WarpIN sie auf bestimmte vordefinierte Werte setzt, wenn sie nicht vor dem Start von WarpIN gesetzt werden. Infolgedessen haben alle diese Umgebungsvariablen <i>immer</i> einen Wert und kînnen sicher von Skriptelementen referenziert werden, die die <a href="sref_0_macros.html">Makroauflîsung</a> unterstÅtzen.</p>
+		<dl>
+			<dt><code>SET WARPIN_DEFAULTAPPSPATH=<i>&lt;path&gt;</i></code>
+			<dd>Dadurch wird das Standard-Zielverzeichnis fÅr Anwendungen festgelegt.
+			<p>Archiversteller sollten diese Variable im Attribut TARGET zum <code><a href="sref_main_PCK.html">PCK</a></code>-Element verwenden, damit der Benutzer alle Anwendungen in den gleichen Verzeichnisbaum installieren kann, ohne den Zielpfad fÅr jedes Archiv Ñndern zu mÅssen. Wenn Sie Ihr Programm als &quot;Anwendung&quot; betrachten, verwenden Sie diese Umgebungsvariable.</p>
+			<p>Beispiel fÅr ein Textverarbeitungspaket:</p>
+			<pre>&lt;PCK ... TARGET=&quot;$(WARPIN_DEFAULTAPPSPATH)\SuperWord&quot; ... &gt;</pre>
+			<p>Der Benutzer kann diese Umgebungsvariable vor dem Start von WarpIN und auch im Dialog &quot;Standardverzeichnisse&quot; setzen. Wenn dies vom Benutzer nicht angegeben wird, setzt WarpIN dies auf das Verzeichnis &quot;\APPS&quot; auf dem Bootlaufwerk des Benutzers, bevor das Skript verarbeitet wird.<br></p>
+			<dt><code>SET WARPIN_DEFAULTTOOLSPATH=<i>&lt;path&gt;</i></code>
+			<dd>éhnlich wie bei <code>WARPIN_DEFAULTAPPSPATH</code> wird damit das Standard-Zielverzeichnis fÅr Dienstprogramme festgelegt. Wenn Sie Ihr Programm als &quot;Dienstprogramm&quot; betrachten, verwenden Sie diese Variable stattdessen fÅr das Attribut <code>TARGET</code> zum <code><a href="sref_main_PCK.html">PCK</a></code>-Element.
+			<p>Der Benutzer kann diese Umgebungsvariable vor dem Start von WarpIN und auch im Dialog &quot;Standardverzeichnisse&quot; setzen. Wenn dies vom Benutzer nicht angegeben wird, setzt WarpIN dies auf das Verzeichnis &quot;<code>\TOOLS</code>&quot; auf dem Bootlaufwerk des Benutzers, bevor das Skript verarbeitet wird.</p>
+		</dl>
+		<br>
+	</body>
+
+</html>

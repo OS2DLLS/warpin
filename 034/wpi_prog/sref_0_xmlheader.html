@@ -1,0 +1,32 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        Cabecera de documento XML de WarpIN
+    </TITLE>
+</HEAD>
+<BODY>
+En las secuencias de instalaci¢n de WarpIN, la cabecera del documento XML debe
+tener exactamente el siguiente aspecto:
+
+<PRE>
+&lt;?xml version="1.0" encoding="iso-8859-1"?&gt;
+&lt;!DOCTYPE warpin SYSTEM "warpin.dtd"&gt;
+</PRE>
+
+Esto debe aparecer antes del elemento <A HREF="sref_1_WARPIN.html">WARPIN</A>,
+de modo que tenemos lo siguiente:
+
+<PRE>
+&lt;?xml version="1.0" encoding="iso-8859-1"?&gt;
+&lt;!DOCTYPE warpin SYSTEM "warpin.dtd"&gt;
+<P>
+&lt;WARPIN VERSION="0.9.6"&gt;
+    ...     &lt;!-- todos los dem s elementos
+                    que forman la secuencia --&gt;
+&lt;/WARPIN ...&gt;
+</PRE>
+
+<BR>
+</BODY>
+</HTML>
+

@@ -1,0 +1,95 @@
+<HTML WIDTH=70% XPOS=right>
+<HEAD>
+    <TITLE>
+        &lt;PAGE&gt; ... &lt;/PAGE&gt;
+    </TITLE>
+</HEAD>
+<BODY>
+The different <CODE>PAGE</CODE> blocks each describe
+<B>one dialog page</B> for the
+WarpIN installation process. The user switches between the pages by using the
+buttons on the bottom of the WarpIN window. WarpIN uses decimal indices to
+identify the different pages and to switch between them.
+See the <A HREF="intro_3scripts.html">"Installation Scripts"</A>
+page for an overview where this tag should be placed.
+
+<P><B>In between</B> the <CODE>&lt;PAGE&gt;</CODE> and <CODE>&lt;/PAGE&gt;</CODE> tags,
+you must specifiy the text which is to be displayed, using the
+<A HREF="tags_5TEXT.html"><CODE>&lt;TEXT&gt; ... &lt;/TEXT&gt;</CODE></A> tags.
+Note that regardless of the <CODE>TYPE</CODE> attribute,
+<I>all</I> pages allow you to specify text in addition to the controls
+which are displayed by WarpIN.
+
+<P>The opening <CODE>&lt;PAGE&gt;</CODE> tag can have the following <B>attributes:</B>
+<DL>
+<BR><DT><CODE>INDEX=<I>x</I></CODE>
+<DD>Required. This specifies the index of the page, which must be a decimal number
+greater than or equal to 1. Using this index, WarpIN will identify pages when
+the "Next" button is pressed (see the
+<A HREF="tags_5NEXTBUTTON.html"><CODE>NEXTBUTTON</CODE></A> tag description).
+
+<BR><DT><CODE>TYPE="<I>type</I>"</CODE>
+<DD>Required. This specifies what the page will do. <CODE><I>type</I></CODE> must be
+one of the following:
+
+<BR><UL><LI><CODE>TEXT</CODE>: This is a text-only page. It has no other functionality
+than to display some text.
+<P><CODE>TEXT</CODE> pages are optional,
+but strongly recommended for introductory information
+on the first page. You can specify as many <CODE>TEXT</CODE> pages as you like.
+
+<P><LI><CODE>README</CODE>: This is a text-only page too, but as opposed to the
+<CODE>TEXT</CODE> type, this displays both a static introductory text
+(specified with the <A HREF="tags_5TEXT.html"><CODE>TEXT</CODE></A> block, as usual)
+plus a <A HREF="tags_5README.html"><CODE>README</CODE></A> block, which displays
+additional text in a multi-line entry field. This page type is recommended for
+displaying a licence agreement or other README information.
+You can specify as many <CODE>README</CODE> pages as you like.
+
+<P><LI><CODE>CONTAINER</CODE>: This is the "container" page, which lists the packages
+contained in the archive (described by the
+<A HREF="tags_5PCK.html"><CODE>&lt;PCK&gt; ... &lt;/PCK&gt;</CODE></A> tags) in a
+container tree view and allows the user to specify installation parameters such as
+which packages should be installed and where.
+<P>There must be exactly one <CODE>CONTAINER</CODE> page in the script.
+The next page should be the <CODE>CONFIGURE</CODE> page.
+
+<P><LI><CODE>CONFIGURE</CODE>: This is the "system configuration" page,
+which allows the user to specify what changes should be made to the
+OS/2 system configuration. This page also has the "Create response file..."
+button, which allows the user to save the package and configuration information
+in a WarpIN response file for CID installation. You should therefore always
+specify a <CODE>CONFIGURE</CODE> page, even if there's nothing to configure.
+<P>Even though a <CODE>CONFIGURE</CODE> page is optional,
+it is the only way that WarpIN can do the following:
+<OL><LI>change CONFIG.SYS;
+<LI>register and replace WPS classes;
+<LI>create a WarpIN response file.
+</OL><BR>Note that the actual configuration data is specified with the
+<A HREF="tags_5PCK.html"><CODE>&lt;PCK&gt; ... &lt;/PCK&gt;</CODE></A> tags.
+When turning to the <CODE>CONFIGURE</CODE> page, WarpIN automatically determines
+from the data of the selected packages whether configuration is neccessary at all.
+If so, checkboxes
+are displayed to allow the user to prevent WarpIN from modifying the system
+configuration.
+
+<P>On this page, the <A HREF="tags_5NEXTBUTTON.html"><CODE>NEXTBUTTON</CODE></A>
+tag should have the <CODE>INDEX=0</CODE> attribute so that after this page,
+the actual installation will start.
+
+<P>Optionally, after the <CODE>CONFIGURE</CODE> page, you can display another <CODE>TEXT</CODE>
+page also, which must then have the <CODE>INDEX</CODE> set to 0.
+
+</UL><BR>A typical order of pages in an installation script would be (see
+<A HREF="splscr_1simple.html">Minimium Script</A> for a sample):
+
+<OL><LI>An introductory <CODE>TEXT</CODE> page saying hello;
+<LI>maybe a <CODE>README</CODE> page displaying the license for your product;
+<LI>then the <CODE>CONTAINER</CODE> page with the packages;
+<LI>then the <CODE>CONFIGURE</CODE> page.
+</OL>
+</DL>
+<BR>
+</BODY>
+</HTML>
+

@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>&lt;KILLPROCESS /&gt;</title>
+	</head>
+
+	<body>
+		Ein <tt>KILLPROCESS</tt>-Element legt fest, da· ein bestimmter Prozess beendet werden mu·, bevor Dateien fÅr ein Paket entpackt werden kînnen.
+		<p>Diese kann nur in einem <a href="sref_main_PCK.html"><code>PCK</code></a>-Block angegeben werden und legt fest, da·, wenn das Paket, in dem das <a href=""><tt>KILLPROCESS</tt></a>-Element erscheint, fÅr die Installation ausgewÑhlt wird, der angegebene Prozess beendet wird. Dies ist nÅtzlich, wenn ein Proze· eine Datei sperrt, die Åberschrieben werden mu·, und nicht automatisch von WarpIN entsperrt werden kann. Wichtig ist, da· dies fÅr PM-Hooks gilt, die in der Regel eine DLL sperren, die Teil jedes PM-Prozesses auf dem System wird, und daher nicht entsperrt werden sollte.</p>
+		<p>Dieses Element ist optional, kann aber mehr als einmal pro <tt>PCK</tt>-Block erscheinen. Wenn mehrere <tt>KILLPROCESS</tt>-Elemente erscheinen, werden sie in der Reihenfolge verarbeitet, in der sie angegeben sind.</p>
+		<p><b>Syntax:</b></p>
+		<pre>&lt;KILLPROCESS
+     EXECFILE=&quot;<i>execfile</i>&quot;
+/&gt;
+</pre>
+		Dies ist ein leeres Element und mu· daher mit einem &quot;/&quot;-Zeichen abgeschlossen werden.
+		<p><b>Attribute:</b></p>
+		<dl>
+			<dt><code>EXECFILE=&quot;<i>execfile</i>&quot;</code>
+			<dd>Erforderlich. Der Name der ausfÅhrbaren Datei, die beendet werden soll. Geben Sie nur den Dateinamen ohne Pfad an (z.B. &quot;<tt>NPSWPS.EXE</tt>&quot;).
+			<p>WarpIN sucht in der Proze·liste nach einer ausfÅhrbaren Datei mit diesem Namen. Wenn gefunden, wird die ausfÅhrbare Datei mit <tt>DosKillProcess</tt> beendet. Wenn sie nicht gefunden werden, passiert nichts.<br>
+				<br>
+			</p>
+		</dl>
+		<p><b>Ein Beispiel:</b></p>
+		<pre>&lt;PCK INDEX=&quot;2&quot; ...&gt;
+&lt;KILLPROCESS
+    EXECFILE=&quot;NPSWPS.EXE&quot; /&gt;
+...
+&lt;/PCK&gt;
+</pre>
+	</body>
+
+</html>

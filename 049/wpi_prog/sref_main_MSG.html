@@ -1,0 +1,20 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html width="70%" xpos="right">
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>&lt;MSG&gt; ... &lt;/MSG&gt;</title>
+	</head>
+
+	<body>
+		Der optionale <code>MSG</code>-Block gibt eine <b>Warnmeldung</b> beim ôffnen dieses Archivs aus.
+		<p>Dies kann nur auf der Root-Ebene im Skript angegeben werden, d.h. im Block <a href="sref_1_WARPIN.html"><code>WARPIN</code></a>. Auf der Seite <a href="intro_3scripts.html">&quot;Installation Scripts&quot;</a> finden Sie eine öbersicht darÅber, wo dieses Element platziert werden sollte.</p>
+		<p>Diese Elemente sind nur dann sinnvoll, wenn ein bestimmtes Archiv keine Pakete enthÑlt, die aus diesem Archiv installiert werden sollen, sondern nur extern durch das Installationsskript eines anderen Archivs referenziert werden. In diesem Fall kînnen Sie ein Installationsskript erstellen, das nur den Block <code>MSG</code> im Header, aber keine Paketinformationen enthÑlt. WarpIN zeigt diese Meldung an, wenn das Archiv vom Benutzer geîffnet und wieder geschlossen wurde, ohne etwas zu installieren.</p>
+		<p>Sie kînnen den Benutzer beispielsweise anweisen, das &quot;Hauptarchiv&quot; herunterzuladen, das auf dieses Archiv verweist, anstatt dieses Archiv zu installieren.</p>
+		<p><b>Zwischen</b> den <code>&lt;MSG&gt;</code> und <code>&lt;/MSG&gt;</code> Tags mÅssen Sie den Text so angeben, wie er von WarpIN in einer Standard OS/2-Nachrichtenbox angezeigt werden soll.		<p>Nach der Anzeige der Meldung wird WarpIN beendet.</p>
+		<p>Das <code>&lt;MSG&gt;</code>-Tag hat <b>keine Attribute.<br>
+		</p>
+	</body>
+
+</html>

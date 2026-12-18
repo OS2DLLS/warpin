@@ -1,0 +1,21 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+
+<html>
+
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=UTF-8">
+		<title>Einstellungen: Codepage anzeigen</title>
+	</head>
+
+	<body>
+		In diesem Dropdown-Men k”nnen Sie eine alternative Anzeige-<a href="_gls_codepage.html">Codepage</a> ausw„hlen, die fr die WarpIN-Fenster verwendet werden soll.
+		<p>Standardm„áig verwendet WarpIN die Prozesscodepage, mit der es gestartet wurde. Wenn Sie den <a href="cmdref.inf#chcp"><code>CHCP</code></a>-Befehl nicht vor dem Start von WarpIN auf der Befehlszeile eingegeben haben, ist dies die Standard-Codepage aus der CONFIG.SYS.</p>
+		<p>Ab V0.9.18 ist WarpIN vollst„ndig <a href="_gls_codepage.html">Unicode</a>-f„hig. Es verwendet die UTF-8-Kodierung fr alle internen Berechnungen und verwendet Codepages nur zur Anzeige. Alle Anzeigen werden von Unicode in die Display-Codepage konvertiert, bevor sie angezeigt werden.</p>
+		<p>Das ndern der Anzeige-Codepage kann erforderlich sein, wenn Sie ein Paket ausgew„hlt haben, das nicht-englische Zeichen enth„lt. Dies kann z.B. der Fall sein, wenn Sie ein Archiv mit russischen Zeichen ge”ffnet haben, diese aber in Ihrer aktuellen Anzeigecodepage nicht enthalten sind. Das bedeutet nicht, dass WarpIN die Daten nicht verarbeiten kann, es kann sie nur nicht anzeigen. In diesen F„llen sehen Sie zuf„llige Fragezeichen (?) fr jene Zeichen, die nicht untersttzt werden. Aus diesem Grund k”nnen Sie in WarpIN die Anzeige-Codepage „ndern.</p>
+		<p>Diese Einstellung wirkt sich auf alle WarpIN-Fenster sowohl im &quot;Install&quot;- als auch im &quot;Database&quot;-Modus aus und wird mit den anderen WarpIN-Einstellungen gespeichert. Es hat jedoch keinen Einfluss auf die Backend-WarpIN-Engine, die immer mit der Prozeá-Codepage l„uft, um Probleme mit exotischen Dateinamen zu vermeiden. Da die WarpIN-Engine alle Zeichendaten in Unicode verarbeitet und speichert, wirkt sich dies nur auf die Anzeige aus, „ndert aber keine Daten auf der Festplatte oder in der Datenbank.</p>
+		<p>Die Liste der dargestellten Codepages ist die Schnittmenge der Codepages, die sowohl von WarpIN als auch vom OS/2 Presentation Manager (PM) untersttzt werden. WarpIN fhrt alle Unicode-šbersetzungen intern durch, ohne sich auf Betriebssystemfunktionen zu verlassen, so daá dies mit allen Versionen von OS/2 funktionieren sollte. Um eine korrekte Darstellung zu gew„hrleisten, muá die Codepage jedoch auch von PM untersttzt werden; Das ist der Schnittpunkt.</p>
+		<p>Eine detailliertere Beschreibung und eine Liste der h„ufig verwendeten Codepages finden Sie in dieser Dokumentation: <a href="_gls_codepage.html">Codepages und Unicode</a>.</p>
+		<p>Beim ndern dieser Einstellung werden Sie aufgefordert, WarpIN neu zu starten, um die nderung zu bernehmen.<br></p>
+	</body>
+
+</html>
