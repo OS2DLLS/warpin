@@ -72,25 +72,49 @@ The output file must not already exist: WarpIN validates an existing archive on
 open and rejects archives written by an incompatible earlier build. Remove it
 before repacking.
 
-A minimal WIS script:
+A minimal WIS script (ASCII, no `CODEPAGE`, no WPS object):
 
 ```xml
-<WARPIN CODEPAGE=1208>
+<WARPIN>
 <HEAD>
 <PCK INDEX=1 PACKAGEID="Vendor\App\2\2\0"
      TARGET="$(WARPIN_DEFAULTAPPSPATH)\App" TITLE="App 2.2.0"
      SELECT NODESELECT
-     CREATEOBJECT="WPProgram|App|<WP_DESKTOP>|EXENAME=$(1)\app.exe;OBJECTID=<APP_EXE>"
      >App with all runtime dependencies.</PCK>
 </HEAD>
 <BODY>
 <PAGE INDEX=1 TYPE=TEXT>
 <NEXTBUTTON TARGET=0>~Install</NEXTBUTTON>
-<TEXT>Installs App.</TEXT>
+<TEXT>Installing App.</TEXT>
 </PAGE>
 </BODY>
 </WARPIN>
 ```
+
+Add `CREATEOBJECT` only after this baseline installs successfully: WPS-object
+creation runs through additional codepage conversion paths and has been
+observed to surface as `pCodec is NULL.` on older WarpIN builds.
+
+Known upstream failure: `pCodec is NULL.`
+
+This message comes from xwphelpers (`BSString`/`BSUniCodec`), but a verified
+report in `comp.os.os2.apps` shows the usual cause is a **mismatched WarpIN
+runtime**: a new `warpin.exe` together with an old `wpirtl.dll` found earlier in
+`LIBPATH`. The reporter fixed it by replacing the old DLL. See
+`https://groups.google.com/g/comp.os.os2.apps/c/xcTIzRzMUE8`.
+
+On OS/2, check before blaming the package:
+
+```cmd
+echo %LIBPATH%
+dir \os2\dll\wpirtl.dll
+dir \ecs\install\warpin\wpirtl.dll
+```
+
+Make sure the `wpirtl.dll` from the **same WarpIN 1.0.26 installation** as
+`warpin.exe` is the first one in `LIBPATH`; remove or rename stale copies from
+older WarpIN/eCS installations. Also verify that `CONFIG.SYS` uses a supported
+codepage (`CODEPAGE=437,850` or `850`). xwphelpers explicitly supports 850.
 
 ## Verification
 

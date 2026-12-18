@@ -193,6 +193,7 @@ int WIArchiveRW::Update()
     int rc = 0;     // V0.9.19 (2002-07-01) [umoeller]
 
     WIFileHeader filehead;
+    memset(&filehead, 0, sizeof(filehead));
     unsigned short s;
     long pos, pos2, packpos;
 

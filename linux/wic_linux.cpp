@@ -94,8 +94,27 @@ static char *read_script(const char *path, unsigned long &length)
         return 0;
     }
     buffer[size] = '\0';
+
+    // WarpIN scripts conventionally use CRLF; normalize lone LF so the parser
+    // sees the same line endings as wic.exe-produced archives.
+    std::string normalized;
+    normalized.reserve((std::size_t)size + 16);
+    for (long i = 0; i < size; ++i)
+    {
+        if (buffer[i] == '\n' && (i == 0 || buffer[i - 1] != '\r'))
+            normalized += '\r';
+        normalized += buffer[i];
+    }
+    std::free(buffer);
+    buffer = (char *)std::malloc(normalized.size() + 1);
+    if (!buffer)
+    {
+        std::fclose(file);
+        return 0;
+    }
+    std::memcpy(buffer, normalized.c_str(), normalized.size() + 1);
     std::fclose(file);
-    length = (unsigned long)size + 1;
+    length = (unsigned long)normalized.size() + 1;
     return buffer;
 }
 
